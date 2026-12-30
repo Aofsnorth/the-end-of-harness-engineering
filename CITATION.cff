@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this software and cite each original study separately."
+title: "The End Of Harness Engineering"
+type: software
+version: "0.2.0"
+authors:
+  - name: "Aofsnorth"
+license: MIT
+abstract: "Local pilot of bounded harness adaptation and offline verification for JavaScript repair tasks."
+keywords:
+  - "coding agents"
+  - "reproducibility"
+  - "harness adaptation"
