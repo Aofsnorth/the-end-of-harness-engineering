@@ -1,0 +1,11 @@
+# Pemeriksaan tambahan untuk mencari contoh penyangkal
+
+Prosedur diagnostik ditulis 30 Desember 2026 WIB saat LFM3 sedang berjalan dan sebelum membuka skor. Tidak tercantum pada pembekuan utama. Tidak mengubah nilai resmi, draf, penguji, anggaran, ataupun keputusan strategi. Tujuannya menguji risiko lolos karena cakupan kasus terbatas, sebagaimana dibahas dalam [EvalPlus](https://arxiv.org/abs/2305.01210) dan [Smith dkk.](https://squareslab.github.io/materials/SmithOverfitting2015.pdf).
+
+Setiap jawaban akhir yang lulus 3 contoh publik dan 8 kasus privat diuji ulang secara terpisah di QuickJS. [Generator deterministik](../../src/fresh/challenge.mts) membuat 64 masukan per soal dengan nilai absolut x antara 130 dan 193. Setiap pasangan masukan berbeda dari semua kasus resmi pada soal tersebut. Ada 768 masukan tambahan untuk 12 soal dengan domain yang sama di setiap metode dan model. Pengujian berhenti pada contoh penyangkal pertama untuk setiap jawaban. Simpan contoh pertama dan jumlah jawaban yang diperiksa di `summary.json`, bidang `diagnostic` per profil.
+
+Pada penjadwalan kerja, periksa delapan cara menempatkan tiga pekerjaan pada dua pekerja. Untuk soal turunan polinom kubik, gunakan selisih terpusat lima titik dengan langkah satu. Untuk pembulatan, enumerasi kelipatan positif bersama nol dan pertahankan yang terkecil saat seri. Untuk divisibilitas dan jendela, hitung satu per satu. Soal lain memakai rumus langsung atau transformasi string. Tabel publik dan privat tidak menjadi input pilihan model. [Tes regresi](../../tests/fresh-set.test.mts) membandingkan seluruh hasil tambahan dengan ekspresi rujukan dan memeriksa keterpisahan masukan.
+
+Sebagai contoh buatan, pada soal kursi, rumus yang menjepit nomor kursi di 1200 masih lolos kasus resmi. Nomor kursi baris 130 kolom 1 semestinya 1549 sehingga rumus tersebut ditolak pada pemeriksaan tambahan. Contoh buatan ini menguji alat diagnostik dan tidak masuk statistik AI.
+
+Metode ini hanya mengambil gagasan perluasan uji dari EvalPlus. Masukan dirancang manual dan tidak mengikuti distribusi pengguna. Jawaban lolos semua kasus masih mungkin salah. Penguji pendamping berada di proses analisis dan waktu pengujian tambahan tidak masuk durasi live.

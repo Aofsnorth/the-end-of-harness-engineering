@@ -1,0 +1,399 @@
+{
+  "seed": 20261230,
+  "order": [
+    {
+      "task": "quote",
+      "arm": "retry4"
+    },
+    {
+      "task": "circuit",
+      "arm": "teohe5"
+    },
+    {
+      "task": "pad",
+      "arm": "retry4"
+    },
+    {
+      "task": "seat",
+      "arm": "pi"
+    },
+    {
+      "task": "circuit",
+      "arm": "teohe4"
+    },
+    {
+      "task": "quote",
+      "arm": "teohe5"
+    },
+    {
+      "task": "seat",
+      "arm": "retry4"
+    },
+    {
+      "task": "pipe",
+      "arm": "teohe4"
+    },
+    {
+      "task": "pipe",
+      "arm": "retry4"
+    },
+    {
+      "task": "loss",
+      "arm": "teohe4"
+    },
+    {
+      "task": "quote",
+      "arm": "teohe4"
+    },
+    {
+      "task": "multiples",
+      "arm": "pi"
+    },
+    {
+      "task": "frames",
+      "arm": "formatRetry"
+    },
+    {
+      "task": "snap",
+      "arm": "teohe5"
+    },
+    {
+      "task": "circuit",
+      "arm": "retry4"
+    },
+    {
+      "task": "derivative",
+      "arm": "searchOnly"
+    },
+    {
+      "task": "slope",
+      "arm": "formatRetry"
+    },
+    {
+      "task": "derivative",
+      "arm": "retry4"
+    },
+    {
+      "task": "quote",
+      "arm": "pi"
+    },
+    {
+      "task": "derivative",
+      "arm": "pi"
+    },
+    {
+      "task": "multiples",
+      "arm": "teohe5"
+    },
+    {
+      "task": "frames",
+      "arm": "retry4"
+    },
+    {
+      "task": "multiples",
+      "arm": "searchOnly"
+    },
+    {
+      "task": "slope",
+      "arm": "searchOnly"
+    },
+    {
+      "task": "derivative",
+      "arm": "teohe4"
+    },
+    {
+      "task": "seat",
+      "arm": "searchOnly"
+    },
+    {
+      "task": "seat",
+      "arm": "teohe5"
+    },
+    {
+      "task": "multiples",
+      "arm": "teohe4"
+    },
+    {
+      "task": "snap",
+      "arm": "formatRetry"
+    },
+    {
+      "task": "slope",
+      "arm": "pi"
+    },
+    {
+      "task": "circuit",
+      "arm": "formatRetry"
+    },
+    {
+      "task": "pipe",
+      "arm": "searchOnly"
+    },
+    {
+      "task": "frames",
+      "arm": "pi"
+    },
+    {
+      "task": "seat",
+      "arm": "formatRetry"
+    },
+    {
+      "task": "circuit",
+      "arm": "searchOnly"
+    },
+    {
+      "task": "jobs",
+      "arm": "searchOnly"
+    },
+    {
+      "task": "pad",
+      "arm": "searchOnly"
+    },
+    {
+      "task": "frames",
+      "arm": "searchOnly"
+    },
+    {
+      "task": "pipe",
+      "arm": "pi"
+    },
+    {
+      "task": "jobs",
+      "arm": "retry4"
+    },
+    {
+      "task": "quote",
+      "arm": "searchOnly"
+    },
+    {
+      "task": "snap",
+      "arm": "searchOnly"
+    },
+    {
+      "task": "circuit",
+      "arm": "pi"
+    },
+    {
+      "task": "snap",
+      "arm": "retry4"
+    },
+    {
+      "task": "pad",
+      "arm": "teohe4"
+    },
+    {
+      "task": "loss",
+      "arm": "formatRetry"
+    },
+    {
+      "task": "pipe",
+      "arm": "formatRetry"
+    },
+    {
+      "task": "loss",
+      "arm": "pi"
+    },
+    {
+      "task": "pad",
+      "arm": "teohe5"
+    },
+    {
+      "task": "pad",
+      "arm": "pi"
+    },
+    {
+      "task": "derivative",
+      "arm": "formatRetry"
+    },
+    {
+      "task": "quote",
+      "arm": "formatRetry"
+    },
+    {
+      "task": "derivative",
+      "arm": "teohe5"
+    },
+    {
+      "task": "jobs",
+      "arm": "teohe4"
+    },
+    {
+      "task": "pipe",
+      "arm": "teohe5"
+    },
+    {
+      "task": "frames",
+      "arm": "teohe5"
+    },
+    {
+      "task": "seat",
+      "arm": "teohe4"
+    },
+    {
+      "task": "frames",
+      "arm": "teohe4"
+    },
+    {
+      "task": "multiples",
+      "arm": "formatRetry"
+    },
+    {
+      "task": "loss",
+      "arm": "retry4"
+    },
+    {
+      "task": "jobs",
+      "arm": "teohe5"
+    },
+    {
+      "task": "jobs",
+      "arm": "pi"
+    },
+    {
+      "task": "snap",
+      "arm": "teohe4"
+    },
+    {
+      "task": "jobs",
+      "arm": "formatRetry"
+    },
+    {
+      "task": "slope",
+      "arm": "teohe4"
+    },
+    {
+      "task": "loss",
+      "arm": "searchOnly"
+    },
+    {
+      "task": "slope",
+      "arm": "retry4"
+    },
+    {
+      "task": "slope",
+      "arm": "teohe5"
+    },
+    {
+      "task": "loss",
+      "arm": "teohe5"
+    },
+    {
+      "task": "snap",
+      "arm": "pi"
+    },
+    {
+      "task": "pad",
+      "arm": "formatRetry"
+    },
+    {
+      "task": "multiples",
+      "arm": "retry4"
+    }
+  ],
+  "tasks": [
+    "seat",
+    "pad",
+    "pipe",
+    "frames",
+    "circuit",
+    "slope",
+    "multiples",
+    "snap",
+    "loss",
+    "derivative",
+    "quote",
+    "jobs"
+  ],
+  "arms": [
+    "pi",
+    "retry4",
+    "formatRetry",
+    "teohe4",
+    "searchOnly",
+    "teohe5"
+  ],
+  "limits": {
+    "ms": 180000,
+    "reserveMs": 1500,
+    "calls": 4,
+    "tokens": 16384,
+    "context": 4096
+  },
+  "checkLimit": 64,
+  "repairLimit": 56,
+  "evaluator": "4b3b196cbc5f063d64512c1835cf00483a113edfb4e3baf61cd57b7f09a3396d",
+  "base": "aca5f410c7b208fb62ad7b0550afcf45e2b7b665b51d06adc6d5ca0b49e183d1",
+  "profiles": {
+    "lfm3": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "revision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
+      "tokenizerRevision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
+      "backend": "transformers",
+      "context": 4096,
+      "maxOutput": 96,
+      "sampling": "greedy",
+      "thinking": false,
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "chat_template.jinja": "9587f19b9e5a7bff8fb919556267f33fa886c7dce6818a68fe074175b616a094",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330"
+      }
+    },
+    "nanbeige": {
+      "model": "Nanbeige/Nanbeige4.3-3B",
+      "revision": "1839e48bbb22c1991b1b7ff53122a26d981fc82d",
+      "tokenizerRevision": "1839e48bbb22c1991b1b7ff53122a26d981fc82d",
+      "backend": "transformers",
+      "context": 4096,
+      "maxOutput": 96,
+      "sampling": "greedy",
+      "thinking": false,
+      "files": {
+        "added_tokens.json": "9e3b127a27647df2c353cc1e5500826f7cdbe8bd15a458e368bba8422e9719cf",
+        "config.json": "350d5eb349adc6b8c55d9cea729680357742bca0f272436e69d13fa6d7c5393d",
+        "configuration_nanbeige.py": "525b87d8d24b971915c0e13d626178a719759b85c2919d3f30ec3f85273d5adb",
+        "generation_config.json": "68c690ce23efb6caae30c006ff3c1efd826297ff1df4338c04f7ac6f685d8746",
+        "model-00001-of-00002.safetensors": "77c7bb12fccd97c6a8df862029a2433519b4d183222450f8f0627dcd7420fe5f",
+        "model-00002-of-00002.safetensors": "eb7d0fdba95d4491c6da9473099b5143964d398a0c68510def3ac0c3027b2405",
+        "model.safetensors.index.json": "736e328f9f487891967582308f0f3fa79e9115447dbead79e0d9342ee630486c",
+        "modeling_nanbeige.py": "81fb8a49e9ba1f3d4f667b064338b819c20dba62cde80852be892ee938d455bd",
+        "special_tokens_map.json": "b718fce2b7a8940ffeddc1e67f3b092cc0d13ac885c63a021528786f8c4cf6c0",
+        "tokenizer.json": "1d858a0fc007f22af6ae18bfa1ae52d30e398aa9cd1ea06e7777176869346a3f",
+        "tokenizer.model": "fb41d04798b714520a9b075727b0226538b7330254299062742c50ec8374bc36",
+        "tokenizer_config.json": "e4aeed7be22ab77857e9ceb8e99b3ac5c5156660622269dd44363f8932eaa69d"
+      },
+      "format": "safetensors BF16 -> bitsandbytes NF4",
+      "quantization": {
+        "type": "nf4",
+        "compute": "bfloat16",
+        "double": false
+      },
+      "tokenizerMode": "slow",
+      "attention": "sdpa",
+      "transformers": "4.57.6",
+      "bitsandbytes": "0.49.2",
+      "torch": "2.10.0+cu128",
+      "seed": 1729
+    }
+  },
+  "locked": {
+    "docs/adr/fresh.md": "40999c66d0d3de02e04417ea1a159ed782f89960df6910088260d98a6d14734b",
+    "live/fresh.py": "32729e525aea580ed47787e1c427640eb6d7f378507ff34e34177a935d6db4bc",
+    "live/requirements-win.txt": "8d673b7d096a4e1c213cb48627af100eb5fa270541b9454acb6dfe8f7fccf5b5",
+    "src/manifest.mts": "ed2355e22cde87c69e7e876df81befe4dd840f1ba7c0da696707c26176f6d64c",
+    "src/policy-edit.mts": "466f08c2e9ac2b93102ddfa625377f1d18db26b9af61c55aa075800e104136af",
+    "src/fresh/problems.mts": "bf029a32308c52cc40e8d754bfa45b9862b07f4532ce5d806a15ba7eea24cac6",
+    "src/fresh/grade.mts": "32d9f178806a108b2730d5291628b515974f61f06f47f42fa12d2a0bb0467fa6",
+    "src/fresh/strategy.mts": "9d1debd84b8f56b665cc7c983bdacae023824470114e2a2b0936be7e9c6b7fcc",
+    "src/fresh/trial.mts": "a9ef6d732bfbe4d7d3472ff0e4d9d0134345403f6fe782a2354a94fc68c0f90b",
+    "src/fresh/protocol.mts": "ca9bb582f59d1c237791577c3f66ca27818d8e73ab21a29fef46b5765941c959",
+    "src/fresh/study.mts": "95c80810dc17e31ba57f4ae7d788253406166befd13483c020c975e9a1713285",
+    "src/fresh/stats.mts": "d1d7555969ec3bf43d13bb3216d6dc2eb5b4f4c8ecc86eaefb91b5a8a2c55d83",
+    "scripts/audit_fresh.py": "e61290d2153de1baaa3fc73e2f4748d7227f4098aed0445d11be664c0a4dc8f0"
+  }
+}

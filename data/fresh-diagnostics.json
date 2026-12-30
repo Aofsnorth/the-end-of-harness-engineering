@@ -1,0 +1,6 @@
+{
+  "docs/adr/fresh-budget.md": "66ba5b9f3638d0e4a60b14a9454fc1fdab518baab623530cf67c79c297eb7407",
+  "docs/adr/fresh-challenge.md": "a0810d9d7242f71364743a5e6eeb0b0c41fcab294d3670c475d95743311fe71f",
+  "src/fresh/delivery.mts": "aec41789f1b5d0547b41cfb7db0ca80bf934c0ab1d52c179f543df50135c7547",
+  "src/fresh/challenge.mts": "b1f5b2cbd41725eb1e5f7bf01fec98c84e16b4e373ff238fda4afa4a6fae8b75"
+}
