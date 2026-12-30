@@ -10,7 +10,12 @@ __pycache__/
 *.gguf
 .quarto/
 data/derived/
+data/raw/
+data/fresh/*.jsonl*
+data/supplement/*.jsonl*
+data/v6/*.jsonl*
 logs/
-reports/
+/reports/*
+!/reports/capstone.qmd
 .env*
 *.tsbuildinfo
