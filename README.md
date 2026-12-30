@@ -13,6 +13,14 @@ pixi install --locked
 pixi run reproduce
 ```
 
+| Perintah | Fungsi | Keluaran utama |
+|---|---|---|
+| `pixi run reproduce` | Perintah baku saat ini (analisis luring, tes, audit, laporan) | `data/derived/`, `reports/index.html`, `reports/slides.html` |
+| `pixi run reproduce-offline` | Reproduksi komputasional eksplisit dari arsip asli tanpa GPU/model | `data/derived/`, `reports/index.html`, `reports/slides.html` |
+| `pixi run reproduce-full` | Reproduksi eksperimen V6 ujung-ke-ujung (Windows x64 CUDA 12.8, unduh & verifikasi SHA-256 LFM3-1.7B + Nanbeige4.3-3B, 112 percobaan berurutan, audit ulang, perbandingan & laporan Quarto terpisah) | `logs/<run-id>-{lfm3,nanbeige}.jsonl`, `logs/<run-id>-report/replication.html` |
+
+`pixi run reproduce-full` menjalankan `reproduce-offline` lebih dulu, tidak menimpa arsip `data/v6/`, dan melaporkan hasil apa adanya termasuk bila berbeda dari referensi. Untuk memeriksa prasyarat tanpa mengunduh atau menjalankan GPU, gunakan `pixi run --locked python scripts/reproduce_full.py --check-only`.
+
 Buka **[laporan](reports/index.html)** dan **[slide sidang](reports/slides.html)** setelah render. Gunakan tombol panah pada presentasi. [Panduan toolchain](docs/toolchain.md) menjelaskan platform, lock dan penggunaan ulang cache. [Panduan live](docs/LIVE.md) menjelaskan cara menghasilkan respons baru dengan GPU.
 
 ## Versi, model dan batas penggunaan

@@ -34,6 +34,8 @@ audit-harness = { cmd = "python scripts/audit_harness.py", depends-on = ["analyz
 audit-fresh = { cmd = "python scripts/audit_fresh.py", depends-on = ["analyze"] }
 audit-v6 = { cmd = "python scripts/audit_v6.py", depends-on = ["analyze"] }
 reproduce = { depends-on = ["check", "report", "audit-transfer", "audit-harness", "audit-fresh", "audit-v6"] }
+reproduce-offline = { depends-on = ["check", "report", "audit-transfer", "audit-harness", "audit-fresh", "audit-v6"] }
+reproduce-full = { cmd = "python scripts/reproduce_full.py", depends-on = ["reproduce-offline"] }
 
 # quarto.cmd from conda-forge loses quotes around paths containing spaces.
 # Use the same bundled Quarto CLI with the Deno binary and DOM plugin from Pixi.
