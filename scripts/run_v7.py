@@ -1,6 +1,7 @@
 """Launch one pinned V7 study sequentially. Keep all partial and failed attempts."""
 import argparse
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
@@ -39,8 +40,12 @@ def launch(key, config, smoke):
             or not summary["messages"]["all"]["calls"]):
         return 2
     if smoke:
+        subprocess.run(["node", "scripts/challenge-v7.mts", run], cwd=ROOT, check=True)
         latest = local_path(ROOT, Path("reports/v7.html"))
         shutil.copyfile(output, latest)
+        evidence = dict(id=run, checksum=summary["checksum"], html=sha256(output.read_bytes()).hexdigest())
+        local_path(ROOT, Path("reports/v7.json")).write_text(
+            json.dumps(evidence, indent=2) + "\n", encoding="utf8")
         print("Latest CPU report", latest.relative_to(ROOT))
     return 0
 

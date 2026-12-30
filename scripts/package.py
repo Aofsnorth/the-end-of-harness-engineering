@@ -8,7 +8,9 @@ import re
 from subprocess import check_output
 import tomllib
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+import audit_v7
 from fetch_data import verified_inputs
+from replica_setup import local_path
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"src", "tests", "scripts", "docs", "report", "live", ".github", "data", "metadata"}
@@ -79,12 +81,46 @@ def deliverables():
         yield item, path
 
 
+def check_checkout(git):
+    """Use the same repository boundary and HEAD as checkoutInfo in src/manifest.mts."""
+    if not (ROOT / ".git").exists():
+        return
+    head = check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
+    if (not head or git.get("head") != head or git.get("dirty") is not False
+            or check_output(["git", "status", "--porcelain"], cwd=ROOT).strip()):
+        raise ValueError("V7 submission requires a smoke run from the same clean Git checkout")
+
+
 def cpu_report():
-    path = ROOT / "reports/v7.html"
-    html = path.read_text(encoding="utf8")
-    if (not all(marker in html for marker in ("TEOHE", "V7", "Qwen", "<table"))
+    """Bind the latest CPU report to the audited run and the current report sources."""
+    latest = local_path(ROOT, Path("reports/v7.html")).read_bytes()
+    metadata = local_path(ROOT, Path("reports/v7.json")).read_text(encoding="utf8")
+    receipt = json.loads(metadata, object_pairs_hook=audit_v7.unique)
+    if not isinstance(receipt, dict) or receipt.get("html") != sha256(latest).hexdigest():
+        raise ValueError("V7 CPU report checksum mismatch")
+    run_id = audit_v7.identifier(receipt.get("id"))
+    summary = audit_v7.audit(run_id)
+    if (summary["id"] != run_id or summary["checksum"] != receipt.get("checksum")
+            or summary["config"] != "data/v7/smoke.json" or summary["key"] != "qwen-coder"
+            or summary["setup"]["errors"] or summary["evaluation"]["errors"]
+            or not summary["messages"]["all"]["calls"]):
+        raise ValueError("Expected matching, successful V7 CPU smoke evidence")
+    check_checkout(summary["git"])
+    folder = Path("logs", run_id + "-report")
+    saved = local_path(ROOT, folder / "summary.json").read_text(encoding="utf8")
+    if saved != json.dumps(summary, indent=2, allow_nan=False) + "\n":
+        raise ValueError("Saved V7 summary differs from independent audit")
+    for source in (Path("report/v7.lua"), Path("reports/v7.qmd")):
+        if local_path(ROOT, source).read_bytes() != local_path(ROOT, folder / source.name).read_bytes():
+            raise ValueError("Stale V7 report source " + source.name)
+    path = local_path(ROOT, folder / "v7.html")
+    digest = local_path(ROOT, folder / "v7.html.sha256").read_text(encoding="ascii").strip()
+    html = latest.decode("utf8")
+    if (digest != receipt["html"] or path.read_bytes() != latest
+            or not all(marker in html for marker in ("TEOHE", "V7", "Qwen", "<table", run_id, summary["checksum"]))
             or 'id="v7-results"' in html or "{{< include" in html):
-        raise ValueError("Incomplete V7 CPU report")
+        raise ValueError("Incomplete or mismatched V7 CPU report")
+    # Package the verified per-run copy even if another smoke run updates 'latest'.
     return "reports/v7.html", path
 
 
