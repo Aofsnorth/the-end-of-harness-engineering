@@ -1,0 +1,41 @@
+[workspace]
+name = "teohe"
+version = "0.2.0"
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64"]
+
+[dependencies]
+nodejs = "==26.15.1"
+python = "==3.12.16"
+quarto = "==1.10.20"
+biome = "==2.6.9"
+typescript = "==5.9.3"
+
+[tasks]
+deps = "npm ci --include=dev --ignore-scripts --no-fund --no-audit --prefer-offline"
+typecheck = { cmd = 'node "$CONDA_PREFIX/lib/node_modules/typescript/bin/tsc" -p tsconfig.json', depends-on = ["deps"] }
+format = "biome format --write ."
+format-check = "biome format ."
+lint = "biome lint --diagnostic-level=warn --error-on-warnings ."
+test = { cmd = 'node --test tests.mts "tests/*.test.mts"', depends-on = ["deps"] }
+test-runtime = "python -m unittest discover -s tests -p 'test_*.py'"
+check = { depends-on = ["typecheck", "format-check", "lint", "test", "test-runtime"] }
+demo = "node cli.mts demo"
+smoke = "node cli.mts smoke"
+integration = "node --test integration.mts"
+live = { cmd = "node cli.mts live", depends-on = ["deps"] }
+analyze = { cmd = "node cli.mts analyze", depends-on = ["deps"] }
+render = 'QUARTO_DENO_DOM="$DENO_DOM_PLUGIN" quarto render report/index.qmd --output-dir ../reports'
+slides = 'QUARTO_DENO_DOM="$DENO_DOM_PLUGIN" quarto render report/slides.qmd --output-dir ../reports'
+report = { depends-on = ["analyze", "render", "slides"] }
+audit-transfer = { cmd = "python scripts/audit_transfer.py", depends-on = ["analyze"] }
+audit-harness = { cmd = "python scripts/audit_harness.py", depends-on = ["analyze"] }
+audit-fresh = { cmd = "python scripts/audit_fresh.py", depends-on = ["analyze"] }
+reproduce = { depends-on = ["check", "report", "audit-transfer", "audit-harness", "audit-fresh"] }
+
+# quarto.cmd from conda-forge loses quotes around paths containing spaces.
+# Use the same bundled Quarto CLI with the Deno binary and DOM plugin from Pixi.
+[target.win-64.tasks.render]
+cmd = '''QUARTO_BIN_PATH="$CONDA_PREFIX/Library/bin" QUARTO_DENO_DOM="$DENO_DOM_PLUGIN" DENO_NO_UPDATE_CHECK=1 deno run --cached-only --unstable-kv --unstable-ffi --no-config --no-lock --allow-all --no-check --v8-flags=--enable-experimental-regexp-engine "$CONDA_PREFIX/Library/bin/quarto.js" render report/index.qmd --output-dir ../reports'''
+[target.win-64.tasks.slides]
+cmd = '''QUARTO_BIN_PATH="$CONDA_PREFIX/Library/bin" QUARTO_DENO_DOM="$DENO_DOM_PLUGIN" DENO_NO_UPDATE_CHECK=1 deno run --cached-only --unstable-kv --unstable-ffi --no-config --no-lock --allow-all --no-check --v8-flags=--enable-experimental-regexp-engine "$CONDA_PREFIX/Library/bin/quarto.js" render report/slides.qmd --output-dir ../reports'''

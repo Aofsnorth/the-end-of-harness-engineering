@@ -1,0 +1,11 @@
+{
+  "name": "teohe",
+  "version": "0.2.0",
+  "private": true,
+  "devDependencies": {
+    "@types/node": "26.6.12"
+  },
+  "dependencies": {
+    "quickjs-emscripten": "0.32.0"
+  }
+}

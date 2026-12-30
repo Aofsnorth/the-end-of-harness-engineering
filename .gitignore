@@ -1,0 +1,16 @@
+TEOHE-Codex/
+AGENTS.md
+.local/
+.pixi/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.safetensors
+*.gguf
+.quarto/
+data/derived/
+logs/
+reports/
+.env*
+*.tsbuildinfo
