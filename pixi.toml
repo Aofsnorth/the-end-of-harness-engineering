@@ -10,6 +10,7 @@ python = "==3.12.16"
 quarto = "==1.10.20"
 biome = "==2.6.9"
 typescript = "==5.9.3"
+uv = "==0.14.0"
 
 [tasks]
 deps = "npm ci --include=dev --ignore-scripts --no-fund --no-audit --prefer-offline"
