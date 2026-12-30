@@ -1,0 +1,8 @@
+{
+  "docs/adr/v6-integration.md": "2f57e3d6164788ef76ac87a8ee9c6e4ae4c5567fb9a72aa04f65d9b6b4b8281a",
+  "docs/adr/v6-phaser.md": "301a79d0f91eec7138c83cd63f41373eb4672e1de71db5473d145a9f7565e02b",
+  "docs/adr/v6-python-integration.md": "8eec799377e04fd639d2f4f7f7dc1be06bb50a3a41833836e90585dbd4b48d1b",
+  "src/v6/integration.mts": "f20c75f8e020a17835081da528b563eb8a8185dc3ea5d37d4943274b352a6471",
+  "src/v6/phaser.mts": "28cc6a53bcedabdd18b96301e857cf8edf47b99863e1fcbdcffec7f1efddc636",
+  "scripts/v6_python.py": "e50d49a515d714a03bdfc8d377578fee5cb8e03135d0f1f48dbc26fa68f1d377"
+}
