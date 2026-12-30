@@ -107,6 +107,20 @@ Contoh pada blok Nanbeige pertama, v4 memakai 91,235 detik untuk 10 soal yang lu
 
 **Apa kontribusi ilmiahnya?** Pertanyaan yang diuji adalah kapan aturan tambahan membayar biaya komputasinya. Bandingkan v5 dengan Retry + format untuk mengukur dampak pemeriksaan awal, dengan pencarian tanpa model untuk menilai peran model, dan dengan v4 untuk menilai kompromi kedua rancangan. Pisahkan [diagnostik masukan baru](adr/fresh-challenge.md), [penyaringan batas biaya](adr/fresh-budget.md) dan [simulasi kelanjutan](adr/fresh-residual.md) dari perbandingan langsung. Dua belas soal tetap dua belas unit pembanding per model. Hasil dari dua model di soal yang sama tidak membuat 24 keluarga independen.
 
+## Cara menjelaskan keputusan V6
+
+**Apa yang diuji?** Bandingkan V6 dengan V4 pada delapan soal yang sama. Apakah V6 tetap lulus setiap soal yang diluluskan V4 dan menurunkan waktu serta token per solusi? Jika ada satu keberhasilan lama yang hilang, syarat tersebut gagal sekalipun skor total meningkat. Perbandingan tambahan meliputi Pi satu kali, Retry sampai empat kali, Retry dengan pemformatan, V5 dan V6 lokal tanpa model.
+
+**Mengapa mengubah urutan?** V4 dapat mencoba revisi berulang sebelum melakukan perubahan sederhana sendiri. V5 mendahulukan pencarian tetapi kehilangan kesempatan memperbaiki draf. V6 memberi jatah awal 16 kandidat pada kode asal, lalu bergantian mencoba perubahan draf dan kode awal. Pengulangan dua draf serta umpan balik identik menghentikan permintaan model. Konsekuensinya V6 dapat melewatkan revisi ketiga yang sebenarnya berguna.
+
+**Bagaimana membaca satu soal?** Jalankan `pixi run --locked node cli.mts explain-v6 data/v6/lfm3.jsonl py-search`. Pencarian biner sudah memeriksa indeks x. Jika nilai target lebih besar, x dan semua indeks sebelumnya tidak mungkin cocok. Awal baru harus x+1. Mengembalikan x dapat mengulang interval yang sama. Melompati dua indeks dapat membuang solusi. Periksa jumlah panggilan, putusan dan jawaban akhir masing-masing strategi. Bedakan perbaikan oleh model dengan keberhasilan yang juga dicapai kontrol lokal.
+
+**Bagian mana yang berubah sendiri?** Hanya urutan empat operator. Program induk memakai 36 pemeriksaan dan usulan 35 pada empat soal lama, keduanya lulus tiga. Di validasi, induk butuh satu pemeriksaan dan usulan dua. Aturan penerimaan menolak tambahan biaya itu. Inilah contoh rollback yang dapat dijelaskan dari jejak. Pengembang tetap merancang operator, kontrak dan batas. Bobot model tetap sama.
+
+**Bagaimana menghitung biaya?** Jumlahkan waktu semua percobaan, tambahkan sekali waktu kalibrasi untuk varian V6, lalu bagi jumlah yang lulus. Jangan membuang biaya kegagalan. Token mencakup masukan dan keluaran model. Waktu mesin dengan GPU lokal dan token tidak cukup untuk memperkirakan tagihan API layanan lain.
+
+**Sejauh mana ini menguji kode asli?** Model mengisi satu ekspresi numerik di lokasi yang diketahui. Penguji utama memakai enam contoh pengembangan dan delapan kasus privat per soal. [Diagnostik tambahan](adr/v6-integration.md) memeriksa jawaban akhir dalam fungsi sumber dengan delapan skenario lain per soal. Dependensi JavaScript dibatasi, operasi Python memakai interpreter aritmetika, dan `FromPercent` hanya mencakup fraksi 3/8. Jangan menyebut hasilnya skor resmi QuixBugs atau perbaikan Phaser lengkap.
+
 ## Lembar latihan pemilik
 
 - Pilih satu keputusan, misalnya membuang usulan yang gagal format atau menambah retry. Tulis dua alternatif, risiko masing-masing dan tes pembeda.

@@ -7,9 +7,14 @@ body { color: #162c35; line-height: 1.58; }
 .delivery-title { font-weight:600; border-bottom:1px solid #c2d6d2; color:#104c51; }
 .delivered { display:grid; grid-template-columns:1fr 3.1em; text-align:right; gap:.3em; align-items:center; }
 .delivered .bar { height:.88em; }
-.delivery-line.teohe5 { color:#923707; font-weight:600; }
-.teohe5 .bar { background:#a6430e; }
+.delivery:not(.v6chart) .delivery-line.teohe5, .v6chart .teohe6 { color:#923707; font-weight:600; }
+.delivery:not(.v6chart) .teohe5 .bar, .v6chart .teohe6 .bar { background:#a6430e; }
+.v6chart .delivered { grid-template-columns:1fr 4.4em; }
 @media screen {
+  #v6-passed:not(:checked) ~ .passed,
+  #v6-chargedMsPerPass:not(:checked) ~ .chargedMsPerPass,
+  #v6-tokensPerPass:not(:checked) ~ .tokensPerPass,
+  #v6-short:not(:checked) ~ .short,
   .delivery-panel > strong,
   #show-brief:not(:checked) ~ .brief,
   #show-medium:not(:checked) ~ .medium,

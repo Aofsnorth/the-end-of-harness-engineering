@@ -1,6 +1,6 @@
 # Status pengumpulan awal · TEOHE 0.2.0
 
-Pembaruan 30 Desember 2026 WIB. Pengukuran dilakukan dari HEAD `67d68e1` ditambah berkas kerja. Riwayat commit lokal disusun setelah verifikasi, sehingga identitas Git pada log tetap mencerminkan keadaan saat pengukuran. Deadline awal 30 Desember, jam belum ditetapkan. Status ini membedakan kelulusan perangkat lunak dari kelulusan jawaban AI.
+Pembaruan 30 Desember 2026 WIB. Studi awal diukur dari HEAD `67d68e1` ditambah berkas kerja. Kedua manifest V6 mencatat `5510706` ditambah berkas kerja. Identitas Git pada log tetap mencerminkan keadaan saat pengukuran. Deadline awal 30 Desember, jam belum ditetapkan. Status ini membedakan kelulusan perangkat lunak dari kelulusan jawaban AI.
 
 ## Milestone 0 · Audit sebelum implementasi
 
@@ -224,7 +224,44 @@ Jawaban awal lulus pada stok. Pada lembar label, umpan balik cukup untuk menguba
 
 Setelah pengukuran, 119 tes TypeScript, 11 tes Python dan audit independen lulus di Windows. Tujuh keluaran analisis identik saat direproduksi dari ZIP sumber dan dua salinan lokal berisi berkas kerja. Satu pemanggilan terpisah `explain-fresh` untuk LFM3 berhenti dengan `Trace mismatch: check`. Pemanggilan berikutnya berhasil. Lima pemutaran ulang lengkap per profil menghasilkan teks demo `snap` yang identik dalam setiap profil. Pemeriksaan tambahan atas 1.157 cek LFM3 dan 1.109 cek Nanbeige cocok dengan log. Penyebab kegagalan tunggal belum diisolasi. Jika terjadi lagi, pertahankan log dan selidiki perbedaan sebelum menarik kesimpulan. Penguji, ambang dan nilai tidak diubah.
 
+## Milestone 12 · V6 pada delapan cuplikan dua proyek
+
+**Pertanyaan.** Dapatkah kita mempertahankan semua keberhasilan V4 dan mengurangi waktu serta token per solusi? Tujuh strategi mengerjakan delapan soal yang sama, masing-masing satu kali pada dua profil. [Protokol](adr/v6.md) menetapkan syarat deskriptif sebelum pengukuran. [Katalog](../data/v6/index.json) mencatat sidik rencana, diagnostik dan arsip [LFM3](../data/v6/lfm3.jsonl) serta [Nanbeige](../data/v6/nanbeige.jsonl). Pengambilan data termasuk persiapan perangkat dan replay berlangsung sekitar 10.23–10.59 WIB, satu blok model pada satu waktu. Pekerjaan CPU termasuk pengujian lokal lain berlangsung di mesin yang sama. Waktu berpotensi terpengaruh beban latar.
+
+**Pelaksanaan.** Kedua profil menggunakan Pi 1.12.0 tanpa alat. Semua 112 percobaan selesai tanpa galat layanan atau timeout. LFM3-1.7B BF16 menggunakan 129 panggilan dan Nanbeige4.3-3B NF4 104 panggilan. Prompt dan keluaran pertama sama di antara jalur yang memanggil model pada delapan soal untuk tiap profil. Nol panggilan berarti aturan lokal cukup atau jalur dibatasi sejak awal. [Metode](../src/v6/strategy.mts) tidak memilih solusi berdasarkan ID soal atau identitas model. Profil, operator, tata bahasa dan plafon pencarian ditentukan eksplisit.
+
+| Model | Jalur | Lulus | Panggilan | Cek baru | Hit cache | Token | Detik tugas | Detik/lulus | Token/lulus |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| LFM3 | Pi | 0 | 8 | 0 | 0 | 2.134 | 61,730 | NA | NA |
+| LFM3 | Retry | 1 | 30 | 25 | 5 | 9.975 | 227,172 | 227,17 | 9.975,0 |
+| LFM3 | Retry + format | 3 | 28 | 35 | 9 | 9.191 | 202,328 | 67,44 | 3.063,7 |
+| LFM3 | V4 | 6 | 28 | 171 | 9 | 9.191 | 222,895 | 37,15 | 1.531,8 |
+| LFM3 | V5 | 4 | 24 | 175 | 7 | 8.115 | 191,524 | 47,88 | 2.028,8 |
+| LFM3 | V6 lokal | 5 | 0 | 175 | 0 | 0 | 0,487 | 0,17 | 0 |
+| LFM3 | V6 | 7 | 11 | 198 | 0 | 3.377 | 100,117 | 14,35 | 482,4 |
+| Nanbeige | Pi | 1 | 8 | 0 | 0 | 1.881 | 37,961 | 37,96 | 1.881,0 |
+| Nanbeige | Retry | 1 | 29 | 15 | 14 | 7.670 | 126,831 | 126,83 | 7.670,0 |
+| Nanbeige | Retry + format | 4 | 20 | 18 | 18 | 5.443 | 111,089 | 27,77 | 1.360,8 |
+| Nanbeige | V4 | 6 | 20 | 121 | 18 | 5.443 | 107,902 | 17,98 | 907,2 |
+| Nanbeige | V5 | 4 | 19 | 159 | 18 | 5.216 | 102,094 | 25,52 | 1.304,0 |
+| Nanbeige | V6 lokal | 5 | 0 | 175 | 0 | 0 | 0,459 | 0,17 | 0 |
+| Nanbeige | V6 | 8 | 8 | 153 | 3 | 2.022 | 39,863 | 5,03 | 252,8 |
+
+**Pembacaan biaya.** Jumlah detik tugas mencakup kegagalan dan pemeriksaan akhir. Untuk setiap varian V6 tambahkan 0,350 detik pada LFM3 atau 0,402 detik pada Nanbeige sebelum membagi jumlah lulus. Contohnya (100,117 + 0,350) / 7 = 14,35 detik untuk LFM3. Perkiraan titik impas terhadap V4 adalah satu tugas untuk kedua profil jika beban serupa. Pengiriman dalam 10 detik dan 512 token tanpa kalibrasi meningkat dari 0 menjadi 5 pada LFM3 dan dari 4 menjadi 6 pada Nanbeige. Tidak ada pengukuran tagihan atau energi. Waktu memuat model dan diagnostik luring berada di luar durasi tugas.
+
+**Kualitas dan batas statistik.** LFM3 menambah `py-lis` dan Nanbeige menambah `py-lis` serta `js-progress` dibandingkan V4. Tidak ada regresi per soal. McNemar eksak dua sisi untuk perbandingan utama menghasilkan p = 1,00 dan 0,50. Terhadap Retry terdapat enam dan tujuh kemenangan tanpa kekalahan, p = 0,03125 dan 0,015625. Semua uji eksploratif tanpa koreksi multipel. Tidak ada interval bootstrap untuk delapan soal. Perbandingan dengan Pi pada LFM3 tidak memiliki rasio biaya acuan karena nol solusi. Pada Nanbeige V6 memakai waktu total lebih lama dan lebih banyak token daripada Pi satu panggilan, dengan delapan solusi dibanding satu. Pembedaan biaya total dan biaya per solusi penting saat mempertahankan temuan.
+
+**Kontribusi mekanisme.** V6 menyelesaikan `js-fit`, `js-progress` dan `py-search` tanpa panggilan di kedua blok. Pencarian lokal hingga 56 kandidat juga meluluskan `py-lis` pada percobaan ke-17 dan `py-pack` ke-37. Di luar lima soal itu V6 meluluskan `js-center` dan `js-wrap` pada kedua model serta `py-root` pada Nanbeige. Belum ada ablasi terpisah untuk mengurai efek masing-masing operator. V6 melakukan lebih banyak cek baru daripada V4 di kedua blok. Tidak ada kandidat yang tersaring oleh kelompok kedua setelah cocok pada kelompok pertama, dan tidak terjadi penghentian akibat pengulangan identik di jalur V6. Tes regresi menguji kedua mekanisme tetapi manfaat live masing-masing belum teramati.
+
+**Evaluasi kebijakan.** [Pemilihan](../src/v6/evolve.mts) menguji empat urutan operator pada soal lama dengan contoh publik. Usulan mendahulukan pembungkus dibanding mutasi. Keduanya lulus tiga dari empat soal, usulan mengurangi cek dari 36 ke 35. Saat validasi, kedua urutan lulus satu soal namun kebutuhan cek naik dari satu menjadi dua. Rollback mempertahankan induk. Hasil V6 tidak membuktikan pembelajaran kebijakan otomatis mengalahkan aturan induk. Dasar ilmiah dan kompromi dibahas di [peta riset](RISET.md).
+
+**Kegagalan dan cakupan.** Pada LFM3, empat permintaan untuk `py-root` menghabiskan 40,830 detik dan 1.274 token. Draf ketiga membagi residual dengan y. Contoh x = 16, y = 8 memerlukan 48 tetapi hasilnya 6. Tidak ada perbaikan lolos dan sistem kembali ke respons pertama yang melanggar format. [Pemeriksaan terpisah](adr/v6-integration.md) memberikan putusan sama dengan penilaian utama pada semua 112 jawaban. Hanya ekspresi numerik tertentu yang dipasang ke fungsi asal. Uji ini tidak mencakup pencarian lokasi bug maupun tes proyek lengkap. Tugas dan model ini belum menunjukkan performa pada model frontier atau keunggulan terhadap CLI eksternal.
+
+**Reproduksi.** Ikuti [bagian 10](LIVE.md). Pemanggilan penuh pertama berhenti pada proses tes lama `fresh-policy.test.mts` tanpa rincian penyebab. Keenam kasusnya lulus saat dijalankan sendiri. Setelah jumlah proses tes Node paralel dibatasi dua, `pixi run --locked reproduce` lulus di Windows dengan 147 tes Node, 23 tes Python, empat audit, laporan dan slide. Penyebab kegagalan awal belum diisolasi. Tidak ada perubahan penguji, anggaran, log, atau nilai untuk mengatasinya. Pengujian lokal tidak memastikan status CI jarak jauh.
+
 ## Prioritas berikutnya
+
+Uji jatah pencarian awal adaptif terhadap kontrol lokal dan V6 pada tugas baru. Bekukan desain sebelum membuka skor. Periksa kemungkinan memotong panggilan tanpa mengorbankan perbaikan draf dan ukur kembali latensi pada perangkat yang diisolasi.
 
 1. Perluas kontrol sebanding ke seluruh strategi dan keluarga baru. Bekukan desain, analisis D4 dan batas keputusan sebelum menyentuh set akhir. Pertahankan semua kegagalan.
 2. Validasi jalur Nanbeige INT4 dan perbandingan backend di mesin yang mendukungnya. Uji antrean interaktif dengan variasi panjang prompt. Anggaran frontier tetap terkunci.

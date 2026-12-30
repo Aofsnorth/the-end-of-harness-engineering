@@ -214,3 +214,30 @@ pixi run --locked node cli.mts fresh audit logs/ulang-v5-nanbeige-01.jsonl
 Bobot diverifikasi sebelum pemuatan. Setelah probe lokal, skrip memeriksa rencana beku dan menjalankan 72 kombinasi per model. Baris OK hanya menyatakan eksekusi tanpa galat. Jika ada kegagalan layanan, proses yang menyelesaikan jadwal tetap menulis semua baris, mengaudit dan mengembalikan kode 2. Jika tidak ada checksum, jangan melaporkan arsip parsial sebagai hasil lengkap. Pertahankan berkas percobaan yang gagal. Tidak perlu menjalankan `fresh freeze` pada paket yang sudah memuat rencana.
 
 Replikasi tetap berada di `logs/`. Pembuatan arsip referensi pertama menggunakan `pixi run --locked node scripts/archive-fresh.mts fresh-v5-lfm3-01 fresh-v5-nanbeige-01` sesudah kedua pengukuran lengkap. Perintah tersebut menolak menimpa data yang sudah diterbitkan dalam paket lokal. [Protokol utama](adr/fresh.md) menetapkan pembandingan berpasangan. [Grafik tambahan](adr/fresh-budget.md) menyaring waktu dan token jawaban akhir tanpa menghasilkan jawaban baru.
+
+## 10. V6 pada cuplikan Phaser dan QuixBugs
+
+**Reproduksi luring.** Dari salinan bersih pasang lingkungan dengan `pixi install --locked` lalu jalankan `pixi run --locked reproduce`. Pengunduhan dependensi diperlukan bila cache kosong. Rangkaian ini memeriksa pengunci sumber, memainkan kembali keputusan dan penilaian, menguji fungsi secara terpisah, menyusun laporan beserta presentasi, lalu menghitung ulang biaya dan pasangan hasil dengan Python. Reproduksi log tidak menaksir ulang waktu GPU. Langkah khusus setelah instalasi dan reproduksi dapat dijalankan sebagai berikut.
+
+```powershell
+pixi run --locked node cli.mts v6 audit data/v6/lfm3.jsonl
+pixi run --locked node cli.mts v6 audit data/v6/nanbeige.jsonl
+pixi run --locked node cli.mts explain-v6 data/v6/lfm3.jsonl py-search
+pixi run --locked node cli.mts explain-v6 data/v6/nanbeige.jsonl js-center
+pixi run --locked python scripts/audit_v6.py
+```
+
+Gunakan ID lain dari [rencana](../data/v6/plan.json) untuk memeriksa kegagalan. Setiap baris log adalah satu pasangan tugas dan strategi setelah baris metadata. Periksa `events` untuk melihat permintaan, jawaban, tes publik, cache dan keputusan akhir. `result` memisahkan kelulusan pengembangan, penilaian akhir, waktu dan penggunaan model. Dua entri `v6-*` dalam `data/derived/summary.json` menyimpan hasil [pemeriksaan fungsi](adr/v6-integration.md) di `integration.results`. Checksum mendeteksi perubahan terhadap arsip, tanpa menjamin identitas pembuat log.
+
+**Inferensi baru.** Siapkan Pi lokal dan SoL sesuai bagian 1, LFM3 sesuai bagian 6, Nanbeige sesuai bagian 7. Matikan pekerjaan GPU lain dan hindari instalasi ulang dependensi selama pengukuran. Pakai satu nama baru per percobaan di akar repo. Jalankan satu blok sampai selesai sebelum memulai blok berikutnya.
+
+```powershell
+.local/infer/Scripts/python.exe -u live/v6.py lfm3 ulang-v6-lfm3-01
+pixi run --locked node cli.mts v6 audit logs/ulang-v6-lfm3-01.jsonl
+.local/nan-infer/Scripts/python.exe -u live/v6.py nanbeige ulang-v6-nanbeige-01
+pixi run --locked node cli.mts v6 audit logs/ulang-v6-nanbeige-01.jsonl
+```
+
+Satu blok berisi 56 percobaan. Pesan OK menyatakan tidak ada galat eksekusi. Lihat `pass` untuk kelulusan. Kode keluar 2 mencatat satu atau lebih galat percobaan setelah replay. Pertahankan seluruh percobaan, termasuk yang gagal. Arsip tanpa checksum belum lengkap. Arsip pertama dibuat dengan `pixi run --locked node scripts/archive-v6.mts v6-lfm3-01 v6-nanbeige-01`. Perintah ini menolak penimpaan, profil di luar rencana dan checksum yang berbeda. Jangan membekukan ulang rencana atau mengarsipkan replikasi sebagai acuan.
+
+**Model tambahan.** Profil Transformers lokal yang kompatibel dengan [adapter](adr/portable.md) dan batas di bagian 6 dapat diuji terpisah. Sebagai contoh, sesudah menyiapkan checkpoint dan lingkungan Qwen, jalankan `.local/infer/Scripts/python.exe -u live/v6.py qwen-coder ekstensi-qwen-01` lalu `pixi run --locked node cli.mts v6 audit logs/ekstensi-qwen-01.jsonl`. Label `extension` menjaga agar hasil ini tidak bercampur dengan dua profil utama. Model lain memerlukan profil yang mencatat versi, template, hash, tokenizer dan aturan inferensi. Format bobot, API jarak jauh dan penggunaan alat yang belum didukung memerlukan adapter serta validasi baru.

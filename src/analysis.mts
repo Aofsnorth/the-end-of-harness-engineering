@@ -19,6 +19,7 @@ import { analyzeSupplement } from './supplement/analysis.mts';
 import { initialAnswers } from './supplement/initial.mts';
 import { harnessReport } from './harness/report.mts';
 import { freshReport } from './fresh/report.mts';
+import { v6Report } from './v6/report.mts';
 export function narrative(rows: Row[]) {
   const { byArm, paired } = stats(rows);
   const tasks = byArm[0].perTask.map((t) => t.task);
@@ -384,15 +385,19 @@ export async function analyze() {
   const additional = await analyzeSupplement();
   const harness = await harnessReport();
   const fresh = await freshReport();
+  const v6 = await v6Report();
+  output.push(...v6.studies);
+  ledger.push(...v6.ledger);
   output.push(...fresh.studies);
   ledger.push(...fresh.ledger);
   output.push(harness.summary);
   ledger.push(...harness.ledger);
   output.push({ name: 'nanbeige', ...additional.study });
   ledger.push(...additional.ledger);
-  reports.unshift(fresh.text, harness.text, additional.text, recent.text);
+  reports.unshift(v6.text, fresh.text, harness.text, additional.text, recent.text);
   mkdirSync('data/derived', { recursive: true });
   const artifacts = {
+    'v6.md': v6.overview + '\n',
     'fresh.md': fresh.chart + '\n',
     'harness.md': harness.overview + '\n',
     'transfer.md': recent.chart + '\n',
@@ -405,6 +410,7 @@ export async function analyze() {
         additional.slide,
         harness.slide,
         fresh.slide,
+        v6.slide,
       ]
         .filter(Boolean)
         .join('\n\n') + '\n',

@@ -96,21 +96,66 @@ Math.floor((x + 1) / y) * y
 
 Keunikan di antara kandidat yang diuji belum menjamin rumusnya benar. Itulah alasan kita memisahkan tes privat.
 
+## Kapan V6 meminta bantuan model?
+
+1. Uji maksimal 16 perubahan pada kode awal. Simpan jawaban pertama yang lulus enam contoh publik.
+2. Jika belum berhasil, minta draf. Uji draf dan perubahan kecil sebelum meminta revisi.
+3. Jika draf dan alasan gagal berulang, habiskan sisa pencarian lokal lalu berhenti.
+
+**Kontrol V6 lokal** memakai aturan yang sama hanya pada kode awal, tanpa memanggil model. Tes privat baru berjalan setelah jawaban dipilih.
+
+## V6 mempertahankan enam solusi V4
+
+| Perubahan terhadap V4 | LFM3 | Nanbeige |
+|---|---:|---:|
+| Solusi bertambah | 1 | 2 |
+| Solusi hilang | 0 | 0 |
+| Penurunan waktu per solusi | 61,4% | 72,0% |
+| Penurunan token per solusi | 68,5% | 72,1% |
+| p eksak dua sisi | 1,00 | 0,50 |
+
+**Delapan soal per model.** Hasil ini menggambarkan sampel. Lima soal juga lulus tanpa model.
+
+## Kapan V6 masih boros?
+
+Pada `py-lis`, simpan rekor x bila panjang baru y + 1 lebih pendek.
+
+```js
+Math.max(x, y + 1)
+```
+
+- V6 memanggil model setelah 16 kandidat lokal. Pada Nanbeige, tugas ini menghabiskan 17,05 detik.
+- V6 lokal menemukan rumus yang sama pada kandidat ke-17.
+
+Uji ambang lain pada soal baru agar hasil ini tetap dapat diaudit.
+
+## Apa yang dipelajari oleh V6?
+
+V6 mencoba mengubah urutan empat operator. Di data latihan dan pengembangan lama, usulan menghemat satu cek pada jumlah lulus yang sama.
+
+| Tahap | Cek induk | Cek usulan |
+|---|---:|---:|
+| Empat soal untuk pemilihan | 36 | 35 |
+| Satu soal untuk validasi | 1 | 2 |
+
+**Kembali ke induk.** Satu validasi terlalu sedikit untuk mengetahui urutan mana yang terbaik. Penghematan saat memakai V6 tidak dapat dikreditkan kepada usulan yang ditolak.
+
 ## Batas kesimpulan
 
-- Tiga model lokal, dua format bobot, tugas ekspresi pendek.
+- Tiga model lokal sepanjang penelitian, dua pada studi V6.
+- Delapan soal V6 menguji satu ekspresi di lokasi yang diketahui.
 - Setiap CLI eksternal memakai Nanbeige yang sama dalam mode teks tanpa alat.
 - ObservationPack menawarkan alat, tetapi pemadatan tidak terpicu.
 - Waktu pilot terpengaruh aktivitas lain. Biaya uang belum diketahui.
 
-**Manfaat evolusi belum terbukti.** Retry mengungguli pemilih v3 pada set terdahulu. V4 dan v5 memakai aturan perbaikan tetap.
+**Manfaat evolusi belum terbukti.** Uji dalam fungsi asal menambah cakupan kasus. Belum ada uji perbaikan repositori lengkap.
 
 ## Demo sidang
 
 ```sh
 pixi install --locked
 pixi run reproduce
-pixi run node cli.mts explain-fresh data/fresh/lfm3.jsonl snap
+pixi run node cli.mts explain-v6 data/v6/lfm3.jsonl py-search
 ```
 
 Periksa log satu kegagalan dan cocokkan dengan tabel. Jelaskan apa yang dapat dibuktikan oleh replay.

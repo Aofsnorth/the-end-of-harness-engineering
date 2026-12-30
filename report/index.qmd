@@ -14,6 +14,22 @@ format:
 
 ## Ringkasan
 
+**Bisakah V6 mempertahankan keberhasilan V4 dengan biaya lebih rendah?**
+
+Pada empat kasus Phaser dan empat kasus QuixBugs, setiap metode memperbaiki satu ekspresi aritmetika. V6 mencoba perubahan kecil dari kode awal, lalu memakai draf model bila perlu. V6 lokal hanya memakai aturan pencarian. Tujuh strategi diuji satu kali per soal dan model.
+
+{{< include ../data/derived/v6.md >}}
+
+Pilih ukuran pada grafik. Untuk detik dan token per solusi, nilai lebih kecil lebih baik. Keduanya mencakup tugas yang gagal. Waktu mencakup satu kali kalibrasi per metode V6. Batas 10 detik dan 512 token menyaring durasi dan token tiap tugas tanpa kalibrasi. NA berarti rasio tidak tersedia.
+
+**V6 mempertahankan keenam keberhasilan V4 pada setiap model.** Pada LFM3 skor menjadi 7/8 dan pada Nanbeige 8/8. Waktu per solusi turun 61,4% dan 72,0%. Token per solusi turun 68,5% dan 72,1%. Delapan soal hanya menghasilkan satu dan dua pasangan berbeda. Uji McNemar dua sisi memberi p = 1,00 dan 0,50. Belum ada dasar menggeneralisasi ke proyek atau model lain.
+
+**Apa peran model?** Kontrol V6 lokal meluluskan lima soal tanpa inferensi. Pada `py-lis`, solusi muncul pada perubahan lokal ke-17. V6 sudah meminta bantuan model setelah 16 perubahan. Untuk Nanbeige, satu panggilan ini membuat durasi tugas mencapai 17,05 detik. Peninjauan semacam ini memberi hipotesis untuk studi berikutnya. Mengubah ambang setelah melihat skor memerlukan uji baru.
+
+**Mengapa belum sempurna?** LFM3 mengusulkan `Math.abs(x-y*y)/y` pada percobaan ketiga di `py-root`. Jika x = 16 dan y = 8, residual absolut yang diminta bernilai 48. Pembagian ekstra menghasilkan 6. Setelah empat panggilan tanpa solusi, V6 kembali ke jawaban pertama yang tidak lolos pemeriksaan format. Seluruh 40,83 detik untuk soal itu tetap masuk penghitungan biaya.
+
+### Studi terdahulu pada 12 soal lain
+
 **Berapa soal yang selesai jika waktu dan token dibatasi?**
 
 TEOHE v5 mencoba perubahan kecil pada ekspresi awal. Jika tepat satu perubahan lolos contoh publik setelah semua kandidat diperiksa, v5 mengirimkannya langsung ke penguji akhir. Jika ragu, v5 memakai Retry + format. Pada setiap model, enam strategi mengerjakan 12 soal baru dalam urutan acak. Setiap kombinasi diukur satu kali.
