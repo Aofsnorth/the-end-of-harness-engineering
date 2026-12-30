@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from http.client import HTTPConnection
 from http.server import HTTPServer
+from io import BytesIO
 import json
 from pathlib import Path
 import sys
@@ -65,13 +66,19 @@ def server_for(runtime):
             worker.join()
 
 
-def exchange(port, path, data=None, **headers):
+def exchange(port, path, data=None, *, expect_rejection=False, **headers):
     body = json.dumps(data) if isinstance(data, dict) else data
     if body:
         headers.setdefault("Content-Type", "application/json")
     conn = HTTPConnection("127.0.0.1", port, timeout=2)
     try:
-        conn.request("POST" if body else "GET", path, body, headers)
+        if expect_rejection:
+            # A peer rejecting headers can close with unread bytes and cause
+            # WinError 10053. Wait for permission before sending any body.
+            headers.update({"Expect": "100-continue", "Content-Length": str(len(body))})
+            conn.request("POST", path, None, headers)
+        else:
+            conn.request("POST" if body else "GET", path, body, headers)
         response = conn.getresponse()
         return response.status, json.loads(response.read())
     finally:
@@ -124,14 +131,29 @@ class RequestContract(unittest.TestCase):
         with server_for(runtime) as port:
             for headers in (dict(Host="foreign.example"), dict(Origin="null")):
                 self.assertEqual(exchange(port, "/v1/meta", **headers)[0], 403)
-                self.assertEqual(exchange(port, "/v1/infer", payload, **headers)[0], 403)
+                self.assertEqual(exchange(port, "/v1/infer", payload, expect_rejection=True, **headers)[0], 403)
             for path in ("/v1/count", "/v1/infer"):
                 for item in (stale, {**payload, "model": "other"}, {**payload, "tools": ["shell"]},
                              {**payload, "session": "prior"}, {**payload, "messages": payload["messages"] * 2},
-                             '{"model":"bad","model":"unit/test"}', " " * 65537):
+                             '{"model":"bad","model":"unit/test"}'):
                     self.assertEqual(exchange(port, path, item)[0], 400)
-            self.assertEqual(exchange(port, "/v1/unknown", payload)[0], 403)
+                self.assertEqual(exchange(port, path, " " * 65537, expect_rejection=True)[0], 400)
+            self.assertEqual(exchange(port, "/v1/unknown", payload, expect_rejection=True)[0], 403)
             self.assertEqual(runtime.calls, 0)
+
+    def test_oversized_body_is_rejected_before_reading_even_if_already_buffered(self):
+        for path in ("/v1/count", "/v1/infer"):
+            handler = Handler.__new__(Handler)
+            handler.path = path
+            handler.local = lambda: True
+            handler.headers = Handler.MessageClass()
+            handler.headers["Content-Length"] = "65537"
+            handler.headers["Content-Type"] = "application/json"
+            handler.rfile = BytesIO(b" " * 65537)
+            with patch.object(handler, "send") as send:
+                handler.do_POST()
+                send.assert_called_once_with(400, {"error": "Invalid request"})
+            self.assertEqual(handler.rfile.tell(), 0)
 
 
 class EnvironmentContract(unittest.TestCase):
