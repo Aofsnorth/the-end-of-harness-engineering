@@ -17,7 +17,8 @@ typecheck = { cmd = 'node "$CONDA_PREFIX/lib/node_modules/typescript/bin/tsc" -p
 format = "biome format --write ."
 format-check = "biome format ."
 lint = "biome lint --diagnostic-level=warn --error-on-warnings ."
-test = { cmd = 'node --test tests.mts "tests/*.test.mts"', depends-on = ["deps"] }
+# Bound concurrent Wasm runtimes during offline replay on memory-limited hosts.
+test = { cmd = 'node --test --test-concurrency=2 tests.mts "tests/*.test.mts"', depends-on = ["deps"] }
 test-runtime = "python -m unittest discover -s tests -p 'test_*.py'"
 check = { depends-on = ["typecheck", "format-check", "lint", "test", "test-runtime"] }
 demo = "node cli.mts demo"
@@ -31,7 +32,8 @@ report = { depends-on = ["analyze", "render", "slides"] }
 audit-transfer = { cmd = "python scripts/audit_transfer.py", depends-on = ["analyze"] }
 audit-harness = { cmd = "python scripts/audit_harness.py", depends-on = ["analyze"] }
 audit-fresh = { cmd = "python scripts/audit_fresh.py", depends-on = ["analyze"] }
-reproduce = { depends-on = ["check", "report", "audit-transfer", "audit-harness", "audit-fresh"] }
+audit-v6 = { cmd = "python scripts/audit_v6.py", depends-on = ["analyze"] }
+reproduce = { depends-on = ["check", "report", "audit-transfer", "audit-harness", "audit-fresh", "audit-v6"] }
 
 # quarto.cmd from conda-forge loses quotes around paths containing spaces.
 # Use the same bundled Quarto CLI with the Deno binary and DOM plugin from Pixi.

@@ -2,7 +2,9 @@
 param([switch]$Offline)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$base = Join-Path $root 'reports/TEOHE-0.2.0-fresh'
+$version = (Get-Content -Raw -LiteralPath (Join-Path $root 'package.json') | ConvertFrom-Json).version
+if ($version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Invalid release version' }
+$base = Join-Path $root "reports/TEOHE-$version-v6"
 $directory = Join-Path $root ('.local/package check ' + [guid]::NewGuid().ToString('N'))
 $priorNpm = $env:npm_config_offline
 $priorGit = $env:GIT_CEILING_DIRECTORIES
@@ -32,6 +34,7 @@ try {
     foreach ($item in 'reports/index.html','reports/slides.html') {
         $html = Get-Content -LiteralPath $item -Raw
         if (!$html.Contains('TEOHE v3') -or !$html.Contains('TEOHE v4') -or !$html.Contains('TEOHE v5') -or
+            !$html.Contains('TEOHE v6') -or
             !$html.Contains('Qwen') -or !$html.Contains('Nanbeige4.3-3B') -or $html.Contains('{{< include')) {
             throw "Incomplete HTML $item"
         }

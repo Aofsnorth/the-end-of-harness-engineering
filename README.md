@@ -17,9 +17,34 @@ Buka **[laporan](reports/index.html)** dan **[slide sidang](reports/slides.html)
 
 ## Versi, model dan batas penggunaan
 
-**0.2.0** adalah versi perangkat lunak, sama dengan `package.json`, `pixi.toml` dan `CITATION.cff`. **V4 dan v5** adalah dua kebijakan yang dibandingkan dalam rilis itu. Penanda `fresh` pada ZIP menunjukkan studi 12 keluarga soal baru. Identitas snapshot sumber dapat dicatat terpisah dengan `git rev-parse HEAD`.
+**0.2.0** adalah versi perangkat lunak yang dicocokkan dengan `package.json`, `pixi.toml` dan `CITATION.cff` saat membuat paket. **V4, V5 dan V6** menandai strategi. Penanda `v6` pada ZIP menunjukkan edisi studi Phaser dan QuixBugs yang juga menyertakan studi terdahulu. Identitas snapshot sumber dapat dicatat terpisah dengan `git rev-parse HEAD`.
 
 Kebijakan tidak memilih jawaban berdasarkan nama model, ID soal atau tabel jawaban. Ia dirancang khusus untuk satu ekspresi aritmetika JavaScript. Operator mutasi, batas, contoh dan aturan format bersifat tetap. Profil di [jalur transfer v4](docs/adr/portable.md) mendukung penambahan model teks Transformers yang kompatibel melalui [bagian 6](docs/LIVE.md). Jalur pengukuran resmi v5 dibatasi pada dua profil yang dibekukan. Tambahkan studi terpisah jika ingin menilai v5 dengan profil baru. Dukungan untuk format bobot, adapter atau agen berkakas lain belum otomatis tersedia.
+
+## V6 pada cuplikan Phaser dan QuixBugs
+
+**V6 mempertahankan seluruh enam keberhasilan V4 pada masing-masing model.** Pada LFM3, V6 menambah satu solusi sambil mengurangi waktu per solusi 61,4% dan token per solusi 68,5%. Pada Nanbeige, V6 menambah dua solusi serta mengurangi waktu per solusi 72,0% dan token per solusi 72,1%. Ini pengukuran eksploratif pada delapan tugas numerik yang sama. Satu tugas mengubah skor sebesar 12,5 poin persentase.
+
+| Strategi | LFM3 lulus | Detik/lulus | Token/lulus | Nanbeige lulus | Detik/lulus | Token/lulus |
+|---|---:|---:|---:|---:|---:|---:|
+| Pi | 0/8 | NA | NA | 1/8 | 37,96 | 1.881,0 |
+| Retry | 1/8 | 227,17 | 9.975,0 | 1/8 | 126,83 | 7.670,0 |
+| Retry + format | 3/8 | 67,44 | 3.063,7 | 4/8 | 27,77 | 1.360,8 |
+| V4 | 6/8 | 37,15 | 1.531,8 | 6/8 | 17,98 | 907,2 |
+| V5 | 4/8 | 47,88 | 2.028,8 | 4/8 | 25,52 | 1.304,0 |
+| V6 lokal tanpa model | 5/8 | 0,17 | 0 | 5/8 | 0,17 | 0 |
+| **V6** | **7/8** | **14,35** | **482,4** | **8/8** | **5,03** | **252,8** |
+
+Biaya mencakup seluruh kegagalan dan sekali kalibrasi per varian V6. NA berarti tidak ada solusi. [Strategi V6](src/v6/strategy.mts) mencari perubahan kecil pada kode awal, lalu pada draf pekerja dan kode awal secara bergiliran. Tiga tugas selesai sebelum permintaan pertama. Pada `py-lis`, aturan lokal menemukan jawaban pada kandidat ke-17 sehingga jatah awal 16 masih memicu panggilan yang sebenarnya dapat dihindari. Usulan urutan operator ditolak pada validasi. Manfaat pembelajaran urutan belum terbukti.
+
+Ke-112 percobaan menggunakan dua model lokal melalui Pi tanpa alat. Tujuh strategi memperoleh batas yang sama. Setiap soal menguji satu ekspresi JavaScript dengan lokasi yang diberikan termasuk ketika sumbernya Python. [Pemeriksaan tambahan](docs/adr/v6-integration.md) menguji jawaban akhir dalam fungsi asal dan memberi putusan yang sama. Uji McNemar eksak V6 melawan V4 menghasilkan p = 1,00 dan 0,50. Sampel ini belum mendukung kesimpulan umum tentang model lain, tugas repositori lengkap atau harness eksternal. Profil Transformers tambahan yang kompatibel memperoleh label `extension`.
+
+Lihat [protokol](docs/adr/v6.md), [katalog dan hash](data/v6/index.json), [analisis kegagalan](docs/STATUS.md), [panduan demonstrasi](docs/SIDANG.md), serta [cara mengulang inferensi](docs/LIVE.md). Sesudah reproduksi, telusuri dua contoh berikut.
+
+```sh
+pixi run --locked node cli.mts explain-v6 data/v6/nanbeige.jsonl py-lis
+pixi run --locked node cli.mts explain-v6 data/v6/lfm3.jsonl py-root
+```
 
 ## Perbaikan lokal lebih awal pada 12 soal baru
 
@@ -158,7 +183,7 @@ Hanya strategi adaptif melewati langkah perubahan. Pekerja menerima deskripsi da
 
 ## Validasi
 
-Paket `TEOHE-0.2.0-fresh-submission.zip` memuat sumber, data, hasil turunan, laporan dan presentasi. Setelah ekstraksi, buka `TEOHE/reports/index.html` untuk membaca hasil tanpa memasang perangkat lunak. Paket `TEOHE-0.2.0-fresh-source.zip` hanya berisi bahan reproduksi. Kedua paket tidak menyertakan bobot atau cache. Dari checkout Git, buat keduanya sesudah `pixi run reproduce` dengan `pixi run python scripts/package.py` lalu `pixi run python scripts/package.py --submission`. Periksa SHA-256 ZIP terhadap file pendamping.
+Paket `TEOHE-0.2.0-v6-submission.zip` memuat sumber, data, hasil turunan, laporan dan presentasi. Setelah ekstraksi, buka `TEOHE/reports/index.html` untuk membaca hasil tanpa memasang perangkat lunak. Paket `TEOHE-0.2.0-v6-source.zip` hanya berisi bahan reproduksi. Kedua paket tidak menyertakan bobot atau cache. Dari checkout Git, buat keduanya sesudah `pixi run --locked reproduce` dengan `pixi run --locked python scripts/package.py` lalu `pixi run --locked python scripts/package.py --submission`. Periksa SHA-256 ZIP terhadap berkas pendamping. Pada Windows, `pwsh -NoProfile -File scripts/verify-package.ps1 -Offline` memeriksa kedua hash ZIP dan mereproduksi hasil dari ekstraksi sumber menggunakan cache.
 
 `pixi run check` menjalankan pemeriksaan tipe strict, format, lint dan tes. `pixi run demo` adalah simulasi. `pixi run smoke` dan `pixi run integration` memerlukan Pi dan ekstensi, tetapi menggunakan HTTP sintetis. Lihat [uji empat mekanisme SoL-Pi](docs/adr/sol-components.md) dan [port nonresmi QuixBugs](docs/adr/quix.md).
 
