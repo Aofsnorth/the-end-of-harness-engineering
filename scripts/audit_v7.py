@@ -12,6 +12,7 @@ from audit_transfer import require
 from audit_v6 import check_usage
 from replica_report import render_quarto
 from replica_setup import ROOT, local_path
+from v7_decision import check_decision
 from v7_stats import check_groups, count, recount
 
 
@@ -90,6 +91,7 @@ def audit(run_id):
     engine = head["engine"]
     messages = audit_messages(rows, engine["model"])
     stats = recount(head, rows, footer)
+    decision = check_decision(head["plan"]["config"], rows, footer["decision"])
     # Replay also evaluates answers and recomputes the deployment decision.
     replay = subprocess.check_output(
         ["node", "scripts/v7.mts", "replay", "--run-id", run_id],
@@ -102,20 +104,39 @@ def audit(run_id):
                 versions=dict(node=head["node"], pi=head["pi"]["version"],
                               python=engine["python"], torch=engine["torch"],
                               transformers=engine["transformers"]),
-                messages=messages, decision=footer["decision"], **stats)
+                messages=messages, decision=decision, config=head["plan"]["file"], **stats)
 
 
 def report(summary, root=ROOT):
-    folder = local_path(root, Path("logs", identifier(summary["id"]) + "-report"))
-    folder.mkdir(exist_ok=False)
-    (folder / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n",
-                                         encoding="utf8")
+    name = identifier(summary["id"]) + "-report"
+    serialized = json.dumps(summary, indent=2, allow_nan=False) + "\n"
+    # Reuse only a completed, identical render. Preserve older or partial directories.
+    for index in range(1000):
+        location = Path("logs", name if not index else f"{name}-{index}")
+        folder = local_path(root, location)
+        try:
+            folder.mkdir(exist_ok=False)
+            break
+        except FileExistsError:
+            files = {f: local_path(root, location / f) for f in
+                     ("summary.json", "v7.lua", "v7.qmd", "v7.html", "v7.html.sha256")}
+            if (all(p.is_file() for p in files.values())
+                    and files["summary.json"].read_text(encoding="utf8") == serialized
+                    and files["v7.lua"].read_bytes() == (root / "report/v7.lua").read_bytes()
+                    and files["v7.qmd"].read_bytes() == (root / "reports/v7.qmd").read_bytes()
+                    and sha256(files["v7.html"].read_bytes()).hexdigest()
+                    == files["v7.html.sha256"].read_text(encoding="ascii").strip()):
+                return files["v7.html"]
+    else:
+        raise ValueError("Too many archived renders of this run")
+    (folder / "summary.json").write_text(serialized, encoding="utf8")
     copyfile(root / "report/v7.lua", folder / "v7.lua")
     copyfile(root / "reports/v7.qmd", folder / "v7.qmd")
     html = render_quarto(folder / "v7.qmd")
     text = html.read_text(encoding="utf8")
     require(all(s in text for s in ("TEOHE", "V7", "<table", summary["checksum"])) and
             'id="v7-results"' not in text, "Incomplete V7 report")
+    (folder / "v7.html.sha256").write_text(sha256(html.read_bytes()).hexdigest() + "\n", encoding="ascii")
     return html
 
 

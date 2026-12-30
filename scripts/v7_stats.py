@@ -21,6 +21,8 @@ def totals(rows):
     return dict(n=len(results), passed=sum(r["pass"] for r in results),
                 calls=sum(r["calls"] for r in results), errors=sum(failures.values()),
                 errorTypes=dict(failures), ms=sum(r["ms"] for r in results),
+                input=None if failures else sum(r["input"] for r in results),
+                output=None if failures else sum(r["output"] for r in results),
                 tokens=None if failures else sum(r["input"] + r["output"] for r in results))
 
 
@@ -66,6 +68,31 @@ def compare(rows, repeats):
     return stats
 
 
+def crossing(fixed, savings, n):
+    """Costs are integers. Savings spans n paired tasks, so avoid rounding their mean."""
+    require(type(fixed) is int and type(savings) is int and count(n) and n > 0, "Invalid cost pair")
+    result = dict(extra=fixed, savedPerTask=savings / n)
+    if savings > 0 and fixed > 0:
+        return dict(result, status="crossing", even=(fixed * n + savings - 1) // savings,
+                    cheaper=fixed * n // savings + 1)
+    if savings < 0 and fixed < 0:
+        return dict(result, status="temporary", dearer=(-fixed * n) // (-savings) + 1)
+    if fixed == savings == 0:
+        return dict(result, status="equal")
+    return dict(result, status="cheaper" if savings >= 0 and fixed <= 0 else "never")
+
+
+def break_even(groups, comparison):
+    arms = {g["arm"]: g for g in groups}
+    base, target = arms[REFERENCE], arms[TARGET]
+    # Equal totals can conceal a change in which tasks were solved.
+    if (comparison["wins"] or comparison["losses"] or not base["passed"]
+            or base["errors"] or target["errors"] or target["setupTokens"] is None):
+        return None
+    return {unit: crossing(target[setup] - base[setup], base[unit] - target[unit], target["n"])
+            for unit, setup in [("ms", "setupMs"), ("tokens", "setupTokens")]}
+
+
 def recount(head, rows, footer):
     config = head["plan"]["config"]
     require(count(head["baseSetupMs"]) and count(footer["selectionMs"]), "Invalid setup duration")
@@ -76,7 +103,11 @@ def recount(head, rows, footer):
     groups = [describe(arm, [r for r in evaluation if r["arm"] == arm], head["baseSetupMs"], extra)
               for arm in config["arms"]]
     check_groups(groups, footer["groups"])
+    comparison = compare(evaluation, config["repeats"])
+    by_task = [dict(task=t, passed={g["arm"]: sum(r["result"]["pass"] for r in evaluation
+                                                  if r["task"] == t and r["arm"] == g["arm"])
+                                   for g in groups}) for t in config["tasks"]]
     return dict(groups=groups, setup=extra, baseSetupMs=head["baseSetupMs"],
                 selectionMs=footer["selectionMs"], evaluation=totals(evaluation),
                 uniqueTasks=len(config["tasks"]), repeats=config["repeats"],
-                comparison=compare(evaluation, config["repeats"]))
+                comparison=comparison, byTask=by_task, breakEven=break_even(groups, comparison))
