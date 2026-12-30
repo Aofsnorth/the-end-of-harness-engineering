@@ -1,0 +1,135 @@
+[
+  {
+    "name": "pilot-lfm3",
+    "kind": "pilot",
+    "title": "Pilot LFM3 pada tiga tugas",
+    "note": "Eksperimen pengembangan. Instalasi dependensi uji ekstensi sempat tumpang tindih pada putaran pertama. Semua percobaan dipertahankan. Jangan gunakan waktu ini sebagai peringkat performa.",
+    "sha256": "d9f622a50f893c3b988021fe2b509f9f3d5c896550c75ee57dec2d66e96a33c2"
+  },
+  {
+    "name": "clean-pair",
+    "kind": "pilot",
+    "title": "Ulangan terpisah pada stok",
+    "note": "Direktori SoL-Pi bersih. Satu tugas diulang dua kali dari berkas baru. Varian edit menjalankan perubahan ekspresi JavaScript kebijakan di sandbox terpisah. Pemilihan tugas ini bersifat eksploratif. Data tidak digabung dengan pilot awal.",
+    "sha256": "0c880116930981e22615be5a0889672ea14aecaff980e9fd51f7c1849f957458"
+  },
+  {
+    "name": "router-lfm3",
+    "kind": "learn",
+    "title": "Pemilihan strategi dari data pengembangan",
+    "note": "Router membandingkan pekerja tunggal dan dua pekerja independen pada tugas jarak. Kebijakan dibekukan sebelum dicoba pada stok. Sampel ini hanya menguji jalur belajar.",
+    "sha256": "dab5c6dcd50aa86a4befc13540477c594fef01573ff75f8492ef1e40c016d852"
+  },
+  {
+    "name": "quix-lfm3",
+    "kind": "quix",
+    "title": "Perbaikan satu transisi algoritma QuixBugs",
+    "note": "Port JavaScript dari pembaruan suffix pada max_sublist_sum. Kasus pengujian lokal dan bahasa jawaban terbatas membuat skor ini hanya berlaku untuk port tersebut.",
+    "sha256": "acf04ed55187bcf9bf7d45a69ae249201569427c842c9d211210827ecaba5ac1"
+  },
+  {
+    "name": "controls",
+    "kind": "pilot",
+    "title": "Lima kontrol pada tugas stok",
+    "note": "Satu percobaan tiap kontrol. Sylph mengadaptasi satu langkah loop dalam. Council mengikuti pembagian peran dengan maksimal 24 panggilan tim. Jalur ini menguji operasi pembanding dan tidak menentukan peringkat.",
+    "sha256": "08792aa4e43b394833cbed9281a268c2ede8fc20eca0da98174469a0f0e8140c"
+  },
+  {
+    "name": "rl-lfm3",
+    "kind": "learn",
+    "title": "Pelatihan pengusul tabular",
+    "note": "Reward berasal dari contoh pengembangan. REINFORCE hanya memutakhirkan bobot pemilihan instruksi, sementara bobot LFM3 tetap.",
+    "sha256": "0bb85c6748c65df87477b5f121e6b184f47b17e8a9e323df90f267bc1e99b980"
+  },
+  {
+    "name": "ablation-plain",
+    "kind": "pilot",
+    "title": "Ablasi tanpa ekstensi",
+    "note": "Setelah menemukan keluaran yang tidak valid, seluruh jalur pada dua tugas ini dijalankan lagi tanpa skema alat. Akhiran Plain menandai konfigurasi tersebut. Hasil eksploratif dipisahkan dari pilot.",
+    "sha256": "e5bd80c477c40f0ec14f2230eb443b0113d51f4346eb726842c3d6825a81410c"
+  },
+  {
+    "name": "b3-lfm3",
+    "kind": "learn",
+    "title": "Seleksi sebelum pemakaian",
+    "note": "Pencarian awal memakai tugas jarak dan validasi pada tugas perbandingan, kemudian strategi beku dijalankan pada stok. Biaya pencarian dicatat terpisah.",
+    "sha256": "9cb37cd4da095ca2ce59714a9f7fa695111ae42a7dac7c6213c322c398de400f"
+  },
+  {
+    "name": "bounded",
+    "kind": "pilot",
+    "title": "Kebijakan dengan pilihan terbatas",
+    "note": "Percobaan lanjutan setelah kegagalan format. TemplatePlain hanya mengizinkan satu digit untuk memilih cabang program, kemudian memeriksa kedua masukan boolean dalam sandbox. Jawaban dinilai tanpa mengubah penguji awal. Ketiga tugas dijalankan ulang pada semua kontrol di tabel ini.",
+    "sha256": "66e948bc643d2ddeaec58a268d37dcb9756696d8f03b7a89fd4cdbe40767b879"
+  },
+  {
+    "name": "stream-lfm3",
+    "kind": "learn",
+    "title": "Belajar lintas tugas",
+    "note": "Dua keluarga soal diproses sesuai urutan magnitude lalu polynomial. Setiap keluarga dinilai sebelum pembelajaran. Memori hanya dipertahankan bila melewati pemeriksaan validasi dan regresi.",
+    "sha256": "e8b239c9ded9747dd9521183de438bdeb28ac80310e2c9e28c1ce927bcdd119a"
+  },
+  {
+    "name": "reverse-lfm3",
+    "kind": "learn",
+    "title": "Urutan pembelajaran terbalik",
+    "note": "Memori direset. Keluarga polynomial dievaluasi sebelum magnitude. Bandingkan dengan urutan sebelumnya tanpa menggabungkan kedua aliran.",
+    "sha256": "3670564357b735dde09f997dd9da7379907e0ef581e2866d22a6e205acfb3a1b"
+  },
+  {
+    "name": "mechanisms",
+    "kind": "pilot",
+    "title": "Ablasi strategi pada stok",
+    "note": "Semua varian menggunakan ObservationPack. Aware menampilkan sisa kuota, hidden menyembunyikannya. Planning, independent dan targeted memisahkan tahap delegasi. Satu tugas hanya memeriksa bahwa alur berjalan. Perbedaan waktu bisa dipengaruhi program lain.",
+    "sha256": "61bbcc0e4434aebc74af798387055fff66f7eaf95f30f52f3c74e183169943a0"
+  },
+  {
+    "name": "batch-lfm3",
+    "kind": "batch",
+    "title": "Kapasitas batch statis pada LFM3",
+    "note": "Uji mikro GPU terpisah dari tugas pemrograman. Setiap baris meminta XML lookup yang sama tanpa menjalankan alat. Angka agregat tidak menyatakan kecepatan satu pengguna.",
+    "sha256": "5310d0400e818cbc3ca9914eab193eaaffbe8e99e84ee7c3337b7393ec287872"
+  },
+  {
+    "name": "matched-lfm3",
+    "kind": "pilot",
+    "title": "Pemilihan instruksi dengan kesempatan revisi setara",
+    "note": "Semua kondisi memakai Pi tanpa ekstensi. Template menerapkan instruksi terpilih, shadow menahannya setelah validasi yang sama. Retry menerima kesempatan revisi yang sama tanpa membayar panggilan pemilih. Dua putaran memakai kembali tiga soal pengembangan.",
+    "sha256": "e4b14a3fb23397882f3f66084cfa6e67c04105ccd621106164639acd778e79ab"
+  },
+  {
+    "name": "adaptive-dev",
+    "kind": "pilot",
+    "title": "Uji pengembangan perbaikan bertahap",
+    "note": "Pi tanpa ekstensi, retry bersyarat dan TEOHE v2. Kebijakan baru aktif hanya setelah dua kegagalan. Tiga soal ini sudah dipakai untuk merancang strategi.",
+    "sha256": "0513c69f8855c763627f1dbea4addb9698fbefe7985c4e6111514cc2ba529f9c"
+  },
+  {
+    "name": "guided-dev",
+    "kind": "pilot",
+    "title": "Uji pengembangan TEOHE v3",
+    "note": "Pemilih diberi contoh kategori kesalahan. Pertahankan seluruh kegagalan. Jalur ini memakai Pi tanpa ekstensi dan dua upaya awal yang sama dengan retry bersyarat.",
+    "sha256": "f331e0e46bb2cd6cb915959c4000fc66fd060db18e0f57eb4e5acfa91b7de25a"
+  },
+  {
+    "name": "confirm-lfm3",
+    "kind": "confirmation",
+    "title": "Konfirmasi pada 12 soal baru",
+    "note": "Tiga strategi pada LFM3-1.7B BF16. Setiap jawaban pekerja diuji utuh. Semua 36 slot diukur sesuai jadwal terkunci. Tabel ini terpisah dari pilot pengembangan.",
+    "sha256": "07918cc084bb56c04ae052347842a1089fa88ff53f9b8cec8ce2c263e8a1216c"
+  },
+  {
+    "name": "transfer-lfm3",
+    "kind": "transfer",
+    "title": "TEOHE v4 pada LFM3",
+    "note": "Dua belas keluarga baru, empat metode, tanpa ekstensi. Seluruh percobaan disertakan.",
+    "sha256": "91ab5b7dab07614b4703acff294192141ebec5fd5db0c47bce375152d8262315"
+  },
+  {
+    "name": "transfer-qwen-coder",
+    "kind": "transfer",
+    "title": "TEOHE v4 pada Qwen Coder",
+    "note": "Jadwal yang sama dengan profil kedua. Pencarian dari kode awal memakai nol panggilan model.",
+    "sha256": "011490c9c5580660880413d8db1ba9f3ca7c8f58759f6b243edae2bbfb9df481"
+  }
+]

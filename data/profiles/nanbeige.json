@@ -1,0 +1,36 @@
+{
+  "model": "Nanbeige/Nanbeige4.3-3B",
+  "revision": "1839e48bbb22c1991b1b7ff53122a26d981fc82d",
+  "tokenizerRevision": "1839e48bbb22c1991b1b7ff53122a26d981fc82d",
+  "backend": "transformers",
+  "context": 4096,
+  "maxOutput": 96,
+  "sampling": "greedy",
+  "thinking": false,
+  "files": {
+    "added_tokens.json": "9e3b127a27647df2c353cc1e5500826f7cdbe8bd15a458e368bba8422e9719cf",
+    "config.json": "350d5eb349adc6b8c55d9cea729680357742bca0f272436e69d13fa6d7c5393d",
+    "configuration_nanbeige.py": "525b87d8d24b971915c0e13d626178a719759b85c2919d3f30ec3f85273d5adb",
+    "generation_config.json": "68c690ce23efb6caae30c006ff3c1efd826297ff1df4338c04f7ac6f685d8746",
+    "model-00001-of-00002.safetensors": "77c7bb12fccd97c6a8df862029a2433519b4d183222450f8f0627dcd7420fe5f",
+    "model-00002-of-00002.safetensors": "eb7d0fdba95d4491c6da9473099b5143964d398a0c68510def3ac0c3027b2405",
+    "model.safetensors.index.json": "736e328f9f487891967582308f0f3fa79e9115447dbead79e0d9342ee630486c",
+    "modeling_nanbeige.py": "81fb8a49e9ba1f3d4f667b064338b819c20dba62cde80852be892ee938d455bd",
+    "special_tokens_map.json": "b718fce2b7a8940ffeddc1e67f3b092cc0d13ac885c63a021528786f8c4cf6c0",
+    "tokenizer.json": "1d858a0fc007f22af6ae18bfa1ae52d30e398aa9cd1ea06e7777176869346a3f",
+    "tokenizer.model": "fb41d04798b714520a9b075727b0226538b7330254299062742c50ec8374bc36",
+    "tokenizer_config.json": "e4aeed7be22ab77857e9ceb8e99b3ac5c5156660622269dd44363f8932eaa69d"
+  },
+  "format": "safetensors BF16 -> bitsandbytes NF4",
+  "quantization": {
+    "type": "nf4",
+    "compute": "bfloat16",
+    "double": false
+  },
+  "tokenizerMode": "slow",
+  "attention": "sdpa",
+  "transformers": "4.57.6",
+  "bitsandbytes": "0.49.2",
+  "torch": "2.10.0+cu128",
+  "seed": 1729
+}

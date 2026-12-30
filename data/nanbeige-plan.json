@@ -1,0 +1,79 @@
+{
+  "schema": "TEOHE-one-shot-1",
+  "phase": "exploratory",
+  "key": "nanbeige",
+  "profile": {
+    "model": "Nanbeige/Nanbeige4.3-3B",
+    "revision": "1839e48bbb22c1991b1b7ff53122a26d981fc82d",
+    "tokenizerRevision": "1839e48bbb22c1991b1b7ff53122a26d981fc82d",
+    "backend": "transformers",
+    "context": 4096,
+    "maxOutput": 96,
+    "sampling": "greedy",
+    "thinking": false,
+    "files": {
+      "added_tokens.json": "9e3b127a27647df2c353cc1e5500826f7cdbe8bd15a458e368bba8422e9719cf",
+      "config.json": "350d5eb349adc6b8c55d9cea729680357742bca0f272436e69d13fa6d7c5393d",
+      "configuration_nanbeige.py": "525b87d8d24b971915c0e13d626178a719759b85c2919d3f30ec3f85273d5adb",
+      "generation_config.json": "68c690ce23efb6caae30c006ff3c1efd826297ff1df4338c04f7ac6f685d8746",
+      "model-00001-of-00002.safetensors": "77c7bb12fccd97c6a8df862029a2433519b4d183222450f8f0627dcd7420fe5f",
+      "model-00002-of-00002.safetensors": "eb7d0fdba95d4491c6da9473099b5143964d398a0c68510def3ac0c3027b2405",
+      "model.safetensors.index.json": "736e328f9f487891967582308f0f3fa79e9115447dbead79e0d9342ee630486c",
+      "modeling_nanbeige.py": "81fb8a49e9ba1f3d4f667b064338b819c20dba62cde80852be892ee938d455bd",
+      "special_tokens_map.json": "b718fce2b7a8940ffeddc1e67f3b092cc0d13ac885c63a021528786f8c4cf6c0",
+      "tokenizer.json": "1d858a0fc007f22af6ae18bfa1ae52d30e398aa9cd1ea06e7777176869346a3f",
+      "tokenizer.model": "fb41d04798b714520a9b075727b0226538b7330254299062742c50ec8374bc36",
+      "tokenizer_config.json": "e4aeed7be22ab77857e9ceb8e99b3ac5c5156660622269dd44363f8932eaa69d"
+    },
+    "format": "safetensors BF16 -> bitsandbytes NF4",
+    "quantization": {
+      "type": "nf4",
+      "compute": "bfloat16",
+      "double": false
+    },
+    "tokenizerMode": "slow",
+    "attention": "sdpa",
+    "transformers": "4.57.6",
+    "bitsandbytes": "0.49.2",
+    "torch": "2.10.0+cu128",
+    "seed": 1729
+  },
+  "evaluator": "4b3b196cbc5f063d64512c1835cf00483a113edfb4e3baf61cd57b7f09a3396d",
+  "transferPlan": "51625b7a9d00d33f3a461db0d206f6882b66737a756cc9317dec947d37b3b3f7",
+  "implementation": "d77ad3e01c6ee57d7117fe47785f526ca53d20e8f549dd470157c62da927c422",
+  "limits": {
+    "ms": 180000,
+    "reserveMs": 1500,
+    "calls": 4,
+    "tokens": 16384,
+    "context": 4096
+  },
+  "order": [
+    "fence",
+    "promo",
+    "clip",
+    "draws",
+    "admit",
+    "overlap",
+    "matrix",
+    "score",
+    "days",
+    "crate",
+    "routes",
+    "bearing"
+  ],
+  "protocol": "c30aa12fc357ba70478ae21bf6e8fc89828da3c01af2d338352b4ad93d063361",
+  "blocks": [
+    "pi",
+    "transfer"
+  ],
+  "locked": {
+    "live/nanbeige.py": "355546768d9539d86bf18a39c4aa7717c043a1ca8fd396a7e7669eb73ba9dd22",
+    "live/nanbeige_runtime.py": "e15d8e03580d08d3c26d0908a834417bb710d2bfddb9719a6dbdebe6222dd940",
+    "live/nanbeige_checkpoint.py": "fc7c723ff28ffb1425f6a0cf306b94037cd2a9e2d99377b9164d3ec8a0af1e66",
+    "live/requirements-nanbeige-win.txt": "e7ede34933c6395c1abebd5fa237979a4dae8e7ecd0b0fbfdd33258dd7393a53",
+    "src/supplement/compare.mts": "cc01947689c165e81f30e7c7b633d72016ca75bf1984fd2a718fe789d8bfcbd6",
+    "src/supplement/one-shot.mts": "d77ad3e01c6ee57d7117fe47785f526ca53d20e8f549dd470157c62da927c422",
+    "src/supplement/plan.mts": "bb5f2031b1c2be3b082986c7267d4bea5a821e8b77e6bf200004c35726edf13d"
+  }
+}

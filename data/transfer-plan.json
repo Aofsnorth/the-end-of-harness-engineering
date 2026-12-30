@@ -1,0 +1,292 @@
+{
+  "seed": 1729,
+  "limits": {
+    "ms": 180000,
+    "reserveMs": 1500,
+    "calls": 4,
+    "tokens": 16384,
+    "context": 4096
+  },
+  "checkLimit": 64,
+  "arms": [
+    "retry4",
+    "formatRetry",
+    "teohe4",
+    "searchOnly"
+  ],
+  "tasks": [
+    "fence",
+    "score",
+    "clip",
+    "admit",
+    "bearing",
+    "crate",
+    "routes",
+    "days",
+    "overlap",
+    "promo",
+    "draws",
+    "matrix"
+  ],
+  "order": [
+    {
+      "arm": "teohe4",
+      "task": "fence"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "promo"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "clip"
+    },
+    {
+      "arm": "retry4",
+      "task": "promo"
+    },
+    {
+      "arm": "retry4",
+      "task": "draws"
+    },
+    {
+      "arm": "teohe4",
+      "task": "admit"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "fence"
+    },
+    {
+      "arm": "teohe4",
+      "task": "draws"
+    },
+    {
+      "arm": "teohe4",
+      "task": "overlap"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "matrix"
+    },
+    {
+      "arm": "teohe4",
+      "task": "promo"
+    },
+    {
+      "arm": "searchOnly",
+      "task": "score"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "days"
+    },
+    {
+      "arm": "retry4",
+      "task": "fence"
+    },
+    {
+      "arm": "retry4",
+      "task": "overlap"
+    },
+    {
+      "arm": "searchOnly",
+      "task": "admit"
+    },
+    {
+      "arm": "teohe4",
+      "task": "crate"
+    },
+    {
+      "arm": "retry4",
+      "task": "routes"
+    },
+    {
+      "arm": "retry4",
+      "task": "clip"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "admit"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "overlap"
+    },
+    {
+      "arm": "teohe4",
+      "task": "matrix"
+    },
+    {
+      "arm": "searchOnly",
+      "task": "promo"
+    },
+    {
+      "arm": "searchOnly",
+      "task": "crate"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "score"
+    },
+    {
+      "arm": "teohe4",
+      "task": "score"
+    },
+    {
+      "arm": "searchOnly",
+      "task": "matrix"
+    },
+    {
+      "arm": "searchOnly",
+      "task": "clip"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "draws"
+    },
+    {
+      "arm": "searchOnly",
+      "task": "bearing"
+    },
+    {
+      "arm": "teohe4",
+      "task": "bearing"
+    },
+    {
+      "arm": "retry4",
+      "task": "bearing"
+    },
+    {
+      "arm": "retry4",
+      "task": "admit"
+    },
+    {
+      "arm": "teohe4",
+      "task": "routes"
+    },
+    {
+      "arm": "retry4",
+      "task": "crate"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "crate"
+    },
+    {
+      "arm": "retry4",
+      "task": "days"
+    },
+    {
+      "arm": "teohe4",
+      "task": "clip"
+    },
+    {
+      "arm": "searchOnly",
+      "task": "overlap"
+    },
+    {
+      "arm": "searchOnly",
+      "task": "fence"
+    },
+    {
+      "arm": "searchOnly",
+      "task": "routes"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "routes"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "bearing"
+    },
+    {
+      "arm": "retry4",
+      "task": "matrix"
+    },
+    {
+      "arm": "teohe4",
+      "task": "days"
+    },
+    {
+      "arm": "searchOnly",
+      "task": "days"
+    },
+    {
+      "arm": "retry4",
+      "task": "score"
+    },
+    {
+      "arm": "searchOnly",
+      "task": "draws"
+    }
+  ],
+  "evaluator": "4b3b196cbc5f063d64512c1835cf00483a113edfb4e3baf61cd57b7f09a3396d",
+  "profiles": {
+    "lfm3": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "revision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
+      "tokenizerRevision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
+      "backend": "transformers",
+      "context": 4096,
+      "maxOutput": 96,
+      "sampling": "greedy",
+      "thinking": false,
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "chat_template.jinja": "9587f19b9e5a7bff8fb919556267f33fa886c7dce6818a68fe074175b616a094",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330"
+      }
+    },
+    "qwen-coder": {
+      "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+      "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+      "tokenizerRevision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+      "backend": "transformers",
+      "context": 4096,
+      "maxOutput": 96,
+      "sampling": "greedy",
+      "thinking": false,
+      "files": {
+        "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "config.json": "b1e58593cd31852f7da5c2fc31ddf6135b9c066c0fd9177a4bbe95717083adff",
+        "generation_config.json": "fdaccbcb02f3e1e7914ccb0f69ebe899071ffd27cf825166d823163e156870f2",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model.safetensors": "f9523886352217ded3aeeef552b381af79d568c6d49a4b9e423288cea56b0a44",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    }
+  },
+  "locked": {
+    "docs/adr/transfer.md": "352d255d084426889f60cb1480ec7c5fffb835f2bf1137cade96d805f9e60d21",
+    "src/transfer/protocol.mts": "1029ec105e8e6ef14412587c07f68671607d5820877d41521ec0ea3dc6721f37",
+    "src/transfer/study.mts": "d9f70b13dc5f0d0f4e5b20f1dd8eec9b5151be1acfe88286cf42afca3e82ac64",
+    "src/transfer/expression.mts": "0c93c3b2bfe07d113b77f6e23e8496463029516b85dd213e68a9bde2e7ecc6b6",
+    "src/transfer/strategies.mts": "824f6e7c1a04c19b25776bcf859ecbb1c1970a3fc7bd274293c80693391860fa",
+    "src/transfer/trial.mts": "87c868d1aee9d98271f1f74ad51728204e132afe02ecbe40b7073c6182f1584b",
+    "src/transfer/problems.mts": "c5d590ef47e3ff02f537f45207804892444682f89432578ca7f16e0d0b20ebdc",
+    "src/transfer/grade.mts": "5d322952333a8a72aaec64e82353d651982b5ce8142a98123486f7d02b3e8c40",
+    "src/transfer/stats.mts": "d4c588af4c7b9c8ffa3b4d6ffc8a42067399085839d22958e62c5a18c1d92d87",
+    "src/portable/adapter.mts": "00a0c03ed15e6c433cd274574566dd6baedf8d0219c9e2cdcf29529457199012",
+    "src/adaptive.mts": "b6b59e921d1f90f4704189cb68e55cc391a7098a2a6061a3bd602a35bfea47ff",
+    "src/trace.mts": "73322eed3837e64a52df930ab6c6c9df2cc99abbaf69454dcd403a3885576880",
+    "src/bridge.mts": "97b560723c875671070d09b04d0a79d4b54386fd0d6788a666570b522ea6a12e",
+    "src/design.mts": "d35f9b58852789f43682b4ef330c6bb3fa99b5166bab6cb66f7dbf3975c898c0",
+    "src/statistics.mts": "49341291cb22f179600d199e577d1913283d6168bb1c5f2b759516b9201a2829",
+    "pi.mts": "508e09e8b8e7ff4ccd0df0c8062dfae7b129d4ef03a1f0a9889313674345555a",
+    "live/portable_runtime.py": "70e20c8e64d5314bbf53e0a665bf6413063e5136949b557dcc8c19fbcaab9366",
+    "src/confirmation/compare.mts": "1eeb9778a8def22047046314e7a958123e74467eb4f8e2181c82bef4877bed54",
+    "live/portable_serve.py": "8282b52529072b1c3ece6bb99014535775c0d57d85944974291b4c10e93f5fc2",
+    "live/transfer.py": "76a93992112181ba7a368df529c530b41fa309f62391ec62065fbe8bcf8d3d31",
+    "live/runtime.py": "7cf6856708325c165d108d2cbf7506c380a95611ecef77e775b0a0d64d58b641",
+    "live/checkpoint.py": "c3e152c39416f76427f937bdc27d1dc0fdce1dbe282dd0a0dc933e7f9aa2a983"
+  }
+}
