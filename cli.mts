@@ -8,7 +8,9 @@ const fingerprint = () =>
   createHash('sha256')
     .update(readFileSync(new URL('./tasks.mts', import.meta.url)))
     .digest('hex');
-if (command === 'explain-fresh') {
+if (command === 'v6') {
+  await (await import('./src/v6/study.mts')).study(argv);
+} else if (command === 'explain-fresh') {
   await (await import('./src/fresh/explain.mts')).explainArchive(argv);
 } else if (command === 'fresh') {
   await (await import('./src/fresh/study.mts')).freshStudy(argv);

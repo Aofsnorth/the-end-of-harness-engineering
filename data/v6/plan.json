@@ -1,0 +1,349 @@
+{
+  "seed": 61729,
+  "order": [
+    {
+      "arm": "teohe4",
+      "task": "py-root"
+    },
+    {
+      "arm": "pi",
+      "task": "js-fit"
+    },
+    {
+      "arm": "local6",
+      "task": "py-pack"
+    },
+    {
+      "arm": "local6",
+      "task": "py-lis"
+    },
+    {
+      "arm": "pi",
+      "task": "js-wrap"
+    },
+    {
+      "arm": "teohe5",
+      "task": "py-search"
+    },
+    {
+      "arm": "local6",
+      "task": "py-search"
+    },
+    {
+      "arm": "pi",
+      "task": "py-search"
+    },
+    {
+      "arm": "teohe6",
+      "task": "js-progress"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "py-pack"
+    },
+    {
+      "arm": "local6",
+      "task": "js-progress"
+    },
+    {
+      "arm": "retry4",
+      "task": "py-search"
+    },
+    {
+      "arm": "teohe4",
+      "task": "js-progress"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "js-center"
+    },
+    {
+      "arm": "teohe4",
+      "task": "py-search"
+    },
+    {
+      "arm": "retry4",
+      "task": "py-root"
+    },
+    {
+      "arm": "retry4",
+      "task": "js-progress"
+    },
+    {
+      "arm": "retry4",
+      "task": "py-pack"
+    },
+    {
+      "arm": "teohe5",
+      "task": "py-pack"
+    },
+    {
+      "arm": "retry4",
+      "task": "js-center"
+    },
+    {
+      "arm": "pi",
+      "task": "js-center"
+    },
+    {
+      "arm": "teohe4",
+      "task": "js-fit"
+    },
+    {
+      "arm": "teohe6",
+      "task": "py-pack"
+    },
+    {
+      "arm": "teohe6",
+      "task": "py-root"
+    },
+    {
+      "arm": "teohe4",
+      "task": "py-pack"
+    },
+    {
+      "arm": "teohe6",
+      "task": "js-fit"
+    },
+    {
+      "arm": "local6",
+      "task": "js-center"
+    },
+    {
+      "arm": "teohe4",
+      "task": "js-wrap"
+    },
+    {
+      "arm": "teohe5",
+      "task": "js-fit"
+    },
+    {
+      "arm": "teohe5",
+      "task": "py-lis"
+    },
+    {
+      "arm": "teohe5",
+      "task": "js-wrap"
+    },
+    {
+      "arm": "retry4",
+      "task": "py-lis"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "py-lis"
+    },
+    {
+      "arm": "teohe6",
+      "task": "js-center"
+    },
+    {
+      "arm": "pi",
+      "task": "js-progress"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "py-root"
+    },
+    {
+      "arm": "pi",
+      "task": "py-root"
+    },
+    {
+      "arm": "local6",
+      "task": "js-wrap"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "js-wrap"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "py-search"
+    },
+    {
+      "arm": "teohe5",
+      "task": "js-center"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "js-progress"
+    },
+    {
+      "arm": "teohe6",
+      "task": "js-wrap"
+    },
+    {
+      "arm": "local6",
+      "task": "js-fit"
+    },
+    {
+      "arm": "retry4",
+      "task": "js-wrap"
+    },
+    {
+      "arm": "teohe5",
+      "task": "py-root"
+    },
+    {
+      "arm": "teohe4",
+      "task": "py-lis"
+    },
+    {
+      "arm": "local6",
+      "task": "py-root"
+    },
+    {
+      "arm": "pi",
+      "task": "py-pack"
+    },
+    {
+      "arm": "teohe6",
+      "task": "py-lis"
+    },
+    {
+      "arm": "teohe4",
+      "task": "js-center"
+    },
+    {
+      "arm": "pi",
+      "task": "py-lis"
+    },
+    {
+      "arm": "teohe6",
+      "task": "py-search"
+    },
+    {
+      "arm": "formatRetry",
+      "task": "js-fit"
+    },
+    {
+      "arm": "teohe5",
+      "task": "js-progress"
+    },
+    {
+      "arm": "retry4",
+      "task": "js-fit"
+    }
+  ],
+  "tasks": [
+    "js-center",
+    "js-fit",
+    "js-progress",
+    "js-wrap",
+    "py-search",
+    "py-lis",
+    "py-root",
+    "py-pack"
+  ],
+  "arms": [
+    "pi",
+    "retry4",
+    "formatRetry",
+    "teohe4",
+    "teohe5",
+    "local6",
+    "teohe6"
+  ],
+  "profiles": {
+    "lfm3": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "revision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
+      "tokenizerRevision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
+      "backend": "transformers",
+      "context": 4096,
+      "maxOutput": 96,
+      "sampling": "greedy",
+      "thinking": false,
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "chat_template.jinja": "9587f19b9e5a7bff8fb919556267f33fa886c7dce6818a68fe074175b616a094",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330"
+      }
+    },
+    "nanbeige": {
+      "model": "Nanbeige/Nanbeige4.3-3B",
+      "revision": "1839e48bbb22c1991b1b7ff53122a26d981fc82d",
+      "tokenizerRevision": "1839e48bbb22c1991b1b7ff53122a26d981fc82d",
+      "backend": "transformers",
+      "context": 4096,
+      "maxOutput": 96,
+      "sampling": "greedy",
+      "thinking": false,
+      "files": {
+        "added_tokens.json": "9e3b127a27647df2c353cc1e5500826f7cdbe8bd15a458e368bba8422e9719cf",
+        "config.json": "350d5eb349adc6b8c55d9cea729680357742bca0f272436e69d13fa6d7c5393d",
+        "configuration_nanbeige.py": "525b87d8d24b971915c0e13d626178a719759b85c2919d3f30ec3f85273d5adb",
+        "generation_config.json": "68c690ce23efb6caae30c006ff3c1efd826297ff1df4338c04f7ac6f685d8746",
+        "model-00001-of-00002.safetensors": "77c7bb12fccd97c6a8df862029a2433519b4d183222450f8f0627dcd7420fe5f",
+        "model-00002-of-00002.safetensors": "eb7d0fdba95d4491c6da9473099b5143964d398a0c68510def3ac0c3027b2405",
+        "model.safetensors.index.json": "736e328f9f487891967582308f0f3fa79e9115447dbead79e0d9342ee630486c",
+        "modeling_nanbeige.py": "81fb8a49e9ba1f3d4f667b064338b819c20dba62cde80852be892ee938d455bd",
+        "special_tokens_map.json": "b718fce2b7a8940ffeddc1e67f3b092cc0d13ac885c63a021528786f8c4cf6c0",
+        "tokenizer.json": "1d858a0fc007f22af6ae18bfa1ae52d30e398aa9cd1ea06e7777176869346a3f",
+        "tokenizer.model": "fb41d04798b714520a9b075727b0226538b7330254299062742c50ec8374bc36",
+        "tokenizer_config.json": "e4aeed7be22ab77857e9ceb8e99b3ac5c5156660622269dd44363f8932eaa69d"
+      },
+      "format": "safetensors BF16 -> bitsandbytes NF4",
+      "quantization": {
+        "type": "nf4",
+        "compute": "bfloat16",
+        "double": false
+      },
+      "tokenizerMode": "slow",
+      "attention": "sdpa",
+      "transformers": "4.57.6",
+      "bitsandbytes": "0.49.2",
+      "torch": "2.10.0+cu128",
+      "seed": 1729
+    }
+  },
+  "base": "57b264ff0d5b023b16dcf77954e872ad95e2ec92e290a650844ff60a5fab33c1",
+  "evaluator": "4b3b196cbc5f063d64512c1835cf00483a113edfb4e3baf61cd57b7f09a3396d",
+  "limits": {
+    "ms": 180000,
+    "reserveMs": 1500,
+    "calls": 4,
+    "tokens": 16384,
+    "context": 4096
+  },
+  "checkLimit": 64,
+  "locked": {
+    "docs/adr/v6.md": "cae10b875b2fb1d9fec83e14b5fe8d104019aec53171e8ae946a4d62dd4dbb8d",
+    "docs/adr/v6-js.md": "dfa6cd185523b4a36d53b680e8c7bc9db7d8fc7e1c583badae9dc9417cfc6fd5",
+    "docs/adr/v6-py.md": "cb6a1773085d145422cd3dcc1d68f7d9393483d90a1523864e9ac9fbfc3f0eb4",
+    "live/v6.py": "409ef2b5e756ca3306e5f42e48be47b0b1d5fe5a188dbbe3be90a1266ec65a54",
+    "scripts/audit_v6.py": "695bb14b43e530be51da484a2c1315aa7f726b4672deccf8657431804b473b19",
+    "scripts/audit_transfer.py": "4d201a7b983ed37d3bd7922b5083b2b3c7843aa7b295ec528e1e1e299f190f85",
+    "src/v6/cases.mts": "f22ab4120ed9b42425ebd2bb655c0d19eeb7199f7a65d4c06bfdc7e92c201f0d",
+    "src/v6/js.mts": "7b7b1fa851ee1e334254c2a5ecf5cb0c1042c871b4082b6068afea0e58951c17",
+    "src/v6/py.mts": "3666be986f009d45487ee79095183cfc71795f53aaf8072a6aff055f64f04abf",
+    "src/v6/grade.mts": "668d98931a78a0f8a45e889777d53707b62bb854e8c255fb3b920a7ba0fec80f",
+    "src/v6/edits.mts": "ce69f21a12951e3d060b7d3babf631505a6c63f4f0d44f90099795215ecf6410",
+    "src/v6/evolve.mts": "cbf0431cf7a109f724747e2a90bedbaec35f331f104226862e76476ac4d4e84f",
+    "src/v6/setup.mts": "f976afb6f57aa6fac14ce3ae833a9830955e190316f7d5af976f46c4a0115e68",
+    "src/v6/strategy.mts": "ee418bb5f3b72380abc00b02ee702f28266e41502a2ba82340eb49fc73a16b54",
+    "src/v6/protocol.mts": "4a00fb716ba5251cf0ad31c434103aa04a8be71f1c45e33c6b82a4976d21e095",
+    "src/v6/meter.mts": "529b589f8a62e003672dfe560d35c58522cff3fff5cd58c70c24a96603e029bf",
+    "src/v6/trial.mts": "4e2636ef0180f10dd36b382eeed9860ee09dfe1a997f39bfbfcf207d55fc747c",
+    "src/v6/study.mts": "6c6439de0c649137ea92c56a8b72a1c1cb75a11e27b321ba5139b9317d11b4b0",
+    "src/v6/stats.mts": "2cc083e20fa0da8d6fa0b965ad40cc4e30462bd250c4bdb9214bb0209496d66f",
+    "data/v6/js/FitOutside.js": "29c057c87a3a6341714912f4e23818116387623d2457ad291681c938601028e9",
+    "data/v6/js/FromPercent.js": "8cac46a79606c8b1125c95cb7a0fc64c6b412cc3402f8646dafc89812782c329",
+    "data/v6/js/GetCenter.js": "be81870fc00e090fe1642c6e6a2c393c6faba273492da66a2147b4b34624d41e",
+    "data/v6/js/LICENSE.md": "7daf539dfe294d96c756418f4206aca95a282a7040137662ba4b72840eaf1e08",
+    "data/v6/js/Wrap.js": "b356c390785d2d9d33b895b86fa927221175f8021d1449c7e7f0c9067213c332",
+    "data/v6/js/license.txt": "9335e6b58a29742aacb18265d3ec1329afac7f70edff01e8b2c06c327b1898e9",
+    "data/v6/js/sources.json": "e115f162ec2c752009089b676a385e5d784333972966a8f7dff948384a10a7b5",
+    "data/v6/py/LICENSE": "3bb03003929be645f6557a66fcb9820f527df7ce2b51b491405d233cb191d517",
+    "data/v6/py/find_in_sorted.py": "b640b4bcb1b2c0f7875de8f13df191f4e61ddf7e6fbdcfc42d477ec60885d3c7",
+    "data/v6/py/knapsack.py": "ce8ab048641f73e89cf0f196237a0c13d1e78025f6c44f4e92e4fd834f10123b",
+    "data/v6/py/lis.py": "fe9e751f62674299be95f5026c30c778ec331eb449caaa9a13f6b2908e44a016",
+    "data/v6/py/sqrt.py": "e3623a160e6ada452b36ce0bd2370fc031943e2c1ae93aae5f0c82865e083ebf"
+  }
+}
