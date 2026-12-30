@@ -15,17 +15,19 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-2025]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa # v0.11.4
         with:
           pixi-version: v0.87.0
           run-install: false
           cache: false
       - run: pixi install --locked
-      - run: pixi run --locked reproduce
+      - run: pixi run reproduce
+      - run: git diff --exit-code -- pixi.toml pixi.lock live/cpu/uv.lock
       - run: pixi run --locked python scripts/package.py
       - run: pixi run --locked python scripts/package.py --submission

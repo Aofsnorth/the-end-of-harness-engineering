@@ -21,12 +21,12 @@ Push-Location (Join-Path $directory 'TEOHE')
 try {
     $env:GIT_CEILING_DIRECTORIES = $directory
     if ($Offline) { $env:npm_config_offline = 'true' }
-    foreach ($item in '.git','.pixi','node_modules','reports','data/derived','TEOHE-Codex','AGENTS.md') {
+    foreach ($item in '.git','.pixi','node_modules','reports/index.html','reports/capstone.html','reports/slides.html','data/derived','TEOHE-Codex','AGENTS.md') {
         if (Test-Path -LiteralPath $item) { throw "Unexpected input $item" }
     }
     pixi install --locked
     if ($LASTEXITCODE -ne 0) { throw 'Locked installation failed' }
-    pixi run --locked reproduce
+    pixi run --locked reproduce-offline
     if ($LASTEXITCODE -ne 0) { throw 'Reproduction failed' }
     if ((Get-Content -Raw -LiteralPath 'data/derived/SHA256SUMS') -ne $expectedFiles) {
         throw 'Derived hashes differ'

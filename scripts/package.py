@@ -7,9 +7,10 @@ import re
 from subprocess import check_output
 import tomllib
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from fetch_data import verified_inputs
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = {"src", "tests", "scripts", "docs", "report", "live", ".github", "data"}
+ALLOWED = {"src", "tests", "scripts", "docs", "report", "live", ".github", "data", "metadata"}
 ROOT_FILES = {
     ".gitattributes", ".gitignore", "CITATION.cff", "LICENSE", "README.md", "biome.json",
     "package-lock.json", "package.json", "pixi.lock", "pixi.toml", "tsconfig.json",
@@ -30,9 +31,10 @@ def release_version(root):
 
 def files():
     inventory = check_output(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT)
-    for item in sorted(set(inventory.decode().split("\0")) - {""}):
+    inputs = set(verified_inputs(ROOT))
+    for item in sorted((set(inventory.decode().split("\0")) - {""}) | inputs):
         path = Path(item)
-        if path.parts[0] not in ALLOWED and item not in ROOT_FILES:
+        if path.parts[0] not in ALLOWED and item not in ROOT_FILES and item != "reports/capstone.qmd":
             raise ValueError(f"Review unlisted file before packaging: {item}")
         if (EXCLUDE & set(part.lower() for part in path.parts) or ".." in path.parts
                 or path.is_absolute() or path.name.startswith(".env") or (ROOT / path).is_symlink()
@@ -54,6 +56,10 @@ def deliverables():
     if names:
         raise ValueError("Missing derived files")
     yield "data/derived/SHA256SUMS", manifest
+    capstone = ROOT / "reports/capstone.html"
+    if "TEOHE" not in capstone.read_text(encoding="utf8") or "v6-results" in capstone.read_text(encoding="utf8"):
+        raise ValueError("Incomplete main result")
+    yield "reports/capstone.html", capstone
     for item in ["reports/index.html", "reports/slides.html"]:
         path = ROOT / item
         html = path.read_text(encoding="utf8")

@@ -4,24 +4,39 @@
 
 Bisakah agent memperbaiki cara kerjanya sendiri dengan biaya yang masuk akal? Proyek ini membandingkan jawaban satu pekerja, upaya ulang, perubahan kebijakan dan pembagian peran. Penilaian akhir berlangsung terpisah dari model.
 
-## Mulai dari hasil yang bisa diperiksa
+## Cara mereproduksi hasil utama
 
-Pasang Git dan Pixi 0.87.0. Dari direktori utama salinan sumber lengkap jalankan dua perintah berikut. Internet diperlukan untuk paket pertama. Reproduksi tidak membutuhkan akun AI, kunci API, instalasi Pi atau GPU.
+1. **Apa yang diuji?** Studi eksploratif ini membandingkan tujuh strategi pada delapan perbaikan ekspresi. Ukur keberhasilan, waktu dan token per solusi. Hasil utama berasal dari LFM3 dan Nanbeige.
+2. **Apa kaitannya dengan publikasi?** Ini proyek capstone yang belum diterbitkan. [Protokol V6](docs/adr/v6.md) dan [landasan riset](docs/RISET.md) menjelaskan sumber serta perbedaannya dengan studi sebelumnya.
+3. **Apa isi repositori?** `src/` memuat pengendali dan penguji, `data/` memuat rencana dan tugas, `metadata/` mencatat asal data, `scripts/` menjalankan audit, `tests/` memeriksa regresi dan `reports/capstone.qmd` menghasilkan laporan utama.
+4. **Hardware dan perangkat lunak apa yang diperlukan?** Git, Pixi 0.87.0, Windows x64 atau Linux x86_64 (glibc ≥ 2.28 untuk demo CPU). Perintah baku menggunakan CPU dan mengunduh bobot Qwen sekitar 1 GB, di luar ukuran paket. Siapkan internet saat pemasangan pertama. Tidak perlu kunci API atau Pi global. Replikasi GPU memerlukan Windows x64 dan GPU NVIDIA yang mendukung runtime CUDA 12.8. Lihat [lingkungan](docs/toolchain.md) dan [inferensi](docs/LIVE.md).
+5. **Bagaimana menjalankannya?** Klon revisi yang dinilai ke folder kosong. Catat hash yang ditampilkan agar hasil dapat ditelusuri. Pada ZIP sumber, mulai dari langkah Pixi di dalam folder `TEOHE`.
 
 ```sh
+git clone https://github.com/Aofsnorth/the-end-of-harness-engineering.git
+cd the-end-of-harness-engineering
+git rev-parse HEAD
 pixi install --locked
 pixi run reproduce
 ```
 
-| Perintah | Fungsi | Keluaran utama |
+6. **Output apa yang diperiksa?** Buka `reports/capstone.html`. Pada arsip, V6 meluluskan 7/8 soal LFM3 dan 8/8 soal Nanbeige. Cocokkan dengan `data/derived/v6.md`. Buka juga `logs/cpu-…-report/cpu.html` sesuai jalur di terminal. Pastikan ada panggilan nyata, 14 percobaan dan nol galat layanan. Skor Qwen dilaporkan seperti yang diukur. [Panduan demonstrasi tiga menit](docs/SIDANG.md) menjelaskan perbedaan kedua hasil.
+7. **Bagaimana mengutip dan menghubungi penulis?** Gunakan tombol *Cite this repository* atau [CITATION.cff](CITATION.cff), sertakan hash Git dan kutip penelitian asal secara terpisah. Laporkan masalah lewat [GitHub Issues](https://github.com/Aofsnorth/the-end-of-harness-engineering/issues) dengan versi sistem dan pesan galat yang telah disamarkan.
+
+| Perintah | Pekerjaan yang dijalankan | Keluaran utama |
 |---|---|---|
-| `pixi run reproduce` | Perintah baku saat ini (analisis luring, tes, audit, laporan) | `data/derived/`, `reports/index.html`, `reports/slides.html` |
-| `pixi run reproduce-offline` | Reproduksi komputasional eksplisit dari arsip asli tanpa GPU/model | `data/derived/`, `reports/index.html`, `reports/slides.html` |
-| `pixi run reproduce-full` | Reproduksi eksperimen V6 ujung-ke-ujung (Windows x64 CUDA 12.8, unduh & verifikasi SHA-256 LFM3-1.7B + Nanbeige4.3-3B, 112 percobaan berurutan, audit ulang, perbandingan & laporan Quarto terpisah) | `logs/<run-id>-{lfm3,nanbeige}.jsonl`, `logs/<run-id>-report/replication.html` |
+| `pixi run reproduce` | Analisis arsip, tes, audit, laporan dan demo inferensi baru di CPU | Kedua keluaran di bawah |
+| `pixi run reproduce-offline` | Periksa hash, putar ulang jejak dan hitung ulang statistik tanpa memuat model | `reports/capstone.html`, `data/derived/` |
+| `pixi run reproduce-cpu` | Unduh atau periksa Qwen2.5-Coder-0.5B-Instruct, jalankan tujuh strategi pada dua soal dan audit hasil | `logs/cpu-…-report/cpu.html` |
+| `pixi run reproduce-full` | Analisis arsip, siapkan LFM3-1.7B dan Nanbeige4.3-3B, jalankan 112 percobaan baru di GPU dan bandingkan dengan arsip | `logs/<id>-report/replication.html` dan `comparison.json` |
 
-`pixi run reproduce-full` menjalankan `reproduce-offline` lebih dulu, tidak menimpa arsip `data/v6/`, dan melaporkan hasil apa adanya termasuk bila berbeda dari referensi. Untuk memeriksa prasyarat tanpa mengunduh atau menjalankan GPU, gunakan `pixi run --locked python scripts/reproduce_full.py --check-only`.
+Demo CPU menguji jalur inferensi pada model dan sampel berbeda. Untuk mengulang pengukuran utama dari bobot asli, pilih `reproduce-full`. Setelah `pixi run inputs`, periksa prasyarat GPU dengan `pixi run --locked python scripts/reproduce_full.py --check-only`. Hasil baru tersimpan di `logs/`. Laporan tambahan `reports/index.html` dan `reports/slides.html` mencakup riwayat studi.
 
-Buka **[laporan](reports/index.html)** dan **[slide sidang](reports/slides.html)** setelah render. Gunakan tombol panah pada presentasi. [Panduan toolchain](docs/toolchain.md) menjelaskan platform, lock dan penggunaan ulang cache. [Panduan live](docs/LIVE.md) menjelaskan cara menghasilkan respons baru dengan GPU.
+### Ketersediaan data dan lisensi
+
+`pixi run inputs` mengambil 26 log dan 26 berkas checksum dari [revisi publik tetap](https://github.com/Aofsnorth/the-end-of-harness-engineering/tree/d7fef4e/data), memeriksa [manifest SHA-256](metadata/raw-sha256.json) dan menjadikannya hanya-baca. Skrip mengutamakan objek Git lokal dan memakai HTTPS jika riwayat tidak tersedia. `reproduce-offline` berarti tanpa inferensi. Pada mesin baru, paket dan data yang belum tersedia tetap memerlukan jaringan. Untuk bekerja terputus, siapkan cache Pixi dan npm, lalu periksa data dengan `pixi run --locked python scripts/fetch_data.py --offline`. [Rincian pengarsipan](docs/adr/archived-inputs.md).
+
+Kode dan dokumentasi perangkat lunak mengikuti [MIT](LICENSE). Cuplikan Phaser menyertakan [MIT 2018](data/v6/js/license.txt) dan [MIT 2020](data/v6/js/LICENSE.md), QuixBugs menyertakan [MIT](data/v6/py/LICENSE). Teks penelitian dan log eksperimen belum memiliki lisensi terbuka tersendiri. Ketersediaan publik tidak memberikan izin tambahan untuk redistribusi. Lisensi model dan bahan pihak ketiga tetap mengikuti sumbernya. Bobot, kredensial dan cache tidak disertakan.
 
 ## Versi, model dan batas penggunaan
 
@@ -47,7 +62,7 @@ Biaya mencakup seluruh kegagalan dan sekali kalibrasi per varian V6. NA berarti 
 
 Ke-112 percobaan menggunakan dua model lokal melalui Pi tanpa alat. Tujuh strategi memperoleh batas yang sama. Setiap soal menguji satu ekspresi JavaScript dengan lokasi yang diberikan termasuk ketika sumbernya Python. [Pemeriksaan tambahan](docs/adr/v6-integration.md) menguji jawaban akhir dalam fungsi asal dan memberi putusan yang sama. Uji McNemar eksak V6 melawan V4 menghasilkan p = 1,00 dan 0,50. Sampel ini belum mendukung kesimpulan umum tentang model lain, tugas repositori lengkap atau harness eksternal. Profil Transformers tambahan yang kompatibel memperoleh label `extension`.
 
-Lihat [protokol](docs/adr/v6.md), [katalog dan hash](data/v6/index.json), [analisis kegagalan](docs/STATUS.md), [panduan demonstrasi](docs/SIDANG.md), serta [cara mengulang inferensi](docs/LIVE.md). Sesudah reproduksi, telusuri dua contoh berikut.
+Lihat [audit prompt dan replikasi](docs/adr/verified-reproduction.md), [protokol](docs/adr/v6.md), [katalog dan hash](data/v6/index.json), [analisis kegagalan](docs/STATUS.md), [panduan demonstrasi](docs/SIDANG.md), serta [cara mengulang inferensi](docs/LIVE.md). Sesudah reproduksi, telusuri dua contoh berikut.
 
 ```sh
 pixi run --locked node cli.mts explain-v6 data/v6/nanbeige.jsonl py-lis
@@ -184,14 +199,14 @@ Hanya strategi adaptif melewati langkah perubahan. Pekerja menerima deskripsi da
 | [Pengendali](src/controller.mts) dan [penilai](src/evaluator.mts) | Reservasi, replay, tes publik dan privat |
 | [Strategi adaptif](src/adaptive.mts), [konfirmasi](src/confirmation/) dan [rencana terkunci](data/confirmation-plan.json) | Pi, revisi bersyarat, TEOHE v3, biaya dan perbandingan berpasangan |
 | [Transfer](src/transfer/), [adapter](docs/adr/portable.md) dan [protokol v4](docs/adr/transfer.md) | Perbandingan dengan Retry, pemformatan dan pencarian tanpa model pada dua profil |
-| [Katalog](data/index.json), [data mentah](data/raw/) | Pilihan percobaan lengkap dan checksum. Hasil baru di `logs/` tidak otomatis dimasukkan |
+| [Katalog](data/index.json), [manifest data mentah](metadata/raw-sha256.json) | Pilihan percobaan lengkap dan checksum. Hasil baru di `logs/` tidak otomatis dimasukkan |
 | `data/derived/` | Ringkasan, CSV percobaan utama, materi Quarto dan hash hasil |
 | [Pembelajaran](docs/learning.md) dan [latihan sidang](docs/SIDANG.md) | B3, B4, C3 dan pertanyaan untuk dijelaskan sendiri |
 | [Bantuan AI](docs/AI.md), [sitasi](CITATION.cff), [lisensi](LICENSE) | Asal kontribusi, pengutipan dan batas lisensi |
 
 ## Validasi
 
-Paket `TEOHE-0.2.0-v6-submission.zip` memuat sumber, data, hasil turunan, laporan dan presentasi. Setelah ekstraksi, buka `TEOHE/reports/index.html` untuk membaca hasil tanpa memasang perangkat lunak. Paket `TEOHE-0.2.0-v6-source.zip` hanya berisi bahan reproduksi. Kedua paket tidak menyertakan bobot atau cache. Dari checkout Git, buat keduanya sesudah `pixi run --locked reproduce` dengan `pixi run --locked python scripts/package.py` lalu `pixi run --locked python scripts/package.py --submission`. Periksa SHA-256 ZIP terhadap berkas pendamping. Pada Windows, `pwsh -NoProfile -File scripts/verify-package.ps1 -Offline` memeriksa kedua hash ZIP dan mereproduksi hasil dari ekstraksi sumber menggunakan cache.
+Paket `TEOHE-0.2.0-v6-submission.zip` memuat sumber, data, hasil turunan, laporan dan presentasi. Setelah ekstraksi, buka `TEOHE/reports/capstone.html` untuk membaca hasil tanpa memasang perangkat lunak. Paket `TEOHE-0.2.0-v6-source.zip` hanya berisi bahan reproduksi. Kedua paket tidak menyertakan bobot atau cache. Dari checkout Git, buat keduanya sesudah `pixi run --locked reproduce-offline` dengan `pixi run --locked python scripts/package.py` lalu `pixi run --locked python scripts/package.py --submission`. Periksa SHA-256 ZIP terhadap berkas pendamping. Pada Windows, `pwsh -NoProfile -File scripts/verify-package.ps1 -Offline` memeriksa kedua hash ZIP dan mereproduksi hasil dari ekstraksi sumber menggunakan cache.
 
 `pixi run check` menjalankan pemeriksaan tipe strict, format, lint dan tes. `pixi run demo` adalah simulasi. `pixi run smoke` dan `pixi run integration` memerlukan Pi dan ekstensi, tetapi menggunakan HTTP sintetis. Lihat [uji empat mekanisme SoL-Pi](docs/adr/sol-components.md) dan [port nonresmi QuixBugs](docs/adr/quix.md).
 

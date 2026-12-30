@@ -8,16 +8,37 @@ import unittest
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 from audit_transfer import DATA
-from reproduce_full import (
-    build_comparison,
-    compare_model,
-    read_run,
-    validate_run_id,
-    write_report_files,
-)
+from reproduce_full import result_code, validate_run_id
+from replica_compare import build_comparison, compare_model, read_run
+from replica_report import write_report_files
 
 
 class ReproduceFullTests(unittest.TestCase):
+    def test_repeated_failure_with_different_error_is_not_agreement(self):
+        path = DATA / "v6/lfm3.jsonl"
+        orig, repl = (read_run(path, "lfm3") for _ in range(2))
+        failed = next(r for r in repl["results"]["pi"].values() if not r["pass"])
+        failed["error"] = "timeout"
+        diff = compare_model(orig, repl)
+        self.assertEqual(diff["agreedTrials"], 55)
+        self.assertEqual(diff["mismatches"][0]["replicationError"], "timeout")
+
+    def test_runtime_and_system_changes_block_a_successful_exit(self):
+        orig = {k: read_run(DATA / "v6" / f"{k}.jsonl", k) for k in ("lfm3", "nanbeige")}
+        repl = {k: read_run(DATA / "v6" / f"{k}.jsonl", k) for k in orig}
+        codes = dict.fromkeys(orig, 0)
+        self.assertEqual(result_code(build_comparison("unit", orig, repl, codes)), 0)
+        self.assertEqual(result_code(build_comparison("unit", orig, repl, {**codes, "lfm3": 1})), 2)
+        self.assertEqual(result_code(build_comparison("unit", orig, repl, {**codes, "lfm3": 2})), 2)
+        repl["lfm3"]["runtime"]["torch"] = "unplanned"
+        repl["nanbeige"]["piBundle"] = "changed"
+        repl["nanbeige"]["messages"]["systemDigest"] = "changed"
+        comparison = build_comparison("unit", orig, repl, codes)
+        self.assertEqual(result_code(comparison), 3)
+        self.assertFalse(comparison["models"][0]["identity"]["runtime"])
+        self.assertFalse(comparison["models"][1]["identity"]["piBundle"])
+        self.assertFalse(comparison["models"][1]["identity"]["system"])
+
     def test_validate_run_id_enforces_safe_prefix_and_length(self):
         self.assertEqual(validate_run_id("repro-v6-20261230-120000"), "repro-v6-20261230-120000")
         for bad in ("", "Bad", "../evil", "a" * 51, "has space", "under_score"):
