@@ -1,0 +1,19 @@
+{
+  "schema": "TEOHE-cpu-1",
+  "profile": "qwen-coder",
+  "tasks": ["js-center", "py-search"],
+  "runtime": {
+    "device": "cpu",
+    "transformers": "4.57.6",
+    "torch": "2.10.0+cpu",
+    "python": "3.12.16",
+    "threads": 2,
+    "seed": 1729,
+    "attention": "sdpa",
+    "cache": "KV within request only",
+    "format": "safetensors FP32",
+    "effectiveMode": "greedy_search",
+    "repetitionPenalty": 1,
+    "cuda": null
+  }
+}
