@@ -2,6 +2,10 @@
 
 Pembaruan 30 Desember 2026 WIB. Studi awal diukur dari HEAD `67d68e1` ditambah berkas kerja. Kedua manifest V6 mencatat `5510706` ditambah berkas kerja. Identitas Git pada log tetap mencerminkan keadaan saat pengukuran. Deadline awal 30 Desember, jam belum ditetapkan. Status ini membedakan kelulusan perangkat lunak dari kelulusan jawaban AI.
 
+## V7 · Pilot per profil
+
+[Panduan V7](V7.md) memisahkan eksperimen CPU yang berjalan lewat `pixi run reproduce` dari pilot GPU. Rencana dan kode pengukuran dikunci pada `aaf8f05`. Pengujian awal Qwen sebelum commit ini telah menyelesaikan 18 percobaan tanpa galat setelah perbaikan direktori cache Windows. Seluruh strategi menyelesaikan satu dari dua tugas. Validasi mempertahankan 16 pemeriksaan awal. Pengukuran sebelum commit merupakan bukti pengembangan. Laporan dari checkout bersih yang bersangkutan menjadi acuan pengumpulan. Klaim tentang arsip dan rilis di bagian historis di bawah tetap terkait dengan revisinya.
+
 ## Cara membaca riwayat ini
 
 Catatan milestone 0–12 mempertahankan nama perintah dan hasil pada saat pengukuran. Di versi saat ini, gunakan `pixi run reproduce-offline` untuk analisis arsip yang dahulu disebut `reproduce`. Tugas `pixi run reproduce` sekarang juga menjalankan demo CPU. Lihat [perintah terkini](toolchain.md) dan [panduan tiga menit](SIDANG.md).

@@ -4,13 +4,15 @@
 
 Bisakah agent memperbaiki cara kerjanya sendiri dengan biaya yang masuk akal? Proyek ini membandingkan jawaban satu pekerja, upaya ulang, perubahan kebijakan dan pembagian peran. Penilaian akhir berlangsung terpisah dari model.
 
+**Edisi eksperimen V7.** Perintah standar menghasilkan [pilot V7](docs/V7.md) dari inferensi Qwen baru di CPU. Bandingkan V7 dengan V6 per soal, termasuk biaya memilih kebijakan. V7 masih dalam tahap penelitian. Gunakan revisi yang menyertakan `data/v7/smoke.plan.json`. Selama cabang ini belum diterbitkan, pakai ZIP sumber V7 atau clone lokal dari cabang yang diuji.
+
 ## Cara mereproduksi hasil utama
 
-1. **Apa yang diuji?** Studi eksploratif ini membandingkan tujuh strategi pada delapan perbaikan ekspresi. Ukur keberhasilan, waktu dan token per solusi. Hasil utama berasal dari LFM3 dan Nanbeige.
-2. **Apa kaitannya dengan publikasi?** Ini proyek capstone yang belum diterbitkan. [Protokol V6](docs/adr/v6.md) dan [landasan riset](docs/RISET.md) menjelaskan sumber serta perbedaannya dengan studi sebelumnya.
-3. **Apa isi repositori?** `src/` memuat pengendali dan penguji, `data/` memuat rencana dan tugas, `metadata/` mencatat asal data, `scripts/` menjalankan audit, `tests/` memeriksa regresi dan `reports/capstone.qmd` menghasilkan laporan utama.
+1. **Apa yang diuji?** Apakah memilih jatah pemeriksaan lokal secara terpisah untuk setiap profil menghemat waktu dan token per solusi? V7 menguji enam strategi pada dua soal di CPU. Arsip V6 berisi tujuh strategi pada delapan soal untuk LFM3 dan Nanbeige.
+2. **Apa kaitannya dengan publikasi?** Ini capstone yang belum diterbitkan. Lihat [pemetaan 13 paper V7](docs/adr/v7-evidence.md), [protokol V6](docs/adr/v6.md) serta [landasan riset](docs/RISET.md).
+3. **Apa isi repositori?** `src/` memuat pengendali dan penguji, `data/` memuat rencana dan tugas, `metadata/` mencatat asal data, `scripts/` menjalankan audit, `tests/` memeriksa regresi. Sumber Quarto berada di `reports/capstone.qmd` dan `reports/v7.qmd`.
 4. **Hardware dan perangkat lunak apa yang diperlukan?** Git, Pixi 0.87.0, Windows x64 atau Linux x86_64 (glibc ≥ 2.28 untuk demo CPU). Perintah baku menggunakan CPU dan mengunduh bobot Qwen sekitar 1 GB, di luar ukuran paket. Siapkan internet saat pemasangan pertama. Tidak perlu kunci API atau Pi global. Replikasi GPU memerlukan Windows x64 dan GPU NVIDIA yang mendukung runtime CUDA 12.8. Lihat [lingkungan](docs/toolchain.md) dan [inferensi](docs/LIVE.md).
-5. **Bagaimana menjalankannya?** Klon revisi yang dinilai ke folder kosong. Catat hash yang ditampilkan agar hasil dapat ditelusuri. Pada ZIP sumber, mulai dari langkah Pixi di dalam folder `TEOHE`.
+5. **Bagaimana menjalankannya?** Klon revisi yang dinilai ke folder kosong. Perintah Git berikut berlaku setelah revisi itu tersedia pada cabang utama. Cocokkan SHA dengan revisi pengumpulan. Pada ZIP sumber, periksa checksum dan mulai dari langkah Pixi di dalam folder `TEOHE`.
 
 ```sh
 git clone https://github.com/Aofsnorth/the-end-of-harness-engineering.git
@@ -20,15 +22,17 @@ pixi install --locked
 pixi run reproduce
 ```
 
-6. **Output apa yang diperiksa?** Buka `reports/capstone.html`. Pada arsip, V6 meluluskan 7/8 soal LFM3 dan 8/8 soal Nanbeige. Cocokkan dengan `data/derived/v6.md`. Buka juga `logs/cpu-…-report/cpu.html` sesuai jalur di terminal. Pastikan ada panggilan nyata, 14 percobaan dan nol galat layanan. Skor Qwen dilaporkan seperti yang diukur. [Panduan demonstrasi tiga menit](docs/SIDANG.md) menjelaskan perbedaan kedua hasil.
+6. **Output apa yang diperiksa?** Buka `reports/v7.html`. Pastikan ID sesuai dengan terminal dan `reports/v7.json`. Periksa 6 percobaan persiapan, 12 evaluasi, panggilan model nyata, nol galat layanan dan keputusan validasi. Skor serta waktu boleh berubah. Demo V6 terpisah menghasilkan 14 percobaan baru di `logs/cpu-…-report/cpu.html`. Untuk arsip, cocokkan `reports/capstone.html` dengan `data/derived/v6.md`. V6 meluluskan 7/8 soal LFM3 dan 8/8 soal Nanbeige. Lihat [panduan demonstrasi tiga menit](docs/SIDANG.md) dan [lembar replikasi rekan](docs/REPRODUKSI-REKAN.md).
 7. **Bagaimana mengutip dan menghubungi penulis?** Gunakan tombol *Cite this repository* atau [CITATION.cff](CITATION.cff), sertakan hash Git dan kutip penelitian asal secara terpisah. Laporkan masalah lewat [GitHub Issues](https://github.com/Aofsnorth/the-end-of-harness-engineering/issues) dengan versi sistem dan pesan galat yang telah disamarkan.
 
 | Perintah | Pekerjaan yang dijalankan | Keluaran utama |
 |---|---|---|
-| `pixi run reproduce` | Analisis arsip, tes, audit, laporan dan demo inferensi baru di CPU | Kedua keluaran di bawah |
+| `pixi run reproduce` | Analisis arsip, tes, audit, laporan dan dua eksperimen CPU berurutan | Keluaran tiga perintah berikut |
+| `pixi run v7-smoke` | Uji V7 dengan Qwen lokal, validasi kebijakan, replay dan uji manipulasi | `reports/v7.html`, `logs/v7-…-report/summary.json` |
 | `pixi run reproduce-offline` | Periksa hash, putar ulang jejak dan hitung ulang statistik tanpa memuat model | `reports/capstone.html`, `data/derived/` |
 | `pixi run reproduce-cpu` | Unduh atau periksa Qwen2.5-Coder-0.5B-Instruct, jalankan tujuh strategi pada dua soal dan audit hasil | `logs/cpu-…-report/cpu.html` |
 | `pixi run reproduce-full` | Analisis arsip, siapkan LFM3-1.7B dan Nanbeige4.3-3B, jalankan 112 percobaan baru di GPU dan bandingkan dengan arsip | `logs/<id>-report/replication.html` dan `comparison.json` |
+| `pixi run v7-live --config data/v7/pilot.json` | Pilot V7 terpisah di kedua model GPU secara bergantian | `logs/v7-…-report/v7.html` per model |
 
 Demo CPU menguji jalur inferensi pada model dan sampel berbeda. Untuk mengulang pengukuran utama dari bobot asli, pilih `reproduce-full`. Setelah `pixi run inputs`, periksa prasyarat GPU dengan `pixi run --locked python scripts/reproduce_full.py --check-only`. Hasil baru tersimpan di `logs/`. Laporan tambahan `reports/index.html` dan `reports/slides.html` mencakup riwayat studi.
 
@@ -40,7 +44,7 @@ Kode dan dokumentasi perangkat lunak mengikuti [MIT](LICENSE). Cuplikan Phaser m
 
 ## Versi, model dan batas penggunaan
 
-**0.2.0** adalah versi perangkat lunak yang dicocokkan dengan `package.json`, `pixi.toml` dan `CITATION.cff` saat membuat paket. **V4, V5 dan V6** menandai strategi. Penanda `v6` pada ZIP menunjukkan edisi studi Phaser dan QuixBugs yang juga menyertakan studi terdahulu. Identitas snapshot sumber dapat dicatat terpisah dengan `git rev-parse HEAD`.
+**0.2.0** adalah versi perangkat lunak yang dicocokkan dengan `package.json`, `pixi.toml` dan `CITATION.cff` saat membuat paket. V4 hingga V7 menandai strategi. Akhiran `v7` pada ZIP menandai edisi penelitian, tanpa mengubah nomor rilis. Catat revisi sumber dengan `git rev-parse HEAD`.
 
 Kebijakan tidak memilih jawaban berdasarkan nama model, ID soal atau tabel jawaban. Ia dirancang khusus untuk satu ekspresi aritmetika JavaScript. Operator mutasi, batas, contoh dan aturan format bersifat tetap. Profil di [jalur transfer v4](docs/adr/portable.md) mendukung penambahan model teks Transformers yang kompatibel melalui [bagian 6](docs/LIVE.md). Jalur pengukuran resmi v5 dibatasi pada dua profil yang dibekukan. Tambahkan studi terpisah jika ingin menilai v5 dengan profil baru. Dukungan untuk format bobot, adapter atau agen berkakas lain belum otomatis tersedia.
 
@@ -206,7 +210,7 @@ Hanya strategi adaptif melewati langkah perubahan. Pekerja menerima deskripsi da
 
 ## Validasi
 
-Paket `TEOHE-0.2.0-v6-submission.zip` memuat sumber, data, hasil turunan, laporan dan presentasi. Setelah ekstraksi, buka `TEOHE/reports/capstone.html` untuk membaca hasil tanpa memasang perangkat lunak. Paket `TEOHE-0.2.0-v6-source.zip` hanya berisi bahan reproduksi. Kedua paket tidak menyertakan bobot atau cache. Dari checkout Git, buat keduanya sesudah `pixi run --locked reproduce-offline` dengan `pixi run --locked python scripts/package.py` lalu `pixi run --locked python scripts/package.py --submission`. Periksa SHA-256 ZIP terhadap berkas pendamping. Pada Windows, `pwsh -NoProfile -File scripts/verify-package.ps1 -Offline` memeriksa kedua hash ZIP dan mereproduksi hasil dari ekstraksi sumber menggunakan cache.
+Paket `TEOHE-0.2.0-v7-submission.zip` memuat bahan reproduksi, keluaran analisis, laporan dan presentasi. Setelah ekstraksi, buka `TEOHE/reports/v7.html` dan `TEOHE/reports/capstone.html`. Paket `TEOHE-0.2.0-v7-source.zip` hanya berisi bahan reproduksi. Keduanya mengecualikan bobot dan log baru. Lihat [cara membuat dan memverifikasi paket](docs/V7.md#paket).
 
 `pixi run check` menjalankan pemeriksaan tipe strict, format, lint dan tes. `pixi run demo` adalah simulasi. `pixi run smoke` dan `pixi run integration` memerlukan Pi dan ekstensi, tetapi menggunakan HTTP sintetis. Lihat [uji empat mekanisme SoL-Pi](docs/adr/sol-components.md) dan [port nonresmi QuixBugs](docs/adr/quix.md).
 
