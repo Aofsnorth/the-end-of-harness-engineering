@@ -1,0 +1,240 @@
+{
+  "schema": "TEOHE-confirmation-1",
+  "phase": "confirmation",
+  "evaluator": "4b3b196cbc5f063d64512c1835cf00483a113edfb4e3baf61cd57b7f09a3396d",
+  "limits": {
+    "ms": 180000,
+    "reserveMs": 1500,
+    "calls": 4,
+    "tokens": 16384,
+    "context": 4096
+  },
+  "design": {
+    "arms": [
+      "pi",
+      "retry4Plain",
+      "teohe3Plain"
+    ],
+    "tasks": [
+      "duration",
+      "rook",
+      "parity",
+      "digit",
+      "partners",
+      "triangle",
+      "wages",
+      "median",
+      "tip",
+      "series",
+      "quotient",
+      "mirror"
+    ],
+    "seed": 1729,
+    "repeats": 1
+  },
+  "order": [
+    {
+      "task": "rook",
+      "arm": "retry4Plain",
+      "rep": 1
+    },
+    {
+      "task": "duration",
+      "arm": "pi",
+      "rep": 1
+    },
+    {
+      "task": "digit",
+      "arm": "pi",
+      "rep": 1
+    },
+    {
+      "task": "triangle",
+      "arm": "retry4Plain",
+      "rep": 1
+    },
+    {
+      "task": "wages",
+      "arm": "teohe3Plain",
+      "rep": 1
+    },
+    {
+      "task": "mirror",
+      "arm": "pi",
+      "rep": 1
+    },
+    {
+      "task": "quotient",
+      "arm": "pi",
+      "rep": 1
+    },
+    {
+      "task": "rook",
+      "arm": "teohe3Plain",
+      "rep": 1
+    },
+    {
+      "task": "tip",
+      "arm": "retry4Plain",
+      "rep": 1
+    },
+    {
+      "task": "series",
+      "arm": "pi",
+      "rep": 1
+    },
+    {
+      "task": "duration",
+      "arm": "retry4Plain",
+      "rep": 1
+    },
+    {
+      "task": "median",
+      "arm": "pi",
+      "rep": 1
+    },
+    {
+      "task": "quotient",
+      "arm": "retry4Plain",
+      "rep": 1
+    },
+    {
+      "task": "mirror",
+      "arm": "retry4Plain",
+      "rep": 1
+    },
+    {
+      "task": "tip",
+      "arm": "teohe3Plain",
+      "rep": 1
+    },
+    {
+      "task": "parity",
+      "arm": "pi",
+      "rep": 1
+    },
+    {
+      "task": "triangle",
+      "arm": "pi",
+      "rep": 1
+    },
+    {
+      "task": "series",
+      "arm": "teohe3Plain",
+      "rep": 1
+    },
+    {
+      "task": "digit",
+      "arm": "teohe3Plain",
+      "rep": 1
+    },
+    {
+      "task": "digit",
+      "arm": "retry4Plain",
+      "rep": 1
+    },
+    {
+      "task": "parity",
+      "arm": "teohe3Plain",
+      "rep": 1
+    },
+    {
+      "task": "triangle",
+      "arm": "teohe3Plain",
+      "rep": 1
+    },
+    {
+      "task": "partners",
+      "arm": "retry4Plain",
+      "rep": 1
+    },
+    {
+      "task": "partners",
+      "arm": "teohe3Plain",
+      "rep": 1
+    },
+    {
+      "task": "series",
+      "arm": "retry4Plain",
+      "rep": 1
+    },
+    {
+      "task": "parity",
+      "arm": "retry4Plain",
+      "rep": 1
+    },
+    {
+      "task": "tip",
+      "arm": "pi",
+      "rep": 1
+    },
+    {
+      "task": "duration",
+      "arm": "teohe3Plain",
+      "rep": 1
+    },
+    {
+      "task": "wages",
+      "arm": "retry4Plain",
+      "rep": 1
+    },
+    {
+      "task": "wages",
+      "arm": "pi",
+      "rep": 1
+    },
+    {
+      "task": "partners",
+      "arm": "pi",
+      "rep": 1
+    },
+    {
+      "task": "mirror",
+      "arm": "teohe3Plain",
+      "rep": 1
+    },
+    {
+      "task": "median",
+      "arm": "retry4Plain",
+      "rep": 1
+    },
+    {
+      "task": "median",
+      "arm": "teohe3Plain",
+      "rep": 1
+    },
+    {
+      "task": "rook",
+      "arm": "pi",
+      "rep": 1
+    },
+    {
+      "task": "quotient",
+      "arm": "teohe3Plain",
+      "rep": 1
+    }
+  ],
+  "locked": {
+    "docs/adr/confirmation.md": "eb7cb2467c6af2635787dd930f3d47b6a2b5dbfd3d9bc01d27d87921938ac383",
+    "src/confirmation/problems.mts": "38d9b02a953f794ef73a6682924d8fb5beb7bd3a7afcf8071c4f42541d84bd07",
+    "src/confirmation/grade.mts": "816b97ee461d349fec2eca7a75a73c0414a62c6f433af9575b20aaeaf7cf7be8",
+    "src/confirmation/protocol.mts": "36ee99ca535e5639bd299a1ad4f3a8bc6fe32e06d592cb18e3268b01afd76864",
+    "src/confirmation/runner.mts": "4af7dd4c41057668bc142ae3ede7daa081fc02ea79342aef8c807e3b885c4e5b",
+    "src/confirmation/study.mts": "0e4b7b906dbcdd3a1d7e61820e1c409170dd49de6581bbd2ae14425d51f046e8",
+    "src/confirmation/compare.mts": "1eeb9778a8def22047046314e7a958123e74467eb4f8e2181c82bef4877bed54",
+    "src/statistics.mts": "49341291cb22f179600d199e577d1913283d6168bb1c5f2b759516b9201a2829",
+    "src/adaptive.mts": "b6b59e921d1f90f4704189cb68e55cc391a7098a2a6061a3bd602a35bfea47ff",
+    "src/strategies.mts": "6dec7a30e2cf72403ef9a615e5dde2371b65f992d158395fd67c07ac42b29214",
+    "src/teams/delegation.mts": "72dfccd68bafa40044dc86ea8414687ccb7be6bac63d5b7504797d593fb30bc5",
+    "src/policy-edit.mts": "466f08c2e9ac2b93102ddfa625377f1d18db26b9af61c55aa075800e104136af",
+    "src/controller.mts": "e5ce65d4ecf8f9b042e57785776c550010a8f02a103db51fc1671fc02a5d5bdd",
+    "src/bridge.mts": "97b560723c875671070d09b04d0a79d4b54386fd0d6788a666570b522ea6a12e",
+    "src/trace.mts": "73322eed3837e64a52df930ab6c6c9df2cc99abbaf69454dcd403a3885576880",
+    "src/design.mts": "d35f9b58852789f43682b4ef330c6bb3fa99b5166bab6cb66f7dbf3975c898c0",
+    "pi.mts": "508e09e8b8e7ff4ccd0df0c8062dfae7b129d4ef03a1f0a9889313674345555a",
+    "live/runtime.py": "7cf6856708325c165d108d2cbf7506c380a95611ecef77e775b0a0d64d58b641",
+    "live/serve.py": "7e02074877f4a6ab12061573e7c01385ad5b80062e2d9382fd0f8813b8a15299",
+    "live/session.py": "d71f35bbc29e45c77cc1531bdc0ccb7007b8e3ce77ae31a69fc1cc3e6b11709a",
+    "live/checkpoint.py": "c3e152c39416f76427f937bdc27d1dc0fdce1dbe282dd0a0dc933e7f9aa2a983"
+  }
+}
