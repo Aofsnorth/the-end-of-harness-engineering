@@ -1,0 +1,50 @@
+[
+  {
+    "file": "Wrap.js",
+    "source": "https://raw.githubusercontent.com/phaserjs/phaser/4cb1641f111188ba1a338e3c0e79acd07568e67c/src/math/Wrap.js",
+    "raw": "b356c390785d2d9d33b895b86fa927221175f8021d1449c7e7f0c9067213c332",
+    "normalized": "b356c390785d2d9d33b895b86fa927221175f8021d1449c7e7f0c9067213c332"
+  },
+  {
+    "file": "FromPercent.js",
+    "source": "https://raw.githubusercontent.com/phaserjs/phaser/1ebfdef9e80bdf35fc83c6613e7cc7dbd6bd8fae/src/math/FromPercent.js",
+    "raw": "8cac46a79606c8b1125c95cb7a0fc64c6b412cc3402f8646dafc89812782c329",
+    "normalized": "8cac46a79606c8b1125c95cb7a0fc64c6b412cc3402f8646dafc89812782c329"
+  },
+  {
+    "file": "GetCenter.js",
+    "source": "https://raw.githubusercontent.com/phaserjs/phaser/e342480ca49de5b1190400ded8af07c5a2e8fa11/src/geom/rectangle/GetCenter.js",
+    "raw": "636dd98c3e90485b2718141e116010845ac44671c6b6bb41c21718cee853e205",
+    "normalized": "be81870fc00e090fe1642c6e6a2c393c6faba273492da66a2147b4b34624d41e"
+  },
+  {
+    "file": "FitOutside.js",
+    "source": "https://raw.githubusercontent.com/phaserjs/phaser/4240f6c4affb4599e49312c00f4b9e5a68795110/src/geom/rectangle/FitOutside.js",
+    "raw": "29c057c87a3a6341714912f4e23818116387623d2457ad291681c938601028e9",
+    "normalized": "29c057c87a3a6341714912f4e23818116387623d2457ad291681c938601028e9"
+  },
+  {
+    "file": "LICENSE.md",
+    "source": "https://raw.githubusercontent.com/phaserjs/phaser/4cb1641f111188ba1a338e3c0e79acd07568e67c/LICENSE.md",
+    "raw": "7daf539dfe294d96c756418f4206aca95a282a7040137662ba4b72840eaf1e08",
+    "normalized": "7daf539dfe294d96c756418f4206aca95a282a7040137662ba4b72840eaf1e08"
+  },
+  {
+    "file": "LICENSE.md",
+    "source": "https://raw.githubusercontent.com/phaserjs/phaser/1ebfdef9e80bdf35fc83c6613e7cc7dbd6bd8fae/LICENSE.md",
+    "raw": "7daf539dfe294d96c756418f4206aca95a282a7040137662ba4b72840eaf1e08",
+    "normalized": "7daf539dfe294d96c756418f4206aca95a282a7040137662ba4b72840eaf1e08"
+  },
+  {
+    "file": "license.txt",
+    "source": "https://raw.githubusercontent.com/phaserjs/phaser/e342480ca49de5b1190400ded8af07c5a2e8fa11/license.txt",
+    "raw": "9335e6b58a29742aacb18265d3ec1329afac7f70edff01e8b2c06c327b1898e9",
+    "normalized": "9335e6b58a29742aacb18265d3ec1329afac7f70edff01e8b2c06c327b1898e9"
+  },
+  {
+    "file": "license.txt",
+    "source": "https://raw.githubusercontent.com/phaserjs/phaser/4240f6c4affb4599e49312c00f4b9e5a68795110/license.txt",
+    "raw": "9335e6b58a29742aacb18265d3ec1329afac7f70edff01e8b2c06c327b1898e9",
+    "normalized": "9335e6b58a29742aacb18265d3ec1329afac7f70edff01e8b2c06c327b1898e9"
+  }
+]

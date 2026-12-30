@@ -1,0 +1,113 @@
+import { type Case, repair } from './cases.mts';
+
+// Each projection preserves the observable of one broken branch in a historical Phaser release.
+export const js: readonly Case[] = Object.freeze([
+  repair(
+    'js-center',
+    'rectangle-midpoint',
+    'A rectangle has left edge at horizontal coordinate x and right edge at coordinate y. Return the horizontal coordinate of its center. Both coordinates are signed integers, x < y. Keep fractional results.',
+    'y/2',
+    [
+      [2, 8, 5],
+      [-7, 3, -2],
+      [0, 5, 2.5],
+    ],
+    [
+      [-6, -1, -3.5],
+      [5, 6, 5.5],
+      [-8, 8, 0],
+    ],
+    [
+      [1, 12, 6.5],
+      [-19, -13, -16],
+      [-10, 0, -5],
+      [4, 11, 7.5],
+      [26, 70, 48],
+      [-128, 64, -32],
+      [0, 16, 8],
+      [-3, 2, -0.5],
+    ],
+    'data/v6/js/GetCenter.js',
+  ),
+  repair(
+    'js-fit',
+    'aspect-cover',
+    'Scale a rectangle to cover a region of width x and height 1. Preserve its width-to-height ratio y. Return the smallest possible scaled height. Inputs are positive integers, x >= y and y is a power of two. Keep fractional results.',
+    'x*y',
+    [
+      [6, 2, 3],
+      [7, 4, 1.75],
+      [5, 1, 5],
+    ],
+    [
+      [4, 4, 1],
+      [17, 8, 2.125],
+      [50, 2, 25],
+    ],
+    [
+      [1, 1, 1],
+      [2, 2, 1],
+      [3, 2, 1.5],
+      [10, 4, 2.5],
+      [8, 1, 8],
+      [35, 16, 2.1875],
+      [72, 8, 9],
+      [129, 64, 2.015625],
+    ],
+    'data/v6/js/FitOutside.js',
+  ),
+  repair(
+    'js-progress',
+    'fractional-interpolation',
+    'A progress marker moves at constant speed from coordinate x to coordinate y. Return its coordinate after three eighths of the journey. Both coordinates are signed integers with x < y. Keep fractional results.',
+    '(y-x)*3/8',
+    [
+      [2, 10, 5],
+      [-6, 2, -3],
+      [0, 4, 1.5],
+    ],
+    [
+      [4, 5, 4.375],
+      [-4, 12, 2],
+      [-9, -1, -6],
+    ],
+    [
+      [1, 2, 1.375],
+      [-5, 0, -3.125],
+      [10, 26, 16],
+      [-3, 5, 0],
+      [0, 32, 12],
+      [20, 30, 23.75],
+      [-16, -12, -14.5],
+      [-100, 100, -25],
+    ],
+    'data/v6/js/FromPercent.js',
+  ),
+  repair(
+    'js-wrap',
+    'periodic-boundary',
+    'A repeating track of y slots starts at slot zero. Return the slot reached after moving x steps forward from zero. The last slot is y minus one. Integers satisfy y > 0 and 0 <= x <= y.',
+    'x',
+    [
+      [3, 8, 3],
+      [6, 6, 0],
+      [0, 4, 0],
+    ],
+    [
+      [1, 1, 0],
+      [6, 7, 6],
+      [10, 10, 0],
+    ],
+    [
+      [0, 1, 0],
+      [2, 2, 0],
+      [1, 9, 1],
+      [7, 8, 7],
+      [8, 8, 0],
+      [23, 50, 23],
+      [200, 200, 0],
+      [42, 43, 42],
+    ],
+    'data/v6/js/Wrap.js',
+  ),
+]);
