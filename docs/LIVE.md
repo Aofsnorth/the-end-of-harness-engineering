@@ -1,6 +1,37 @@
-# Inferensi lokal di Windows
+# Reproduksi dan inferensi lokal
 
-Reproduksi angka arsip tidak memerlukan langkah di halaman ini. Untuk eksperimen segar, gunakan satu GPU NVIDIA yang cukup kosong, driver yang kompatibel dengan PyTorch CUDA 12.8, Git, Pixi 0.87.0, dan uv 0.12.23. Windows 11 Pro 10.0.28000 dan RTX 4060 Laptop 8 GiB adalah konfigurasi yang diuji. Sediakan ruang untuk lingkungan CUDA, cache wheel, dan bobot BF16 sekitar 3,46 GB. Jangan menjalankan dua model bersamaan.
+Dari akar clone bersih, gunakan Git dan Pixi 0.87.0. Jalankan `pixi install --locked` lalu pilih perintah sesuai tujuan. Instalasi awal membutuhkan jaringan. Siapkan satu salinan kerja per proses agar `npm ci` tidak mengganti dependensi proses lain.
+
+| Perintah | Pekerjaan | Bukti yang diperiksa |
+| --- | --- | --- |
+| `pixi run reproduce` | Analisis arsip dan demo CPU | Kedua keluaran di bawah |
+| `pixi run reproduce-offline` | Pulihkan [arsip](adr/archived-inputs.md), putar ulang evaluasi dan hitung ulang angka tanpa inferensi | `reports/capstone.html` dan `data/derived/summary.json` |
+| `pixi run reproduce-cpu` | Jalankan Qwen2.5-Coder-0.5B-Instruct secara lokal pada dua soal V6 | `logs/cpu-…-report/cpu.html`, `summary.json` dalam folder yang sama dan log JSONL sesuai ID |
+| `pixi run reproduce-full` | Analisis arsip dan ulangi pengukuran V6 pada LFM3-1.7B serta Nanbeige4.3-3B | `logs/<id>-report/replication.html`, `comparison.json` dan dua log GPU |
+
+**Demo CPU.** Baca [profil, lisensi, dan kebutuhan CPU](../live/cpu/README.md). Pixi memasang uv, lalu peluncur memakai `live/cpu/uv.lock` untuk lingkungan terpisah. Bobot sekitar 988 MB diambil sekali dan diverifikasi setiap pemakaian. [Jadwal](../data/cpu-study.json) mencakup `js-center` dan `py-search` masing-masing dengan tujuh strategi. Program menilai jawaban, memutar ulang log dan memeriksa jumlah panggilan, waktu serta token. Untuk memeriksa lagi tanpa inferensi, ganti `ID-CPU` dengan ID lengkap yang dicetak, termasuk awalan `cpu-`, dalam `pixi run --locked node scripts/cpu-study.mts ID-CPU audit`. Hasil CPU menguji jalur inferensi. Penelitian utama memakai dua model GPU dan delapan soal, termasuk kedua soal demo.
+
+**Replikasi GPU.** Gunakan Windows x64 dengan driver NVIDIA yang mendukung CUDA 12.8 dan `nvidia-smi`. Pengukuran awal memakai Windows 11 Pro 10.0.28000 dan RTX 4060 Laptop 8 GiB. Sediakan ruang untuk dua lingkungan CUDA, cache paket dan bobot sekitar 3,46 GB serta 8,34 GB. Baca [lisensi LFM](https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f72dfe953f534820b0cbbbff63b003fd2d43ced5/LICENSE) dan [ketentuan pemuatan Nanbeige](adr/nanbeige.md) terlebih dahulu. Dua modul Python Nanbeige yang hash-nya dikunci berjalan dengan hak proses pengguna.
+
+```powershell
+pixi run --locked reproduce-full --check-only
+pixi run --locked reproduce-full --run-id ulang-v6-01
+```
+
+Pemeriksaan pertama mendata prasyarat setelah analisis arsip. Status berkas tersedia belum membuktikan bobot bisa dimuat. Perintah kedua memeriksa Pi, SoL-Pi, pustaka dan checkpoint, lalu menjalankan 56 percobaan per model secara berurutan. Tanpa `--run-id`, program membuat ID dari waktu UTC. Gunakan ID baru setiap kali. Opsi `--skip-install` mengharuskan lingkungan inferensi sudah tersedia. Opsi `--skip-fetch` mewajibkan checkpoint sudah tersedia dan tetap memeriksa hash.
+
+Pertahankan kedua log `logs/ulang-v6-01-{lfm3,nanbeige}.jsonl` beserta masing-masing `.sha256`. Jalankan `pixi run --locked reproduce-full --audit-run ulang-v6-01` untuk mengaudit ulang pasangan itu tanpa GPU ke `logs/ulang-v6-01-checked-report/`. Program menolak penimpaan. Periksa kecocokan identitas dan pasangan kelulusan serta galat. Kode keluar 0 dapat menyertai selisih skor. Kode 2 pada perbandingan menunjukkan galat eksekusi dan 3 menunjukkan identitas berbeda. Jika replay berhenti atau checksum gagal, simpan bukti dan telusuri penyebabnya sebelum mengutip hasil.
+
+**Audit prompt tanpa inferensi.** `pixi run --locked prompt-audit` memeriksa model, urutan pesan, alat dan pembacaan cache yang tercatat. Untuk menghitung token kembali dengan tokenizer asli sesudah menyiapkan lingkungan GPU, jalankan dua perintah berikut.
+
+```powershell
+.local/infer/Scripts/python.exe scripts/audit_prompts.py --tokenize lfm3
+.local/nan-infer/Scripts/python.exe scripts/audit_prompts.py --tokenize nanbeige
+```
+
+Nilai `instructionOnly` mengukur instruksi awal. `systemTokens` mencakup metadata tambahan Pi, dihitung terpisah dari percakapan. `input` sudah mencakup seluruh prompt setelah template. Jangan menjumlahkan ketiganya.
+
+Bagian 1 sampai 10 menjelaskan langkah manual di Windows untuk menelusuri atau mengulang studi tertentu. Lewati pemasangan manual apabila peluncur otomatis sudah menyiapkan lingkungan yang cocok.
 
 ## 1. Siapkan data dan perangkat lunak
 
@@ -8,9 +39,9 @@ Mulai dari akar proyek. Periksa [LFM Open License 1.0](https://huggingface.co/Li
 
 ```powershell
 pixi install --locked
-pixi run reproduce
-uv venv .local/infer --python 3.12.15
-uv pip install --python .local/infer/Scripts/python.exe -r live/requirements-win.txt --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match --only-binary :all:
+pixi run --locked reproduce-offline
+pixi run --locked uv venv .local/infer --python 3.12.15
+pixi run --locked uv pip install --python .local/infer/Scripts/python.exe -r live/requirements-win.txt --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match --only-binary :all:
 .local/infer/Scripts/python.exe live/checkpoint.py
 pixi run npm ci --prefix live/pi --ignore-scripts --no-fund --no-audit
 git clone https://github.com/NVlabs/SoL-Pi.git .local/sol
@@ -76,7 +107,7 @@ Setiap arsip mencatat identitas mesin, urutan, checksum kode, anggaran, prompt y
 
 ```powershell
 pixi run node scripts/archive.mts demo-01 pilot "Demo stok" "Pengembangan terpisah dari hasil utama."
-pixi run reproduce
+pixi run --locked reproduce-offline
 ```
 
 Perintah tersebut menambahkan data ke katalog lokal. Jangan menjalankannya bila hanya ingin melihat skor demo. Tipe katalog mencakup `pilot`, `quix`, `learn`, `batch`, satu `confirmation` utama dan dua arsip `transfer` utama. Analisis tidak memperbarui arsip. Eksperimen baru yang gagal tidak boleh dibuang berdasarkan hasilnya. Jangan menyertakan log mentah di luar katalog, profil mesin pribadi, kredensial atau bobot ke Git.
@@ -98,14 +129,14 @@ Perintah `confirm freeze` dipakai satu kali saat menyusun protokol. Ia menolak m
 
 ## 6. Menjalankan TEOHE v4 dan Retry pada dua model
 
-Untuk membaca skor tanpa GPU, gunakan dua perintah audit ini setelah `pixi run reproduce`.
+Untuk membaca skor tanpa GPU, gunakan dua perintah audit ini setelah `pixi run --locked reproduce-offline`.
 
 ```powershell
 pixi run node cli.mts transfer audit data/raw/transfer-lfm3.jsonl
 pixi run node cli.mts transfer audit data/raw/transfer-qwen-coder.jsonl
 ```
 
-Langkah terakhir reproduksi menjalankan [pemeriksaan kedua](../scripts/audit_transfer.py) dengan Python. Ia membaca ulang 96 percobaan dari JSONL dan mencocokkan baris CSV, penggunaan token, jumlah pemeriksaan publik, selisih skor dan nilai p eksak dengan keluaran analisis TypeScript. Jalankan `pixi run python scripts/audit_transfer.py` untuk memeriksa tabel yang sudah ada tanpa menimpanya. Pemeriksaan tersebut tidak menghasilkan respons baru.
+Reproduksi mencakup [pemeriksaan kedua](../scripts/audit_transfer.py) dengan Python. Ia membaca ulang 96 percobaan dari JSONL dan mencocokkan baris CSV, penggunaan token, jumlah pemeriksaan publik, selisih skor dan nilai p eksak dengan keluaran analisis TypeScript. Jalankan `pixi run python scripts/audit_transfer.py` untuk memeriksa tabel yang sudah ada tanpa menimpanya. Pemeriksaan tersebut tidak menghasilkan respons baru.
 
 Untuk menghasilkan jawaban baru, ikuti instalasi bagian 1. Sediakan juga ruang untuk bobot [Qwen Coder](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct) dan periksa lisensinya. Checkout SoL diperlukan untuk identifikasi versi di manifes. Jalur transfer menjalankan Pi tanpa ekstensi. Gunakan ID baru dan tunggu sampai setiap proses selesai. Periksa status keluar setiap perintah. Kode 2 dari studi yang selesai dapat menandakan kegagalan layanan dalam data.
 
@@ -124,7 +155,7 @@ Untuk model lain, gunakan kunci baru seperti `uji-01` dan buat `data/profiles/uj
 
 ## 7. Menguji Nanbeige4.3-3B melawan Pi dan Retry
 
-Untuk membaca hasil asli tanpa GPU, jalankan `pixi run --locked reproduce` lalu gunakan perintah berikut sesuai keperluan.
+Untuk membaca hasil asli tanpa GPU, jalankan `pixi run --locked reproduce-offline` lalu gunakan perintah berikut sesuai keperluan.
 
 ```powershell
 pixi run node cli.mts one-shot audit data/supplement/nanbeige-pi.jsonl
@@ -135,9 +166,9 @@ pixi run node cli.mts explain-transfer data/supplement/nanbeige.jsonl matrix
 Untuk inferensi baru, siapkan Pixi, npm lokal untuk Pi dan checkout SoL seperti bagian 1. Langkah yang memasang lingkungan LFM3 dan mengunduh bobotnya dapat dilewati bila hanya menguji Nanbeige. Pelajari [keputusan pemuatan dan konsekuensi keamanan](adr/nanbeige.md) dan [model penerbit](https://huggingface.co/Nanbeige/Nanbeige4.3-3B). Sediakan ruang untuk lingkungan kedua, cache paket dan bobot berukuran 8,34 GB. Skrip berikut menggunakan Python 3.12.15 dalam lingkungan terpisah.
 
 ```powershell
-uv venv .local/nan-infer --python 3.12.15
-uv pip install --python .local/nan-infer/Scripts/python.exe -r live/requirements-nanbeige-win.txt --only-binary :all: --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match
-uv pip check --python .local/nan-infer/Scripts/python.exe
+pixi run --locked uv venv .local/nan-infer --python 3.12.15
+pixi run --locked uv pip install --python .local/nan-infer/Scripts/python.exe -r live/requirements-nanbeige-win.txt --only-binary :all: --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match
+pixi run --locked uv pip check --python .local/nan-infer/Scripts/python.exe
 .local/nan-infer/Scripts/python.exe live/nanbeige_checkpoint.py --fetch
 .local/nan-infer/Scripts/python.exe -u live/nanbeige.py replikasi-nan-01
 pixi run node cli.mts one-shot audit logs/replikasi-nan-01-pi.jsonl
@@ -191,7 +222,7 @@ Uji langsung memerlukan executable dan paket sesuai versi di rencana. Seluruh 96
 
 ## 9. Perbaikan lokal sebelum inferensi pada 12 soal baru
 
-**Analisis tanpa GPU.** Setelah `pixi install --locked` dan `pixi run --locked reproduce`, gunakan salah satu perintah berikut. Keluaran audit memuat semua pasangan hasil, termasuk soal yang lulus tes publik tetapi gagal pada penilaian akhir. Perintah penjelasan memeriksa checksum dan memutar ulang seluruh log sebelum menampilkan satu soal.
+**Analisis tanpa GPU.** Setelah `pixi install --locked` dan `pixi run --locked reproduce-offline`, gunakan salah satu perintah berikut. Keluaran audit memuat semua pasangan hasil, termasuk soal yang lulus tes publik tetapi gagal pada penilaian akhir. Perintah penjelasan memeriksa checksum dan memutar ulang seluruh log sebelum menampilkan satu soal.
 
 ```powershell
 pixi run --locked node cli.mts fresh audit data/fresh/lfm3.jsonl
@@ -217,7 +248,7 @@ Replikasi tetap berada di `logs/`. Pembuatan arsip referensi pertama menggunakan
 
 ## 10. V6 pada cuplikan Phaser dan QuixBugs
 
-**Reproduksi luring.** Dari salinan bersih pasang lingkungan dengan `pixi install --locked` lalu jalankan `pixi run --locked reproduce`. Pengunduhan dependensi diperlukan bila cache kosong. Rangkaian ini memeriksa pengunci sumber, memainkan kembali keputusan dan penilaian, menguji fungsi secara terpisah, menyusun laporan beserta presentasi, lalu menghitung ulang biaya dan pasangan hasil dengan Python. Reproduksi log tidak menaksir ulang waktu GPU. Langkah khusus setelah instalasi dan reproduksi dapat dijalankan sebagai berikut.
+**Reproduksi luring.** Dari salinan bersih pasang lingkungan dengan `pixi install --locked` lalu jalankan `pixi run --locked reproduce-offline`. Unduhan diperlukan jika paket atau arsip yang dibutuhkan tidak tersedia secara lokal. Rangkaian ini memeriksa pengunci sumber, memainkan kembali keputusan dan penilaian, menguji fungsi secara terpisah, menyusun laporan beserta presentasi, lalu menghitung ulang biaya dan pasangan hasil dengan Python. Reproduksi log tidak menaksir ulang waktu GPU. Langkah khusus setelah instalasi dan reproduksi dapat dijalankan sebagai berikut.
 
 ```powershell
 pixi run --locked node cli.mts v6 audit data/v6/lfm3.jsonl

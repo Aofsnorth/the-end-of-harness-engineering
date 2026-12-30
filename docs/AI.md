@@ -13,3 +13,7 @@ Codex membantu merancang dan menulis strategi, runner, evaluasi, audit, dokument
 Codex membantu merancang protokol, kebijakan, implementasi, pemeriksaan, dokumentasi, pengumpulan lokal dan analisis. Agen terpisah menyiapkan kasus Phaser serta QuixBugs dan memeriksa pemetaan operasi ke sumber. Pengembang meninjau tugas sebelum pembekuan. Studi ini eksploratif. Pemilihan soal dan desain kebijakan tidak sepenuhnya buta satu sama lain. Empat operator perbaikan dan aturan penghentian ditulis terlebih dahulu. Seleksi otomatis hanya mengatur urutan operator dengan contoh lama.
 
 Pengukuran utama memakai rencana yang dibekukan sebelum inferensi. Pemeriksaan fungsi asal dirancang setelah pengukuran dimulai, dikunci terpisah sebelum melihat skor dan tidak memberi umpan balik ke model. Ekspresi rujukan dalam tes regresi menguji perangkat lunak. Tidak ada jawaban buatan yang dihitung sebagai keberhasilan model. Riwayat commit lokal mempertahankan pemisahan antara sumber, arsip dan analisis.
+
+## Reproduksi dan audit
+
+Pemilik melaporkan adanya bantuan AI lain pada perubahan alur reproduksi. Codex membantu meninjau alur tersebut, memisahkan analisis arsip, demo CPU dan replikasi GPU, menyusun audit pesan serta pemeriksaan integritas, dan memperbarui dokumentasi. Rencana demo CPU menggunakan dua soal yang telah diketahui. Simpan hasilnya terpisah dari studi GPU. Pengujian otomatis dan tinjauan agen AI tidak memenuhi peran rekan mahasiswa yang mengulang hasil secara mandiri dari README.

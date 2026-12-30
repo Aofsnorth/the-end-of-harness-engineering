@@ -1,5 +1,30 @@
 # Panduan mempertanggungjawabkan eksperimen
 
+## Reproduksi dalam tiga menit
+
+Tiga menit cukup untuk menunjukkan prosedur dan memeriksa bukti. Siapkan satu eksekusi lengkap sebelum presentasi. Tunjukkan ID dan waktu eksekusinya. Jika menjalankan ulang di depan penguji, sebutkan tahap yang sedang berjalan dan gunakan hasil terdahulu yang diberi label untuk langkah yang belum selesai.
+
+**0.00–0.30 · Salinan bersih.** “Saya mulai di folder kosong dengan Git, Pixi dan internet. Saya menyalin repo sesuai [README](../README.md), lalu mencatat revisi dan memastikan berkas sumber belum diubah.” Tunjukkan `git rev-parse HEAD` dan keluaran kosong `git status --short`. Cocokkan revisinya dengan yang diuji. Jangan memakai folder lama berisi model dan laporan sebagai bukti clone bersih.
+
+**0.30–1.00 · Perintah.** Ketik dari akar clone.
+
+```sh
+pixi install --locked
+pixi run reproduce
+```
+
+“Perintah pertama memastikan versi alat cocok dengan berkas kunci. Perintah kedua memulihkan data dari revisi yang ditetapkan, memeriksa checksum, menguji kode, mengolah arsip, dan menjalankan model lokal di CPU.” Tunjukkan satu nama berkas dan SHA-256 di `metadata/raw-sha256.json`. Bila pemeriksaan gagal, simpan galat dan hentikan kesimpulan.
+
+**1.00–1.45 · Hasil utama.** “Untuk mereproduksi angka penelitian, perangkat lunak memutar ulang jawaban yang tersimpan, memeriksa keputusan dan menilai ulang hasilnya. Python memeriksa perhitungan TypeScript. Quarto menyusun tabel dari keluaran baru.” Buka `reports/capstone.html`. Cocokkan baris V6 dengan entri `v6-lfm3` dan `v6-nanbeige` di `data/derived/summary.json`. Acuan arsip masing-masing 7/8 dan 8/8. Waktu GPU berasal dari rekaman awal. Tunjukkan satu jejak dengan perintah berikut.
+
+```sh
+pixi run --locked node cli.mts explain-v6 data/v6/lfm3.jsonl py-search
+```
+
+**1.45–2.30 · Bukti inferensi baru.** “Qwen2.5-Coder-0.5B-Instruct diunduh saat bobot belum ada. Program memverifikasi bobot, menjalankan dua soal dengan tujuh metode di CPU, lalu menyimpan jawaban baru.” Buka `logs/cpu-…-report/cpu.html` dari ID yang sama dengan terminal. Tunjukkan model, jumlah panggilan, galat dan satu respons di `logs/cpu-….jsonl`. Empat belas percobaan dapat memakai jumlah panggilan berbeda. Skor demo terpisah dari tabel utama.
+
+**2.30–3.00 · Pemeriksaan independen.** “Untuk mengukur ulang kedua model utama, `pixi run reproduce-full` menjalankan 112 percobaan pada Windows dengan GPU NVIDIA. Bandingkan tiap pasangan hasil dan galat di `replication.html`. Waktu dan jawaban dapat berubah. Rekan yang mengulang dari README mencatat revisi, perangkat, perintah, keluaran aktual, dan masalah yang ditemui.” Lihat [panduan inferensi](LIVE.md) untuk rincian tiap mode.
+
 ## Narasi singkat
 
 Pertanyaan penelitian saya adalah apakah agent dapat mengubah cara kerjanya untuk menyelesaikan tugas baru dengan lebih baik setelah biaya belajar ikut dihitung. Model yang sama dijalankan melalui beberapa strategi. Model mengusulkan perbaikan, pengendali membatasi sumber daya, lalu penguji terpisah menilai jawaban. Pada tugas sederhana pun, sebagian usulan gagal format dan harus ditolak. Hasil ini memberi diagnosis teknis tentang hambatan sebelum manfaat evolusi dapat diuji secara meyakinkan.
