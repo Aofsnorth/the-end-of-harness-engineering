@@ -13,20 +13,22 @@ typescript = "==5.9.3"
 uv = "==0.14.0"
 
 [tasks]
+inputs = "python scripts/fetch_data.py"
+prompt-audit = { cmd = "python scripts/audit_prompts.py", depends-on = ["inputs"] }
 deps = "npm ci --include=dev --ignore-scripts --no-fund --no-audit --prefer-offline"
 typecheck = { cmd = 'node "$CONDA_PREFIX/lib/node_modules/typescript/bin/tsc" -p tsconfig.json', depends-on = ["deps"] }
 format = "biome format --write ."
 format-check = "biome format ."
 lint = "biome lint --diagnostic-level=warn --error-on-warnings ."
 # Bound concurrent Wasm runtimes during offline replay on memory-limited hosts.
-test = { cmd = 'node --test --test-concurrency=2 tests.mts "tests/*.test.mts"', depends-on = ["deps"] }
-test-runtime = "python -m unittest discover -s tests -p 'test_*.py'"
+test = { cmd = 'node --test --test-concurrency=2 tests.mts "tests/*.test.mts"', depends-on = ["deps", "inputs"] }
+test-runtime = { cmd = "python -m unittest discover -s tests -p 'test_*.py'", depends-on = ["inputs"] }
 check = { depends-on = ["typecheck", "format-check", "lint", "test", "test-runtime"] }
 demo = "node cli.mts demo"
 smoke = "node cli.mts smoke"
 integration = "node --test integration.mts"
 live = { cmd = "node cli.mts live", depends-on = ["deps"] }
-analyze = { cmd = "node cli.mts analyze", depends-on = ["deps"] }
+analyze = { cmd = "node cli.mts analyze", depends-on = ["deps", "inputs"] }
 render = 'QUARTO_DENO_DOM="$DENO_DOM_PLUGIN" quarto render report/index.qmd --output-dir ../reports'
 slides = 'QUARTO_DENO_DOM="$DENO_DOM_PLUGIN" quarto render report/slides.qmd --output-dir ../reports'
 report = { depends-on = ["analyze", "render", "slides"] }
@@ -34,8 +36,10 @@ audit-transfer = { cmd = "python scripts/audit_transfer.py", depends-on = ["anal
 audit-harness = { cmd = "python scripts/audit_harness.py", depends-on = ["analyze"] }
 audit-fresh = { cmd = "python scripts/audit_fresh.py", depends-on = ["analyze"] }
 audit-v6 = { cmd = "python scripts/audit_v6.py", depends-on = ["analyze"] }
-reproduce = { depends-on = ["check", "report", "audit-transfer", "audit-harness", "audit-fresh", "audit-v6"] }
-reproduce-offline = { depends-on = ["check", "report", "audit-transfer", "audit-harness", "audit-fresh", "audit-v6"] }
+capstone = { cmd = "python scripts/render_capstone.py", depends-on = ["audit-v6", "prompt-audit"] }
+reproduce-offline = { depends-on = ["check", "report", "audit-transfer", "audit-harness", "audit-fresh", "capstone"] }
+reproduce-cpu = { cmd = "python scripts/run_cpu.py", depends-on = ["inputs", "deps"] }
+reproduce = { depends-on = ["reproduce-offline", "reproduce-cpu"] }
 reproduce-full = { cmd = "python scripts/reproduce_full.py", depends-on = ["reproduce-offline"] }
 
 # quarto.cmd from conda-forge loses quotes around paths containing spaces.

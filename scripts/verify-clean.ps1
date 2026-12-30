@@ -17,7 +17,7 @@ try {
         git clone --local --no-hardlinks --quiet -- . $path
         if ($LASTEXITCODE -ne 0) { throw 'Cannot clone local HEAD' }
         foreach ($file in $files) {
-            if ($file -match '(^|/)(TEOHE-Codex|AGENTS.md|\.local|\.pixi|node_modules|logs|reports|\.env[^/]*)(/|$)') { throw "Excluded file $file" }
+            if ($file -ne 'reports/capstone.qmd' -and $file -match '(^|/)(TEOHE-Codex|AGENTS.md|\.local|\.pixi|node_modules|logs|reports|\.env[^/]*)(/|$)') { throw "Excluded file $file" }
             $from = Join-Path $root $file
             $to = Join-Path $path $file
             if ((Get-Item -LiteralPath $from).LinkType) { throw "Unexpected link $file" }
@@ -29,7 +29,7 @@ try {
             Write-Output "Copy $index, $($files.Count) source files, $(git rev-parse --short HEAD)"
             pixi install --locked
             if ($LASTEXITCODE -ne 0) { throw "Locked install failed in $path" }
-            pixi run reproduce
+            pixi run --locked reproduce-offline
             if ($LASTEXITCODE -ne 0) { throw "Reproduction failed in $path" }
             $current = Get-Content -Raw -LiteralPath 'data/derived/SHA256SUMS'
             if ($manifest -and $current -ne $manifest) { throw 'Derived artifacts differ' }

@@ -1,0 +1,214 @@
+{
+  "source": "https://github.com/Aofsnorth/the-end-of-harness-engineering",
+  "revision": "d7fef4ee2d8a922180559a370428537602e2aaae12eea5f7307ca16d9e2bdf53",
+  "files": {
+    "data/fresh/lfm3.jsonl": {
+      "bytes": 1033994,
+      "sha256": "cacda88dec2c47d4f78a2db3128c4578cb6e9028a41779c8bb557c8cb529333f"
+    },
+    "data/fresh/lfm3.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "ac66b36375af57a4105506a278914e053bf863825a3a3e76e4898515f330715c"
+    },
+    "data/fresh/nanbeige.jsonl": {
+      "bytes": 779262,
+      "sha256": "f30b9bd1dbb90cab3db30e25b88aa3eba45417480c95b5962a9c7b2fe670be1c"
+    },
+    "data/fresh/nanbeige.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "7054be34e0e6272e666705b1b54552cfe8e211968d1ddb14a02b3368abd1e600"
+    },
+    "data/raw/ablation-plain.jsonl": {
+      "bytes": 84364,
+      "sha256": "e5bd80c477c40f0ec14f2230eb443b0113d51f4346eb726842c3d6825a81410c"
+    },
+    "data/raw/ablation-plain.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "004189e78a7999c80e5772630126064a3cca1180c36b37f035ccb4dc3762a345"
+    },
+    "data/raw/adaptive-dev.jsonl": {
+      "bytes": 90014,
+      "sha256": "0513c69f8855c763627f1dbea4addb9698fbefe7985c4e6111514cc2ba529f9c"
+    },
+    "data/raw/adaptive-dev.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "6464fcaac46bb38e386b2e51720a055e1e35f6c2a6c039799518526f30bdb81c"
+    },
+    "data/raw/b3-lfm3.jsonl": {
+      "bytes": 100198,
+      "sha256": "9cb37cd4da095ca2ce59714a9f7fa695111ae42a7dac7c6213c322c398de400f"
+    },
+    "data/raw/b3-lfm3.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "09729211fcf6ea420b0bec5d988f870bb6402ffeb1d4c41d1f4496263c0da484"
+    },
+    "data/raw/batch-lfm3.jsonl": {
+      "bytes": 10751,
+      "sha256": "5310d0400e818cbc3ca9914eab193eaaffbe8e99e84ee7c3337b7393ec287872"
+    },
+    "data/raw/batch-lfm3.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "2d46695b068181a416fd4dd544b7e3e95fc7b2d7e0c87eda0ce16be3f9c596a8"
+    },
+    "data/raw/bounded.jsonl": {
+      "bytes": 86037,
+      "sha256": "66e948bc643d2ddeaec58a268d37dcb9756696d8f03b7a89fd4cdbe40767b879"
+    },
+    "data/raw/bounded.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "607ffe8d07d2ca45bb05bbf7be1b6f412138c6838cfd26c69e8ea329ef2cc758"
+    },
+    "data/raw/clean-pair.jsonl": {
+      "bytes": 109122,
+      "sha256": "0c880116930981e22615be5a0889672ea14aecaff980e9fd51f7c1849f957458"
+    },
+    "data/raw/clean-pair.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "0c74b3f72b57bbe5b9e4d7c2bec8c9be0f75131af3d034ac68c2a7a1521f0a5f"
+    },
+    "data/raw/confirm-lfm3.jsonl": {
+      "bytes": 532010,
+      "sha256": "07918cc084bb56c04ae052347842a1089fa88ff53f9b8cec8ce2c263e8a1216c"
+    },
+    "data/raw/confirm-lfm3.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "cc64faaf26ad8646f1644c96f1d143e7fd89aef6cae95eaf2c8f3e6e3793e881"
+    },
+    "data/raw/controls.jsonl": {
+      "bytes": 185624,
+      "sha256": "08792aa4e43b394833cbed9281a268c2ede8fc20eca0da98174469a0f0e8140c"
+    },
+    "data/raw/controls.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "077df928e78e64f849a8c13ffdd7026590ac2471ba0d0c7f734d5620e6abaa70"
+    },
+    "data/raw/guided-dev.jsonl": {
+      "bytes": 89208,
+      "sha256": "f331e0e46bb2cd6cb915959c4000fc66fd060db18e0f57eb4e5acfa91b7de25a"
+    },
+    "data/raw/guided-dev.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "2b45eef204e48f11e03c95d2f2ccada28bbbc351bef53129ff1ff1344b937935"
+    },
+    "data/raw/matched-lfm3.jsonl": {
+      "bytes": 209708,
+      "sha256": "e4b14a3fb23397882f3f66084cfa6e67c04105ccd621106164639acd778e79ab"
+    },
+    "data/raw/matched-lfm3.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "11af721878da8ab13e60645a226c730074070b83b613641d504e4dcd02145c15"
+    },
+    "data/raw/mechanisms.jsonl": {
+      "bytes": 150409,
+      "sha256": "61bbcc0e4434aebc74af798387055fff66f7eaf95f30f52f3c74e183169943a0"
+    },
+    "data/raw/mechanisms.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "b68d3be1ce650d3f8860c92a25ef43920344e41f3861d71b527f23f64d9a9fa9"
+    },
+    "data/raw/pilot-lfm3.jsonl": {
+      "bytes": 378938,
+      "sha256": "d9f622a50f893c3b988021fe2b509f9f3d5c896550c75ee57dec2d66e96a33c2"
+    },
+    "data/raw/pilot-lfm3.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "47aaed2651f3a4d288538abdd77f7448c8ec74d9f8c7daa0ae107999e7890e74"
+    },
+    "data/raw/quix-lfm3.jsonl": {
+      "bytes": 68542,
+      "sha256": "acf04ed55187bcf9bf7d45a69ae249201569427c842c9d211210827ecaba5ac1"
+    },
+    "data/raw/quix-lfm3.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "7fbb476699451d4d91271ae8159091f8fc14460def0a2735bcb98a1ab571a43c"
+    },
+    "data/raw/reverse-lfm3.jsonl": {
+      "bytes": 81211,
+      "sha256": "3670564357b735dde09f997dd9da7379907e0ef581e2866d22a6e205acfb3a1b"
+    },
+    "data/raw/reverse-lfm3.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "1d16b00030b535ffb846fe4cd5b326f28b02aa078adb6477888615634b52d250"
+    },
+    "data/raw/rl-lfm3.jsonl": {
+      "bytes": 37783,
+      "sha256": "0bb85c6748c65df87477b5f121e6b184f47b17e8a9e323df90f267bc1e99b980"
+    },
+    "data/raw/rl-lfm3.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "2381e891a5c4b5b0a672ceb2b9e9327099cb8979278f8535a5aa92f56e60551f"
+    },
+    "data/raw/router-lfm3.jsonl": {
+      "bytes": 31564,
+      "sha256": "dab5c6dcd50aa86a4befc13540477c594fef01573ff75f8492ef1e40c016d852"
+    },
+    "data/raw/router-lfm3.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "99a17bfd96848fe14ecc7637aa079a4672e3ca7b85845d614e074acaa156fdf5"
+    },
+    "data/raw/stream-lfm3.jsonl": {
+      "bytes": 81683,
+      "sha256": "e8b239c9ded9747dd9521183de438bdeb28ac80310e2c9e28c1ce927bcdd119a"
+    },
+    "data/raw/stream-lfm3.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "52eb1ea22d4a20b5598d5e9cf3aecf9ec813b79f4ce0c3668f744ae18ff70105"
+    },
+    "data/raw/transfer-lfm3.jsonl": {
+      "bytes": 496696,
+      "sha256": "91ab5b7dab07614b4703acff294192141ebec5fd5db0c47bce375152d8262315"
+    },
+    "data/raw/transfer-lfm3.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "0ba1761a8792e16cc7070ca0077f68a571a5b3dbb5080b3894e260a24cdd53dc"
+    },
+    "data/raw/transfer-qwen-coder.jsonl": {
+      "bytes": 579473,
+      "sha256": "011490c9c5580660880413d8db1ba9f3ca7c8f58759f6b243edae2bbfb9df481"
+    },
+    "data/raw/transfer-qwen-coder.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "ee290299ebb080e3d36624b93d80170da122541ce38778de8e87150bf77a5cf9"
+    },
+    "data/supplement/cli-nanbeige.jsonl": {
+      "bytes": 699812,
+      "sha256": "41c1ed7c28690e5305615b275a10ac6e994ed3e0cf13974e642c2b2e76d1ad83"
+    },
+    "data/supplement/cli-nanbeige.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "e7392affd4150bbb13ec6ccf21cf8a303027628e22f9261dac1706bb67e759c9"
+    },
+    "data/supplement/nanbeige-pi.jsonl": {
+      "bytes": 61149,
+      "sha256": "764ea16c39d2392793ce2483743fa156fd308c6504b9c1944cf3e6381a465724"
+    },
+    "data/supplement/nanbeige-pi.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "eb61b03de26fe1565675c710a2deb96b361bc6853153cb5f721df7e5abb2eea5"
+    },
+    "data/supplement/nanbeige.jsonl": {
+      "bytes": 360420,
+      "sha256": "d1ddfb225fbc816fb43dcf6a4eaede3349c276fd4c55fa7b83d297503d7a286d"
+    },
+    "data/supplement/nanbeige.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "37f071cf9f2cbb5b0c7a2b1a3610330d5393d97dc65a226bd43be67a95c318ce"
+    },
+    "data/v6/lfm3.jsonl": {
+      "bytes": 841013,
+      "sha256": "eba974e3a5421d9a6f076dcb1e53908581ca5ef32a3fbc17f5d5d019d15d1240"
+    },
+    "data/v6/lfm3.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "7282074ed0452406cb522c45b58ef876acbd1f2924ad87b499f256848584143e"
+    },
+    "data/v6/nanbeige.jsonl": {
+      "bytes": 588258,
+      "sha256": "d543ca449cb69752fe7c33cf823ed480f799ff0011b25b14c0c07caa1533e851"
+    },
+    "data/v6/nanbeige.jsonl.sha256": {
+      "bytes": 65,
+      "sha256": "aad1bfe8e2e4c6e752e89fe8717f34bd0ba2154deac04c6b347a09cd34ca0ee8"
+    }
+  }
+}
