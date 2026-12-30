@@ -1,0 +1,118 @@
+---
+title: "The End Of Harness Engineering"
+subtitle: "Eksperimen agent pemrograman lokal"
+format:
+  revealjs:
+    embed-resources: true
+    theme: simple
+    slide-number: true
+    transition: none
+    width: 1280
+    height: 720
+    css: slides.css
+---
+
+## Pertanyaan penelitian
+
+Jika model tetap sama, apakah agent mampu memperbaiki cara kerjanya sendiri?
+
+**Ukur seluruh biaya mencari perubahan, mengujinya, dan menjalankan ulang tugas.**
+
+## Dua jenis perubahan
+
+**Retry** menerima contoh kegagalan lalu menulis jawaban lain.
+
+**Evolusi** mengubah instruksi atau alur pemeriksaan yang dipakai pekerja berikutnya.
+
+Keduanya perlu pembanding dengan batas sumber daya yang sama.
+
+## Siapa boleh melihat apa?
+
+1. Pekerja menerima deskripsi masalah dan kode awal.
+2. Pengusul membaca hasil tes pengembangan.
+3. Pengendali memeriksa usulan dan menjalankan ulang.
+4. Penguji terpisah menerapkan tes privat pada jawaban akhir.
+
+Kegagalan dikembalikan ke versi induk dan tetap masuk catatan.
+
+{{< include ../data/derived/slide.md >}}
+
+## Apa arti angka biaya?
+
+**Kualitas** tertinggi diraih bersama oleh v4 dan Retry + format. Keduanya menyelesaikan 10 soal yang sama.
+
+**Waktu per keberhasilan** paling rendah pada Pi. **Token per keberhasilan** paling rendah pada Claude Code.
+
+Lima keluaran mencapai batas panjang lalu gagal dikembalikan CLI. Semua biaya yang terukur tetap dihitung.
+
+## Satu kemenangan v3 atas Pi
+
+Pada soal `mirror`, pekerja mencerminkan titik x terhadap y.
+
+- Jawaban awal menyertakan komentar sehingga gagal format.
+- TEOHE dan retry menerima umpan balik. Keduanya mengirim `2*y - x` dan lulus.
+- Pemilih kebijakan belum dipanggil saat jawaban itu ditemukan.
+
+Ketika pemilih dipanggil pada sepuluh soal lain, ia selalu memilih pemeriksaan batas. Tidak ada tambahan soal yang lulus dari langkah tersebut.
+
+## Mengapa jawaban ditolak?
+
+Keluaran pada tugas stok memuat pola berikut.
+
+```text
+Math.max(x - y, 0)</think>Math.max(x - y, 0)
+```
+
+Teks tersebut gagal sebagai satu ekspresi JavaScript. Mengubah parser sesudah melihat skor akan merusak perbandingan.
+
+## Apa yang berubah pada v4?
+
+1. **Retry** memberi model hingga tiga revisi dengan informasi kegagalan publik.
+2. **Pemformatan** memeriksa ekspresi pertama bila jawaban utuh ditolak.
+3. **Pencarian** menguji perubahan kecil dari draf model dan kode awal, misalnya mengganti operator.
+
+Penguji terpisah menilai kandidat akhir. Kenaikan skor bisa berasal dari aturan buatan peneliti dan tambahan pemeriksaan.
+
+## Siapa yang memperbaiki jawaban?
+
+**LFM3 pada overlap** menghasilkan rumus benar diikuti penjelasan. Setelah mengambil ekspresi pertama, semua tes lulus. Pemformatan saja menyamai v4 di seluruh set.
+
+**Qwen pada matrix** mengulang `x*y+10` empat kali. Perubahan ketujuh menghasilkan `x*y-10`. Pencarian tanpa model juga menyelesaikan dua soal yang sama.
+
+Kemenangan atas Retry pada sampel ini mengukur kinerja sistem lengkap.
+
+## Kapan satu jawaban belum cukup?
+
+Pada soal `snap`, kita mencari kelipatan y yang paling dekat dengan x. V5 menemukan satu rumus yang lolos ketiga contoh publik.
+
+```js
+Math.floor((x + 1) / y) * y
+```
+
+| Kasus | Harapan | Rumus v5 |
+|---|---:|---:|
+| Publik · x = 17, y = 6 | 18 | 18 |
+| Privat · x = 8, y = 5 | 10 | 5 |
+
+Keunikan di antara kandidat yang diuji belum menjamin rumusnya benar. Itulah alasan kita memisahkan tes privat.
+
+## Batas kesimpulan
+
+- Tiga model lokal, dua format bobot, tugas ekspresi pendek.
+- Setiap CLI eksternal memakai Nanbeige yang sama dalam mode teks tanpa alat.
+- ObservationPack menawarkan alat, tetapi pemadatan tidak terpicu.
+- Waktu pilot terpengaruh aktivitas lain. Biaya uang belum diketahui.
+
+**Manfaat evolusi belum terbukti.** Retry mengungguli pemilih v3 pada set terdahulu. V4 dan v5 memakai aturan perbaikan tetap.
+
+## Demo sidang
+
+```sh
+pixi install --locked
+pixi run reproduce
+pixi run node cli.mts explain-fresh data/fresh/lfm3.jsonl snap
+```
+
+Periksa log satu kegagalan dan cocokkan dengan tabel. Jelaskan apa yang dapat dibuktikan oleh replay.
+
+Sumber utama meliputi SoL-Pi, HarnessTax, SylphAI dan Exo. Rincian metode serta pengungkapan bantuan AI tersedia di laporan.

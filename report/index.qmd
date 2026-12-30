@@ -1,0 +1,125 @@
+---
+title: "The End Of Harness Engineering"
+subtitle: "Bisakah agent memilih cara kerja yang lebih baik?"
+lang: id
+format:
+  html:
+    embed-resources: true
+    theme: cosmo
+    toc: true
+    toc-title: "Isi laporan"
+    css: report.css
+    code-copy: true
+---
+
+## Ringkasan
+
+**Berapa soal yang selesai jika waktu dan token dibatasi?**
+
+TEOHE v5 mencoba perubahan kecil pada ekspresi awal. Jika tepat satu perubahan lolos contoh publik setelah semua kandidat diperiksa, v5 mengirimkannya langsung ke penguji akhir. Jika ragu, v5 memakai Retry + format. Pada setiap model, enam strategi mengerjakan 12 soal baru dalam urutan acak. Setiap kombinasi diukur satu kali.
+
+{{< include ../data/derived/fresh.md >}}
+
+Pilih batas per soal untuk melihat berapa jawaban akhir yang benar dan tepat waktu. Batas penuh mencakup 16.384 token. Dua batas lain menyaring log yang sama untuk ilustrasi. Strategi tidak dijalankan ulang dengan anggaran baru. Rincian terdapat di `docs/adr/fresh-budget.md`.
+
+**V5 menyamai Retry + format pada semua soal di kedua model.** Dibanding kontrol itu, v5 mengurangi detik per keberhasilan sebesar 14,9% di LFM3 dan 12,0% di Nanbeige. Pada LFM3, v4 masih menyelesaikan dua soal tambahan dengan pemakaian per keberhasilan yang lebih rendah. Pada Nanbeige, v5 menyelesaikan lima soal, sedangkan Pi dan Retry masing-masing satu. Tidak ada bukti yang cukup untuk menyatakan keunggulan umum. Perbandingan delapan konfigurasi berikut memakai soal lain.
+
+**Biaya dan kualitas pada Nanbeige4.3-3B**
+
+Delapan konfigurasi menjalankan 12 soal yang sama dalam urutan acak. Nama CLI menunjukkan perangkat lunak yang dipakai. Semua jawaban model berasal dari Nanbeige lokal dengan NF4. Token dan waktu per soal berhasil memasukkan semua kegagalan.
+
+{{< include ../data/derived/harness.md >}}
+
+**Skor tertinggi diraih bersama oleh v4 dan Retry + format.** Keduanya lulus pada 10 soal yang sama dengan jumlah token identik. V4 memakai 112 pemeriksaan kandidat tambahan. Perbedaan waktu total kedua metode hanya 0,11 detik dan arah perbedaannya berubah di studi terpisah. Pi menggunakan waktu paling sedikit per keberhasilan. Claude Code memakai token paling sedikit per keberhasilan.
+
+Kelima galat CLI terjadi pada respons sepanjang 96 token. Dua terjadi pada Claude Code, dua pada OpenCode dan satu pada DeepSeek Harness. Gateway mencatat pemakaian dari kelimanya. Batas satu panggilan dapat merugikan CLI yang biasa melanjutkan jawaban panjang. OpenCode meluluskan `promo`, salah satu soal yang gagal diselesaikan v4. Hasil ini tidak menetapkan satu pemenang untuk tiap soal atau setiap tujuan.
+
+**Studi awal Nanbeige dengan Pi terpisah** menghasilkan 10/12 untuk v4, 6/12 untuk Pi dan 6/12 untuk Retry. Keempat tambahan keberhasilan berasal dari pemformatan. Retry + format meluluskan 10/12 dengan lebih sedikit pemeriksaan. Uji ini dan perbandingan CLI di atas memakai soal yang sama. Jumlah keluarga independen tidak bertambah.
+
+{{< include ../data/derived/transfer.md >}}
+
+**TEOHE v4 melampaui Retry pada kedua model dalam sampel.** Pada LFM3, pemformatan saja menyamai skor v4. Pada Qwen, pencarian dari kode awal tanpa model menyelesaikan dua soal yang sama dengan v4. Hasil ini menunjukkan manfaat aturan perbaikan dalam tugas terbatas. Bukti bahwa agen mampu mempelajari kebijakan yang lebih baik masih belum cukup.
+
+**Pada studi terdahulu v3 lulus dua dari dua belas soal, Pi satu dan Retry empat.** Tambahan satu keberhasilan dibanding Pi berasal dari revisi pertama sebelum pemilih kebijakan dipanggil. Waktu per keberhasilan TEOHE lebih tinggi. Data ini belum menunjukkan manfaat tambahan dari pemilih ataupun keunggulan umum pada tugas pemrograman.
+
+Studi pertama menguji v3 pada LFM3. Studi transfer menguji v4 pada LFM3 dan Qwen Coder dengan 12 soal lain. Perbandingan dilakukan antarstrategi di dalam setiap studi. Mengurangkan skor v3 dari skor v4 akan mencampur pengaruh strategi dan kesulitan soal. Pengulangan greedy pada soal lama terutama menguji stabilitas eksekusi.
+
+## Pertanyaan dan rancangan
+
+Pada bobot, metode decoding dan batas sumber daya yang sama, kapan perubahan kebijakan meningkatkan peluang lolos tes dan memangkas waktu atau biaya total per keberhasilan? Pilot awal membedakan empat jalur berikut.
+
+- **Pi** meneruskan satu permintaan melalui CLI tanpa alat bawaan.
+- **Sol** memuat ekstensi resmi dengan ObservationPack. Skema alat ikut terkirim. Ketiadaan hasil alat besar membuat pemadatan tidak terpicu.
+- **Retry** menggunakan konfigurasi Sol dan memeriksa dua jawaban dengan umpan balik pengembangan. Ia mempertahankan jawaban pertama jika jawaban kedua gagal tes pengembangan.
+- **TEOHE** menilai pekerja awal, meminta perubahan program kebijakan, lalu menjalankan pekerja ulang. Hanya perbaikan pada tes pengembangan yang dapat menggantikan induk. Usulan tidak sah menghasilkan pengulangan dengan kebijakan induk dan rollback.
+
+Kontrol berbagi plafon, tetapi jumlah panggilan aktual dan isi umpan balik dapat berbeda. Selisih antarkontrol mencerminkan gabungan pilihan desain. Hubungan sebab-akibat tiap komponen masih perlu ablasi.
+
+### Konfirmasi pada 12 soal baru
+
+Ketiga metode memakai Pi tanpa ekstensi. Pi standar di sini melakukan satu panggilan. Retry meminta revisi selama jawaban gagal dan masih ada kesempatan. TEOHE v3 melakukan upaya awal dan revisi pertama yang sama. Setelah dua kegagalan, ia menyerahkan satu kesempatan kepada pemilih kebijakan dan satu kepada pekerja terakhir. Usulan pemilih yang tidak sah mengaktifkan aturan cadangan. Teks jawaban pekerja dinilai utuh.
+
+Sebelum inferensi, kami mengunci urutan 36 percobaan, implementasi kebijakan, penguji dan cara menghitung selisih. Setiap strategi mendapat plafon empat panggilan dan 180 detik per soal. Pembanding utama adalah Pi. Retry membantu memeriksa kontribusi tambahan pemilih. Setiap soal memiliki tiga contoh publik dan delapan kasus privat. Soal disusun dengan bantuan AI. Rancangan dan keterbatasan tercatat dalam `docs/adr/confirmation.md`. [Wang dkk.](https://arxiv.org/html/2607.12227v4) memotivasi kontrol dengan anggaran sebanding. [Dwork dkk.](https://arxiv.org/abs/1506.02629) menjelaskan risiko pemakaian ulang set uji.
+
+### Transfer ke dua model pada 12 soal berbeda
+
+Ketika pemilih v3 menerima satu panggilan, pekerja kehilangan satu kesempatan untuk merevisi jawaban. V4 mempertahankan keempat kesempatan pekerja. Metode ini berasal dari pengamatan pada LFM3, sehingga kami mengujinya juga pada keluarga model lain. Kode strategi tidak menerima nama model untuk menentukan aturan.
+
+- **Retry** meminta jawaban awal dan hingga tiga revisi. Perintah revisi menyertakan jawaban sebelumnya dan umpan balik publik. Proses berhenti ketika seluruh contoh publik lulus.
+- **Retry + format** juga memeriksa ekspresi awal jika teks utuh gagal. Pemisah dan pembungkus yang boleh dihapus ditetapkan sebelum eksperimen.
+- **TEOHE v4** menambahkan pencarian saat kedua langkah tadi gagal. Ia menguji perubahan satu langkah pada draf dan kode awal secara bergiliran. Misalnya, kandidat dapat mengganti satu operator atau cara membulatkan. Kandidat pertama yang lulus contoh publik dikirim ke penguji akhir.
+- **Pencarian saja** menjalankan aturan edit dari kode awal tanpa model. Hasil ini mengukur sejauh mana aturan yang dibuat peneliti dapat menyelesaikan tugas sendiri.
+
+Sebelum inferensi kami mengunci dua profil, penguji, biaya maksimum, analisis dan urutan 48 percobaan per model. Setiap percobaan dibatasi 180 detik, 16.384 token, empat panggilan dan 64 pemeriksaan publik, termasuk hingga 56 kandidat edit. Pemeriksaan fungsi awal dan penilaian akhir di luar kuota kandidat. Semua kegagalan tetap dihitung. Setiap soal memiliki tiga kasus publik dan delapan privat. Protokol lengkap ada di `docs/adr/transfer.md`. Pemisahan kasus mengikuti pertimbangan risiko [perbaikan yang terlalu cocok dengan contoh](https://squareslab.github.io/materials/SmithOverfitting2015.pdf).
+
+### Perbandingan dengan CLI lain
+
+Studi pertama Nanbeige menjalankan Pi satu panggilan secara terpisah sebelum 48 percobaan lainnya. Studi kedua mengacak kembali seluruh pasangan soal dan metode, termasuk Pi, Retry, Retry + format dan v4. Hasil kedua studi ditampilkan secara terpisah. Seluruh CLI memakai satu layanan lokal yang sama pada studi kedua. Alat dinonaktifkan dan instruksi operator sama. Teks sistem bawaan masing-masing CLI tetap masuk konteks. Batas yang sama pada server mencegah permintaan lanjutan mendapatkan jatah ekstra.
+
+Keempat CLI tambahan mengembalikan satu jawaban. Perbandingan dengan Pi menilai pengaruh konfigurasi satu panggilan. Perbandingan dengan v4 juga memasukkan manfaat revisi, pemformatan dan pencarian. Variasi waktu meliputi proses CLI, ukuran pesan, panjang jawaban, kerja verifikasi, sistem operasi dan beban GPU. Percobaan ini belum mengukur kemampuan setiap CLI menjelajahi repositori atau mengoperasikan alat.
+
+## Metode dan pemeriksaan
+
+Pada tugas pemrograman, setiap giliran model menjalankan Pi dalam direktori baru. Adapter meratakan bagian teks dan mengganti jalur sementara dengan `/workspace` sebelum mengirim pesan ke server lokal. Model utama adalah LFM3-1.7B. Studi transfer juga memakai Qwen2.5-Coder-0.5B-Instruct. Keduanya menggunakan BF16, Transformers dan PyTorch CUDA, decoding greedy, permintaan tanpa thinking, dan satu aliran GPU. Tiap model memakai template dan tokenizer aslinya. Skema pengukuran mencatat template, token dan sinyal waktu di sisi server. Percobaan mencakup peluncuran Pi dan verifikasi, dengan pemuatan model serta pemeriksaan awal di luar waktu tugas. Pengukuran kapasitas batch dilakukan terpisah di Transformers tanpa Pi.
+
+Untuk studi tambahan, checkpoint Nanbeige4.3-3B dimuat dalam NF4 dengan komputasi BF16, Transformers 4.57.6 dan bitsandbytes 0.49.2. Dua lintasan di jaringan model dihitung sebagai satu permintaan inferensi. Dalam percobaan awal, pustaka mengaktifkan sampling dari konfigurasi model. Proses dihentikan setelah 14 baris dan seluruh hasil percobaan itu dipisahkan sebelum membaca skor. Kedua blok diulang lengkap setelah mode greedy diverifikasi. Rincian tersedia di `docs/adr/nanbeige.md`.
+
+Model hanya mengusulkan ekspresi. Pengendali menulis patch pada salinan sementara dan menjalankannya di QuickJS WebAssembly pada ruang terpisah per kasus. Hanya penguji luar yang mengetahui contoh privat. Status lulus memerlukan semua kasus dan batas waktu dipatuhi. Replay mengulang keputusan, giliran, pemeriksaan pengembangan dan penilaian independen dari log. Angka waktu dan token diputar dari rekaman.
+
+{{< include ../data/derived/results.md >}}
+
+## Membaca kegagalan
+
+### Bagaimana v4 mendapatkan tambahan jawaban benar?
+
+Pada soal `overlap`, LFM3 diminta menghitung panjang irisan dua interval. Pada percobaan ketiga, model mengeluarkan `Math.max(0, 10 - Math.abs(x - y))` lalu meneruskan dengan penjelasan. Teks utuh melanggar format. Saat aturan pemformatan mengambil ekspresi pertama, semua kasus lulus. Metode Retry + format dan v4 memperoleh hasil akhir yang sama pada setiap soal LFM3. Pencarian tambahan v4 memakai 134 pemeriksaan publik lagi tanpa kenaikan skor.
+
+Pada soal `matrix`, Qwen mengulangi `x*y+10` empat kali. Untuk masukan 2 dan 5, hasilnya 20 sementara contoh mengharapkan 0. Kandidat edit ketujuh mengubah tanda tambah menjadi kurang. Rumus itu lulus seluruh tes. Pencarian tanpa model juga menemukannya dari kode awal pada langkah ketujuh. Kedua metode juga menyelesaikan `routes`. Pada sampel ini belum ada bukti bahwa draf Qwen memberi nilai tambah di atas aturan pencarian.
+
+### Apa yang terjadi pada studi sebelumnya?
+
+Pada soal konfirmasi `mirror`, pekerja harus mencerminkan koordinat x terhadap titik y. Rumus awal model diikuti komentar yang melanggar format. Pekerja menerima umpan balik lalu mengirim `2*y - x` dan lulus. Retry dan TEOHE menyelesaikannya pada kesempatan kedua. Pi berhenti setelah jawaban awal.
+
+Setiap kali pemilih v3 dipanggil, model memilih 3, yaitu memeriksa kondisi batas dan prioritas operasi. Seluruh pilihan sah secara sintaksis. Pilihan yang sama pada sepuluh soal memperlihatkan bahwa validitas format belum memastikan keputusan menyesuaikan diri dengan masalah. Pada `triangle` dan `series`, retry berhasil pada respons pekerja keempat. TEOHE memakai panggilan ketiga untuk pemilih dan panggilan keempat untuk pekerja yang masih mengeluarkan teks di luar ekspresi. Perbedaan ini konsisten dengan biaya kesempatan memilih kebijakan, meskipun peran setiap komponen belum diisolasi sepenuhnya.
+
+Pada uji revisi berpasangan, soal `sheets` meminta jumlah lembar minimum untuk mencetak label. Untuk sembilan label dengan empat tempat per lembar, dua lembar hanya cukup untuk delapan label. Dibutuhkan satu lembar tambahan. Jawaban pertama membulatkan ke bawah. Setelah menerima umpan balik, kontrol mengirim `Math.ceil(x / y)` dan lulus. Saat pekerja menerima instruksi tambahan agar mengirim satu ekspresi saja, rumus yang sama diikuti uraian dan gagal memenuhi kontrak. Usulan dibatalkan. Pola ini berulang pada soal yang sama. Satu keluarga soal tidak cukup untuk menyimpulkan bahwa instruksi singkat selalu merugikan.
+
+Pada soal stok, sisa persediaan harus dibatasi oleh nol. Sebagian keluaran memuat dua salinan ekspresi yang dipisahkan penutup tag thinking. Bagian matematisnya dapat masuk akal, tetapi keseluruhan teks tidak valid sebagai satu ekspresi. Penguji menolak jawaban itu. Mengambil bagian yang benar secara manual akan mengubah aturan setelah mengetahui hasil.
+
+Untuk menguji aturan pemformatan, kami menetapkan transformasi sebelum pengukuran v4, menyimpan prompt dan keluaran asli, lalu menjalankan seluruh kontrol pada soal baru. Keberhasilan memperbaiki format berbeda dari keberhasilan mempelajari kebijakan baru.
+
+## Batas interpretasi
+
+- NA berarti nilai tidak tersedia atau rasio tidak terdefinisi. Waktu per keberhasilan meliputi durasi kegagalan. Tarif, energi dan saldo tidak diukur. Token tidak dikonversi menjadi rupiah.
+- Median memakai nilai tengah dan p95 memakai peringkat terdekat ke atas. Selisih dihitung setelah merata-ratakan pengulangan pada tiap tugas. Sampel ini terlalu kecil untuk klaim noninferioritas, kemenangan Pareto atau generalisasi.
+- Angka memori mencakup alokasi puncak PyTorch. Beban sistem dan proses lain dapat mengubah waktu. Tidak ada jaminan determinisme GPU.
+- Model lokal diuji dalam tata bahasa ekspresi JavaScript terbatas. Pencarian memakai aturan buatan peneliti. Checkpoint INT4 resmi Nanbeige, backend lain, evaluasi lintas repositori dan replikasi penuh penelitian asal masih terbuka. Soal yang telah dipakai untuk memperbaiki metode memerlukan pengganti untuk uji generalisasi berikutnya.
+- Model frontier belum diuji. [Pairing Matters](https://arxiv.org/abs/2610.32131) dan [Beyond the Model](https://arxiv.org/abs/2609.32459) menjelaskan alasan mengukur setiap kombinasi model, prosedur dan tugas. Jika jawaban awal sudah benar, kesempatan untuk memperbaiki kualitas berkurang. Peringkat di sini tidak memberikan probabilitas menang di model lain.
+
+## Dasar ilmiah
+
+[SoL-Pi](https://arxiv.org/html/2609.20519v1) memisahkan empat mekanisme efisiensi. [HarnessTax](https://arxiv.org/html/2612.05657v1) menjadi alasan mengukur biaya skema meskipun tidak ada alat yang dipanggil. [SylphAI](https://arxiv.org/html/2604.21003v3), [Meta-Harness](https://arxiv.org/html/2603.28052v1), dan [Exo](https://arxiv.org/html/2611.00463v1) mengilhami pemisahan pekerja, pengusul dan kendali versi. [Wang dkk.](https://arxiv.org/html/2607.12227v4) memberikan alasan empiris untuk memasukkan kontrol revisi sederhana. Peta seluruh sumber, anggaran dan batas replikasi disertakan dalam `docs/RISET.md` dan `docs/adr/`.
+
+## Audit dan kontribusi
+
+Jalankan `pixi install --locked` lalu `pixi run reproduce`. Periksa `data/derived/trials.csv`, `summary.json` dan `SHA256SUMS`. Checksum membantu mendeteksi perubahan, tetapi tidak membuktikan identitas pembuat log. Implementasi, pengujian, pencarian sumber dan draf laporan dibantu Codex. Validasi oleh pemilik dan penguji independen tetap diperlukan.
