@@ -29,5 +29,5 @@ jobs:
       - run: pixi install --locked
       - run: pixi run reproduce
       - run: git diff --exit-code -- pixi.toml pixi.lock live/cpu/uv.lock
-      - run: pixi run --locked python scripts/package.py
-      - run: pixi run --locked python scripts/package.py --submission
+      - run: pixi run --locked python scripts/package.py --edition v7
+      - run: pixi run --locked python scripts/package.py --edition v7 --submission
