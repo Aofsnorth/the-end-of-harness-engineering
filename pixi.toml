@@ -39,7 +39,16 @@ audit-v6 = { cmd = "python scripts/audit_v6.py", depends-on = ["analyze"] }
 capstone = { cmd = "python scripts/render_capstone.py", depends-on = ["audit-v6", "prompt-audit"] }
 reproduce-offline = { depends-on = ["check", "report", "audit-transfer", "audit-harness", "audit-fresh", "capstone"] }
 reproduce-cpu = { cmd = "python scripts/run_cpu.py", depends-on = ["inputs", "deps"] }
-reproduce = { depends-on = ["reproduce-offline", "reproduce-cpu"] }
+reproduce = { depends-on = ["reproduce-offline", "reproduce-cpu", "v7-smoke"] }
+v7-doctor = { cmd = "node scripts/v7.mts doctor", depends-on = ["deps", "inputs"] }
+v7-plan = { cmd = "node scripts/v7.mts plan", depends-on = ["deps", "inputs"] }
+v7-test = { cmd = """node --test --test-concurrency=2 "tests/v7-*.test.mts" && python -m unittest discover -s tests -p 'test_v7_*.py'""", depends-on = ["deps", "inputs"] }
+v7-smoke = { cmd = "python scripts/run_v7.py --smoke", depends-on = ["deps", "inputs"] }
+v7-live = { cmd = "python scripts/run_v7.py", depends-on = ["deps", "inputs"] }
+v7-replay = "node scripts/v7.mts replay"
+v7-audit = "python scripts/audit_v7.py"
+v7-report = "python scripts/audit_v7.py --report"
+v7-reproduce = { cmd = "python scripts/audit_v7.py", depends-on = ["inputs", "deps"] }
 reproduce-full = { cmd = "python scripts/reproduce_full.py", depends-on = ["reproduce-offline"] }
 
 # quarto.cmd from conda-forge loses quotes around paths containing spaces.

@@ -14,8 +14,10 @@ data/raw/
 data/fresh/*.jsonl*
 data/supplement/*.jsonl*
 data/v6/*.jsonl*
+data/v7/*.jsonl*
 logs/
 /reports/*
 !/reports/capstone.qmd
+!/reports/v7.qmd
 .env*
 *.tsbuildinfo

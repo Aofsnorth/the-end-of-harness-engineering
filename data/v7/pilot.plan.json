@@ -1,0 +1,527 @@
+{
+  "file": "data/v7/pilot.json",
+  "config": {
+    "schema": "TEOHE-v7-config-1",
+    "seed": 73017,
+    "profiles": [
+      "lfm3",
+      "nanbeige"
+    ],
+    "tasks": [
+      "js-center",
+      "js-fit",
+      "js-progress",
+      "js-wrap",
+      "py-search",
+      "py-lis",
+      "py-root",
+      "py-pack"
+    ],
+    "arms": [
+      "pi",
+      "retry4",
+      "formatRetry",
+      "local6",
+      "teohe6",
+      "v7Core",
+      "v7Hybrid",
+      "teohe7"
+    ],
+    "repeats": 1,
+    "development": [
+      "cycle",
+      "invoice"
+    ],
+    "validation": [
+      "lower",
+      "clockwise"
+    ],
+    "options": [
+      16,
+      32
+    ],
+    "thresholds": {
+      "timeTolerance": 0.1,
+      "tokenTolerance": 0
+    },
+    "tools": [
+      "readPublic",
+      "checkCandidate"
+    ],
+    "maxTrials": 70
+  },
+  "order": [
+    {
+      "phase": "development",
+      "arm": "parent",
+      "task": "cycle",
+      "repeat": 0
+    },
+    {
+      "phase": "development",
+      "arm": "parent",
+      "task": "invoice",
+      "repeat": 0
+    },
+    {
+      "phase": "validation",
+      "arm": "candidate",
+      "task": "lower",
+      "repeat": 0
+    },
+    {
+      "phase": "validation",
+      "arm": "parent",
+      "task": "clockwise",
+      "repeat": 0
+    },
+    {
+      "phase": "validation",
+      "arm": "candidate",
+      "task": "clockwise",
+      "repeat": 0
+    },
+    {
+      "phase": "validation",
+      "arm": "parent",
+      "task": "lower",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "pi",
+      "task": "js-fit",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Core",
+      "task": "py-search",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "pi",
+      "task": "py-lis",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe7",
+      "task": "py-pack",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Hybrid",
+      "task": "js-center",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "retry4",
+      "task": "py-pack",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "pi",
+      "task": "js-center",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "formatRetry",
+      "task": "js-fit",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe6",
+      "task": "js-center",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "pi",
+      "task": "js-wrap",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "pi",
+      "task": "py-pack",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "formatRetry",
+      "task": "js-progress",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "formatRetry",
+      "task": "js-wrap",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Hybrid",
+      "task": "py-lis",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe7",
+      "task": "py-lis",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Core",
+      "task": "js-fit",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe6",
+      "task": "py-search",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Hybrid",
+      "task": "py-pack",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "formatRetry",
+      "task": "py-pack",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe6",
+      "task": "js-fit",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "local6",
+      "task": "js-center",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Hybrid",
+      "task": "js-progress",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "retry4",
+      "task": "py-search",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "formatRetry",
+      "task": "py-root",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Core",
+      "task": "py-lis",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe6",
+      "task": "py-root",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe7",
+      "task": "js-wrap",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Hybrid",
+      "task": "js-wrap",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe6",
+      "task": "py-pack",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "retry4",
+      "task": "js-wrap",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe7",
+      "task": "js-center",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "formatRetry",
+      "task": "js-center",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "pi",
+      "task": "py-search",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Hybrid",
+      "task": "py-root",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe6",
+      "task": "py-lis",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Core",
+      "task": "py-root",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "local6",
+      "task": "py-pack",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe7",
+      "task": "js-fit",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "pi",
+      "task": "js-progress",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "local6",
+      "task": "js-progress",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "retry4",
+      "task": "py-root",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "local6",
+      "task": "py-lis",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "formatRetry",
+      "task": "py-lis",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "retry4",
+      "task": "js-center",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "local6",
+      "task": "js-fit",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "local6",
+      "task": "py-search",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe6",
+      "task": "js-wrap",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "local6",
+      "task": "py-root",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "formatRetry",
+      "task": "py-search",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe7",
+      "task": "py-root",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "retry4",
+      "task": "js-fit",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Core",
+      "task": "js-wrap",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe6",
+      "task": "js-progress",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe7",
+      "task": "py-search",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "retry4",
+      "task": "py-lis",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Core",
+      "task": "js-center",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Hybrid",
+      "task": "py-search",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "local6",
+      "task": "js-wrap",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "retry4",
+      "task": "js-progress",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Core",
+      "task": "js-progress",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Core",
+      "task": "py-pack",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "teohe7",
+      "task": "js-progress",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "v7Hybrid",
+      "task": "js-fit",
+      "repeat": 0
+    },
+    {
+      "phase": "evaluation",
+      "arm": "pi",
+      "task": "py-root",
+      "repeat": 0
+    }
+  ],
+  "sources": {
+    "data/v7/pilot.json": "3d630770e531b78d1b70c7e8d3cae763f1c842d263871ad7fd53cf3dda2ed298",
+    "docs/prompts/v7/format.md": "b91ed010eee894a3e6d8c23fc03aa2ce290556e5659dfe61e2ee302a67e82cd5",
+    "docs/prompts/v7/counterexample.md": "5a2aa1cbff0ccfcf7c433d04169cdbbdf289eca17544d5d1bf2cacff32212278",
+    "data/v6/plan.json": "14ea458c7a3bdc3564a12e9d028a7eb0fa1070100f526c902bc17ef9badfbecd",
+    "src/v7/strategy.mts": "a5df65290d5de68c24032d2e7321283e07bce705c8f8ef40f23c558a878027d9",
+    "src/v7/trial.mts": "0c42e86bd64133a744cbf3ae4a91f8bbe58d515e82840e14aaa6fdc14465f763",
+    "src/v7/traffic.mts": "f2f487d8a920f804a0206510c25c0a5d462991bba17a4970136468e903183b8f",
+    "src/v7/tools.mts": "9cce0cd407d31632cd0f1d24b3ca4f227004a2ecece28ea2e05118de6666bc3a",
+    "src/v7/work.mts": "4459753d6f7950314d94239eaa7f10783b1afee012d285cbd270ee933b9da350",
+    "src/v7/prompt.mts": "0a9940badacadc22152aa866978a7b4c0b98693fbc7dec9916982beb3f24e604",
+    "src/v7/policy.mts": "2c90993aad920dd39712400976e75c20f69efc5cde021dab3c8064e5431574eb",
+    "src/v7/protocol.mts": "bb0b70a53a49269c2daae34e56d5e390540d1d89b9727a73f90db1135150fea2",
+    "src/v7/study.mts": "9d65cf0f574de903e2a3bcca745e0a947040cd11a09d3949d93d376742f108ac",
+    "src/v7/summary.mts": "e3a9d15371272b6083d68e2dca7ff703b0380320e2b7e886814d97118ac5d72a",
+    "src/v7/snapshots.mts": "6b2d88dcf3dd697bec49ca2e2a89709948b1cacd408503ad2edac24a4f232d00",
+    "scripts/v7.mts": "9be9c3b10a91ba64190448869a6666dc60fed329819cafc5618a5ae18fbd8e14",
+    "live/v7.py": "ced6fb6506cc07124ffa79b99cce42428d37de22c736baa7c5ef6ee58e5d2294",
+    "live/v7_server.py": "9a1b53d1068be8608181bc6250c1189537fb26fa76b0986b20c0a1bafe90d02f",
+    "live/v7_http.py": "9a9526b1375709b6b1cb9b4b37790d3c85abc60b7068f9868cd034bb427046f4",
+    "live/cpu.py": "7e7300d7901b763590edadc0e468c073002d8e2c013b646e042879f6b87c170f",
+    "live/cpu/serve.py": "dc838573a2b25201a1dd87c3b1133d0643180eba055d324043a429c8c5a9c4c8",
+    "live/cpu/uv.lock": "9ff05763e88a94b53e29f871fcc53bb5f79bdc7b02184240a60b16da281386a0",
+    "live/cpu/pyproject.toml": "e3df0404da09b72e879a384410f413cb0ec8539c51d1ae450d7f993bb40372bb",
+    "live/pi/package-lock.json": "d1101afd6e792c0b3f23fa5aff7828994eb7570693eda64b990a43bb1dfbcf0b",
+    "live/portable_serve.py": "8282b52529072b1c3ece6bb99014535775c0d57d85944974291b4c10e93f5fc2",
+    "live/portable_runtime.py": "70e20c8e64d5314bbf53e0a665bf6413063e5136949b557dcc8c19fbcaab9366",
+    "live/nanbeige_runtime.py": "e15d8e03580d08d3c26d0908a834417bb710d2bfddb9719a6dbdebe6222dd940",
+    "live/requirements-win.txt": "8d673b7d096a4e1c213cb48627af100eb5fa270541b9454acb6dfe8f7fccf5b5",
+    "live/requirements-nanbeige-win.txt": "e7ede34933c6395c1abebd5fa237979a4dae8e7ecd0b0fbfdd33258dd7393a53",
+    "live/nanbeige_checkpoint.py": "fc7c723ff28ffb1425f6a0cf306b94037cd2a9e2d99377b9164d3ec8a0af1e66",
+    "live/fetch_profile.py": "f44c07cab5045534c1d5b2d969b10ab3b7e201f1c08b473fc0eb3844c4cc1052",
+    "live/checkpoint.py": "c3e152c39416f76427f937bdc27d1dc0fdce1dbe282dd0a0dc933e7f9aa2a983",
+    "live/runtime.py": "7cf6856708325c165d108d2cbf7506c380a95611ecef77e775b0a0d64d58b641",
+    "scripts/audit_prompts.py": "52691612053151560e1b26ffb0eb1658483ea86f20e079cde472d0eb8e5953aa",
+    "scripts/replica_setup.py": "0c1f7208725c1ce12e0ef237e5d0c55dc409c54f673675e5aa3d7e21782f0df5",
+    "src/trace.mts": "73322eed3837e64a52df930ab6c6c9df2cc99abbaf69454dcd403a3885576880",
+    "src/v6/grade.mts": "668d98931a78a0f8a45e889777d53707b62bb854e8c255fb3b920a7ba0fec80f",
+    "pi.mts": "508e09e8b8e7ff4ccd0df0c8062dfae7b129d4ef03a1f0a9889313674345555a",
+    "pixi.lock": "465e84560608beee2d04cc02ec3734a47f020c5db45236e556a3fe3cd02c0424",
+    "data/profiles/lfm3.json": "68c44a4492754bf65ae27ec8562ce06617b49126358cda5ae11cb2f32644f957",
+    "data/profiles/nanbeige.json": "72e0bdf320f2fa647dd3a106d980131c88db4795d1c74fafa66ede16f06ccbce"
+  },
+  "evaluator": "4b3b196cbc5f063d64512c1835cf00483a113edfb4e3baf61cd57b7f09a3396d",
+  "limits": {
+    "ms": 180000,
+    "reserveMs": 1500,
+    "calls": 4,
+    "tokens": 16384,
+    "context": 4096
+  },
+  "checkLimit": 64
+}

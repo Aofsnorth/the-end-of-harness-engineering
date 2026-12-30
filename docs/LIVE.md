@@ -4,7 +4,9 @@ Dari akar clone bersih, gunakan Git dan Pixi 0.87.0. Jalankan `pixi install --lo
 
 | Perintah | Pekerjaan | Bukti yang diperiksa |
 | --- | --- | --- |
-| `pixi run reproduce` | Analisis arsip dan demo CPU | Kedua keluaran di bawah |
+| `pixi run reproduce` | Analisis arsip dan kedua eksperimen Qwen di CPU | Laporan arsip, CPU V6 dan CPU V7 |
+| `pixi run v7-smoke` | Jalankan [pilot V7](V7.md) di CPU termasuk validasi dan audit | `reports/v7.html` dan `logs/v7-…-report/summary.json` |
+| `pixi run v7-live --config data/v7/pilot.json` | Pilot V7 di LFM3 lalu Nanbeige | Satu `logs/v7-…-report/v7.html` per model |
 | `pixi run reproduce-offline` | Pulihkan [arsip](adr/archived-inputs.md), putar ulang evaluasi dan hitung ulang angka tanpa inferensi | `reports/capstone.html` dan `data/derived/summary.json` |
 | `pixi run reproduce-cpu` | Jalankan Qwen2.5-Coder-0.5B-Instruct secara lokal pada dua soal V6 | `logs/cpu-…-report/cpu.html`, `summary.json` dalam folder yang sama dan log JSONL sesuai ID |
 | `pixi run reproduce-full` | Analisis arsip dan ulangi pengukuran V6 pada LFM3-1.7B serta Nanbeige4.3-3B | `logs/<id>-report/replication.html`, `comparison.json` dan dua log GPU |

@@ -21,9 +21,9 @@ pixi run reproduce
 pixi run --locked node cli.mts explain-v6 data/v6/lfm3.jsonl py-search
 ```
 
-**1.45–2.30 · Bukti inferensi baru.** “Qwen2.5-Coder-0.5B-Instruct diunduh saat bobot belum ada. Program memverifikasi bobot, menjalankan dua soal dengan tujuh metode di CPU, lalu menyimpan jawaban baru.” Buka `logs/cpu-…-report/cpu.html` dari ID yang sama dengan terminal. Tunjukkan model, jumlah panggilan, galat dan satu respons di `logs/cpu-….jsonl`. Empat belas percobaan dapat memakai jumlah panggilan berbeda. Skor demo terpisah dari tabel utama.
+**1.45–2.30 · Bukti inferensi baru.** “Qwen2.5-Coder-0.5B-Instruct diunduh ketika bobot belum tersedia. Program mencocokkan hash, menjalankan model di CPU, lalu menulis log baru. Dua kasus pengembangan dan empat percobaan validasi memilih kebijakan. Setelah itu program menguji enam strategi pada dua soal.” Buka `reports/v7.html`. Tunjukkan ID di `reports/v7.json` dan salah satu respons pada `logs/<id>.jsonl`. Tunjukkan baris gagal juga, bila ada. Jumlah panggilan berbeda dari jumlah percobaan karena pemeriksaan lokal bisa menyelesaikan tugas lebih awal. Demo CPU V6 menghasilkan 14 percobaan terpisah.
 
-**2.30–3.00 · Pemeriksaan independen.** “Untuk mengukur ulang kedua model utama, `pixi run reproduce-full` menjalankan 112 percobaan pada Windows dengan GPU NVIDIA. Bandingkan tiap pasangan hasil dan galat di `replication.html`. Waktu dan jawaban dapat berubah. Rekan yang mengulang dari README mencatat revisi, perangkat, perintah, keluaran aktual, dan masalah yang ditemui.” Lihat [panduan inferensi](LIVE.md) untuk rincian tiap mode.
+**2.30–3.00 · Pemeriksaan independen.** “Python menghitung ulang biaya, pasangan dan keputusan. Node memutar ulang tiap peristiwa. Lima salinan yang dimanipulasi harus ditolak. Hasil inferensi baru bisa berbeda, jadi saya catat ID, revisi, biaya dan jumlah solusi.” Tunjukkan pesan `V7 integrity check passed`. Sebagai contoh kegagalan pemeriksaan, mengubah skor tanpa mengubah respons membuat replay menolak slot itu. Rekan mencatat hasil sendiri di [lembar replikasi](REPRODUKSI-REKAN.md). Pilot GPU V7 dan replikasi 112 percobaan V6 punya [perintah terpisah](V7.md).
 
 ## Narasi singkat
 

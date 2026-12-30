@@ -17,3 +17,7 @@ Pengukuran utama memakai rencana yang dibekukan sebelum inferensi. Pemeriksaan f
 ## Reproduksi dan audit
 
 Pemilik melaporkan adanya bantuan AI lain pada perubahan alur reproduksi. Codex membantu meninjau alur tersebut, memisahkan analisis arsip, demo CPU dan replikasi GPU, menyusun audit pesan serta pemeriksaan integritas, dan memperbarui dokumentasi. Rencana demo CPU menggunakan dua soal yang telah diketahui. Simpan hasilnya terpisah dari studi GPU. Pengujian otomatis dan tinjauan agen AI tidak memenuhi peran rekan mahasiswa yang mengulang hasil secara mandiri dari README.
+
+## Studi V7
+
+Codex membantu memeriksa perubahan sebelumnya, merancang dan mengimplementasikan isolasi, pemilihan kebijakan, dua soal kalibrasi tambahan, pengujian, audit, paket dan dokumentasi. Agen terpisah membantu penelusuran literatur, pengendali kebijakan, backend dan peninjauan. Data uji otomatis untuk mekanisme tidak dihitung sebagai hasil inferensi. Jawaban yang diukur berasal dari model lokal. Delapan soal pilot GPU pernah diamati dalam V6. Audit independen di sini berarti perhitungan ulang lewat implementasi terpisah. Laporan replikasi oleh mahasiswa lain masih diperlukan.

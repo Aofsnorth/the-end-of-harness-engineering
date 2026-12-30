@@ -9,7 +9,7 @@ pixi run reproduce
 
 [Opsi `--locked`](https://pixi.prefix.dev/latest/reference/cli/pixi/install/) menghentikan pemasangan bila manifest dan kunci tidak cocok. Perintah kedua memasang paket npm, memulihkan [arsip terverifikasi](adr/archived-inputs.md), memeriksa tipe, format dan lint, menjalankan tes, menghitung ulang hasil dan merender laporan. Perintah ini juga menjalankan **inferensi Qwen lokal di CPU**. Saat cache kosong, siapkan sekitar 988 MB untuk bobot serta ruang tambahan untuk pustaka dan lingkungan. Lihat [panduan CPU](../live/cpu/README.md) sebelum mengunduh.
 
-Buka `reports/capstone.html` untuk hasil utama dari arsip. Laporan studi terdahulu dan presentasi ada di `reports/index.html` serta `reports/slides.html`. Hasil CPU baru ada di `logs/cpu-…-report/cpu.html`. Periksa ID eksekusi dan kode keluar sebelum mengutip hasil. Berkas dari percobaan lama dapat tersisa setelah kegagalan.
+Buka `reports/capstone.html` untuk analisis arsip. Laporan studi terdahulu dan presentasi ada di `reports/index.html` serta `reports/slides.html`. Inferensi CPU menghasilkan `logs/cpu-…-report/cpu.html` dan [pilot V7](V7.md) di `reports/v7.html`. Keduanya memakai bobot Qwen yang diverifikasi, dalam proses terpisah. Periksa ID eksekusi dan kode keluar sebelum mengutip hasil. Berkas dari percobaan lama dapat tersisa setelah kegagalan.
 
 ## Alat dan platform
 
