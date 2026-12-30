@@ -1,0 +1,41 @@
+{
+  "schema": "TEOHE-v7-config-1",
+  "seed": 73017,
+  "profiles": [
+    "qwen-coder"
+  ],
+  "tasks": [
+    "js-center",
+    "py-search"
+  ],
+  "arms": [
+    "pi",
+    "retry4",
+    "teohe6",
+    "v7Core",
+    "v7Hybrid",
+    "teohe7"
+  ],
+  "repeats": 1,
+  "development": [
+    "cycle",
+    "invoice"
+  ],
+  "validation": [
+    "lower",
+    "clockwise"
+  ],
+  "options": [
+    16,
+    32
+  ],
+  "thresholds": {
+    "timeTolerance": 0.1,
+    "tokenTolerance": 0
+  },
+  "tools": [
+    "readPublic",
+    "checkCandidate"
+  ],
+  "maxTrials": 18
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "TEOHE-v7-config-1",
+  "seed": 73017,
+  "profiles": [
+    "lfm3",
+    "nanbeige"
+  ],
+  "tasks": [
+    "js-center",
+    "js-fit",
+    "js-progress",
+    "js-wrap",
+    "py-search",
+    "py-lis",
+    "py-root",
+    "py-pack"
+  ],
+  "arms": [
+    "pi",
+    "retry4",
+    "formatRetry",
+    "local6",
+    "teohe6",
+    "v7Core",
+    "v7Hybrid",
+    "teohe7"
+  ],
+  "repeats": 1,
+  "development": [
+    "cycle",
+    "invoice"
+  ],
+  "validation": [
+    "lower",
+    "clockwise"
+  ],
+  "options": [
+    16,
+    32
+  ],
+  "thresholds": {
+    "timeTolerance": 0.1,
+    "tokenTolerance": 0
+  },
+  "tools": [
+    "readPublic",
+    "checkCandidate"
+  ],
+  "maxTrials": 70
+}
