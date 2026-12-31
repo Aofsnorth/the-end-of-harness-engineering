@@ -98,7 +98,7 @@ def recount(head, rows, footer, cfg, tasks):
                              ("pass", "calls", "input", "output", "ms", "checks", "error")}) for r in rows])
 
 
-def audit(run):
+def audit(run, *, with_receipts=False):
     require(re.fullmatch(r"v8-[0-9a-f-]{36}", run), "Invalid run ID")
     verify_adapters(ROOT)
     path = local_path(ROOT, Path("logs", run + ".jsonl"))
@@ -115,6 +115,14 @@ def audit(run):
     bad = bool(stats["errors"] or not stats["calls"])
     require(result.returncode == (2 if bad else 0) and b"Replayed" in result.stdout, "Replay failed")
     require(path.read_bytes() == raw, "Log changed during audit")
+    if with_receipts:
+        stats["receipts"] = [dict(arm=row["arm"], task=row["task"], chars=e["data"]["systemChars"],
+                                  **{k: e["data"]["reply"][k] for k in ("input", "output", "cached")})
+                             for row in rows for e in row["events"]
+                             if e["kind"] == "receipt" and "reply" in e["data"]]
+        stats["plan"] = {key: cfg[key] for key in ("maxCallsPerModel", "maxTokensPerModel")}
+        stats["protocol"] = (ROOT / "data/v8/study.sha256").read_text(encoding="ascii").strip()
+        require(re.fullmatch(r"[a-f0-9]{64}", stats["protocol"]), "Invalid protocol ID")
     return dict(id=run, checksum=checksum, git=head["git"], model=head["model"], versions=head["versions"],
                 pi=head["plan"]["pi"]["version"], backend=head["backend"], started=head["started"],
                 setup=head["setup"], **stats)
