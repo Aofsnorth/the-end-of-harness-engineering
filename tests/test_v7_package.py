@@ -61,6 +61,23 @@ def archive_project(*extra, summary=None):
 
 
 class V7Packaging(unittest.TestCase):
+    def test_noncanonical_root_keeps_in_tree_files_and_rejects_external_files(self):
+        with archive_project() as root, TemporaryDirectory() as other:
+            # A portable alias for the same directory, even without Windows short names.
+            alias = root / "data" / ".."
+            self.assertNotEqual(alias, alias.resolve())
+            with patch.object(package, "ROOT", alias):
+                package.package(edition="v7")
+                with ZipFile(root / "reports/TEOHE-0.2.0-v7-source.zip") as archive:
+                    self.assertEqual(archive.read("TEOHE/data/v7/smoke.json"), b"source")
+
+                outside = Path(other) / "unexpected.json"
+                outside.write_text("outside", encoding="utf8")
+                with patch.object(package, "deliverables", return_value=[("data/unexpected.json", outside)]):
+                    with self.assertRaisesRegex(ValueError, "Invalid release file data/unexpected.json"):
+                        package.package(True, edition="v7")
+                self.assertFalse((root / "reports/TEOHE-0.2.0-v7-submission.zip").exists())
+
     def test_edition_and_submission_share_the_reviewed_sources(self):
         with archive_project() as root:
             directory = root / "reports"

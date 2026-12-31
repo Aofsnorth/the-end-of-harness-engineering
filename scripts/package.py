@@ -154,10 +154,12 @@ def package(submission=False, edition="v6"):
         inventory.extend(deliverables())
         if edition == "v7":
             inventory.append(cpu_report())
+    # Windows temporary directories can use aliases. Compare resolved paths on both sides.
+    release_root = ROOT.resolve(strict=True)
     buffer = BytesIO()
     with ZipFile(buffer, "w", compression=ZIP_DEFLATED) as archive:
         for item, source in inventory:
-            if source.is_symlink() or not source.resolve().is_relative_to(ROOT):
+            if source.is_symlink() or not source.resolve(strict=True).is_relative_to(release_root):
                 raise ValueError("Invalid release file " + item)
             entry = ZipInfo("TEOHE/" + item, (2026, 12, 30, 0, 0, 0))
             entry.compress_type = ZIP_DEFLATED
