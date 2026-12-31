@@ -6,6 +6,8 @@ Bisakah agent memperbaiki cara kerjanya sendiri dengan biaya yang masuk akal? Pr
 
 **Edisi eksperimen V7.** Perintah standar menghasilkan [pilot V7](docs/V7.md) dari inferensi Qwen baru di CPU. Bandingkan V7 dengan V6 per soal, termasuk biaya memilih kebijakan. V7 masih dalam tahap penelitian. Gunakan revisi yang menyertakan `data/v7/smoke.plan.json`. Selama cabang ini belum diterbitkan, pakai ZIP sumber V7 atau clone lokal dari cabang yang diuji.
 
+**Studi opsional V8.** [Panduan dan hasil V8](docs/V8.md) membandingkan enam strategi pada delapan soal dan sebelas strategi pada tiga soal bersama. Panduan memisahkan inferensi CPU, API berbayar, penghitungan ulang log dan percobaan yang terhenti. Perintah reproduksi standar tetap menjalankan V7 tanpa kunci API.
+
 ## Cara mereproduksi hasil utama
 
 1. **Apa yang diuji?** Apakah memilih jatah pemeriksaan lokal secara terpisah untuk setiap profil menghemat waktu dan token per solusi? V7 menguji enam strategi pada dua soal di CPU. Arsip V6 berisi tujuh strategi pada delapan soal untuk LFM3 dan Nanbeige.

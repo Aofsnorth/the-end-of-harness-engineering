@@ -21,3 +21,9 @@ Pemilik melaporkan adanya bantuan AI lain pada perubahan alur reproduksi. Codex 
 ## Studi V7
 
 Codex membantu memeriksa perubahan sebelumnya, merancang dan mengimplementasikan isolasi, pemilihan kebijakan, dua soal kalibrasi tambahan, pengujian, audit, paket dan dokumentasi. Agen terpisah membantu penelusuran literatur, pengendali kebijakan, backend dan peninjauan. Data uji otomatis untuk mekanisme tidak dihitung sebagai hasil inferensi. Jawaban yang diukur berasal dari model lokal. Delapan soal pilot GPU pernah diamati dalam V6. Audit independen di sini berarti perhitungan ulang lewat implementasi terpisah. Laporan replikasi oleh mahasiswa lain masih diperlukan.
+
+## Pilot V8
+
+Codex membantu merancang dan menjalankan pilot, mengembangkan adapter CLI, pemeriksaan log, laporan dan pengujian. Agen terpisah meninjau keterbatasan perbandingan dan cara menghitung biaya. Data sintetis dipakai untuk memeriksa format pesan dan perubahan log. Hasil studi berasal dari inferensi Qwen lokal, respons API atau pencarian kandidat yang dinilai tanpa model. Keberhasilan tanpa model dicatat tersendiri.
+
+Delapan soal berasal dari V6. Pemilihan desain dilakukan dengan pengetahuan tentang eksperimen sebelumnya. Ulangan CPU disusun setelah melihat pembatasan panggilan pilot. Kedua protokol punya identitas terpisah. Lihat [panduan V8](V8.md) untuk keterbatasan identitas backend, penggunaan cache, waktu, jumlah soal dan interpretasi biaya.
