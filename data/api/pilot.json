@@ -1,0 +1,10 @@
+{
+  "schema": "TEOHE-api-pilot-1",
+  "model": "cbai/deepseek-v4.1-flash",
+  "port": 20128,
+  "taskIds": ["js-center", "py-search", "py-root"],
+  "arms": ["pi", "retry4", "teohe6", "v7Hybrid"],
+  "maxOutput": 96,
+  "temperature": 0,
+  "maxCalls": 39
+}
