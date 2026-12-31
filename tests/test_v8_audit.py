@@ -1,11 +1,28 @@
 """Independent accounting tests for V8. Fixture counts are never study results."""
 from copy import deepcopy
 from pathlib import Path
+from shutil import copyfile
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from audit_v8 import group, validate_row
+from audit_v8 import ADAPTERS, ROOT, group, validate_row, verify_adapters
+
+
+class AdapterTests(unittest.TestCase):
+    def test_guard_existing_adapters_on_replay(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            for entry in ["data/harness-plan.json", *(f"src/harness/{a}.mts" for a in ADAPTERS)]:
+                path = root / entry
+                path.parent.mkdir(parents=True, exist_ok=True)
+                copyfile(ROOT / entry, path)
+            path.write_bytes(path.read_text(encoding="utf8").replace("\n", "\r\n").encode("utf8"))
+            verify_adapters(root)
+            path.write_bytes(path.read_bytes() + b"// modified")
+            with self.assertRaisesRegex(ValueError, "Changed CLI adapter"):
+                verify_adapters(root)
 
 
 class LedgerTests(unittest.TestCase):

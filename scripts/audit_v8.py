@@ -13,6 +13,17 @@ from audit_v7 import unique
 from replica_setup import ROOT, local_path
 
 SETUP = {"teohe6", "v7Hybrid", "teohe8"}
+ADAPTERS = ("claude", "deepseek", "minimax", "opencode", "wire")
+
+
+def verify_adapters(root):
+    """Cross-check the pre-existing CLI adapters outside the V8 source manifest."""
+    manifest = local_path(root, Path("data/harness-plan.json"))
+    locked = json.loads(manifest.read_bytes(), object_pairs_hook=unique)["locked"]
+    for adapter in ADAPTERS:
+        name = f"src/harness/{adapter}.mts"
+        data = local_path(root, Path(name)).read_bytes().replace(b"\r\n", b"\n")
+        require(sha256(data).hexdigest() == locked.get(name), f"Changed CLI adapter {name}")
 
 
 def validate_row(row):
@@ -89,6 +100,7 @@ def recount(head, rows, footer, cfg, tasks):
 
 def audit(run):
     require(re.fullmatch(r"v8-[0-9a-f-]{36}", run), "Invalid run ID")
+    verify_adapters(ROOT)
     path = local_path(ROOT, Path("logs", run + ".jsonl"))
     raw = path.read_bytes()
     checksum = sha256(raw).hexdigest()
