@@ -1,0 +1,15 @@
+{
+  "schema": "TEOHE-v8-study-1",
+  "seed": 81173,
+  "models": ["cbai/deepseek-v4.1-flash", "qd/mmodel_latest"],
+  "gatewayPort": 20128,
+  "maxCallsPerModel": 80,
+  "maxTokensPerModel": 65000,
+  "maxOutput": 96,
+  "temperature": 0,
+  "initialChecks": 32,
+  "core": ["direct", "pi", "retry4", "teohe6", "v7Hybrid", "teohe8"],
+  "additional": ["deepseek", "minimax", "omp", "opencode", "claude"],
+  "sharedTasks": ["js-center", "py-search", "py-root"],
+  "prompt": "Fix the code. Return only the requested expression."
+}
