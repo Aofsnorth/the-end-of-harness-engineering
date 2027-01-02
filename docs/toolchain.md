@@ -1,65 +1,67 @@
-# Menjalankan ulang TEOHE
+# Re-running TEOHE
 
-Mulai di direktori utama salinan bersih. Siapkan Git, [Pixi](https://pixi.prefix.dev/latest/installation/) 0.87.0 dan akses internet untuk mengambil paket pertama kali. Jalankan dua perintah berikut.
+English · [Bahasa Indonesia](toolchain.id.md)
+
+Start in the main directory of a clean copy. Prepare Git, [Pixi](https://pixi.prefix.dev/latest/installation/) 0.87.0 and internet access to fetch packages for the first time. Run the following two commands.
 
 ```sh
 pixi install --locked
 pixi run reproduce
 ```
 
-[Opsi `--locked`](https://pixi.prefix.dev/latest/reference/cli/pixi/install/) menghentikan pemasangan bila manifest dan kunci tidak cocok. Perintah kedua memasang paket npm, memulihkan [arsip terverifikasi](adr/archived-inputs.md), memeriksa tipe, format dan lint, menjalankan tes, menghitung ulang hasil dan merender laporan. Perintah ini juga menjalankan **inferensi Qwen lokal di CPU**. Saat cache kosong, siapkan sekitar 988 MB untuk bobot serta ruang tambahan untuk pustaka dan lingkungan. Lihat [panduan CPU](../live/cpu/README.md) sebelum mengunduh.
+The [`--locked` option](https://pixi.prefix.dev/latest/reference/cli/pixi/install/) stops installation if the manifest and lock do not match. The second command installs npm packages, restores the [verified archive](adr/archived-inputs.md), checks types, formatting and lint, runs tests, recomputes results and renders reports. This command also runs **local Qwen inference on CPU**. When the cache is empty, prepare about 988 MB for weights plus additional space for libraries and the environment. Read the [CPU guide](../live/cpu/README.md) before downloading.
 
-Buka `reports/capstone.html` untuk analisis arsip. Laporan studi terdahulu dan presentasi ada di `reports/index.html` serta `reports/slides.html`. Inferensi CPU menghasilkan `logs/cpu-…-report/cpu.html` dan [pilot V7](V7.md) di `reports/v7.html`. Keduanya memakai bobot Qwen yang diverifikasi, dalam proses terpisah. Periksa ID eksekusi dan kode keluar sebelum mengutip hasil. Berkas dari percobaan lama dapat tersisa setelah kegagalan.
+Open `reports/capstone.html` for the archive analysis. Reports of earlier studies and the presentation are in `reports/index.html` and `reports/slides.html`. CPU inference produces `logs/cpu-…-report/cpu.html` and the [V7 pilot](V7.md) in `reports/v7.html`. Both use the verified Qwen weights, in separate processes. Check the run ID and exit code before citing results. Files from old trials may remain after a failure.
 
-## Alat dan platform
+## Tools and platform
 
-| Sumber | Versi yang dikunci | Kegunaan |
+| Source | Pinned version | Purpose |
 | --- | --- | --- |
-| `pixi.lock`, conda-forge | Node.js 26.15.1, npm bawaan Node (11.21.3 di Windows) | CLI, eksekusi TypeScript tanpa transpile terpisah dan tes |
-| `pixi.lock` | TypeScript 5.9.3, Biome 2.6.9 | Pemeriksaan tipe tanpa emit, lint dan format |
-| `pixi.lock` | Python 3.12.16, Quarto 1.10.20, Deno 2.7.14, Pandoc 3.10 | Interpreter untuk utilitas lokal dan perender dokumen. Laporan tidak memerlukan Jupyter |
-| `pixi.lock`, `live/cpu/uv.lock` | uv 0.14.0, PyTorch 2.10.0+cpu, Transformers 4.57.6 | Demo CPU di Windows AMD64 atau Linux x86_64 dengan glibc minimal 2.28 |
-| `live/pi/package-lock.json` | Pi sesuai versi dan SHA-256 bundel di kedua arsip V6 | Penghubung ke model untuk inferensi baru |
-| `package-lock.json`, npm | `@types/node` 26.6.12, `quickjs-emscripten` 0.32.0 serta dependensi transitif | Tipe Node dan mesin JavaScript terpisah berbasis WebAssembly |
+| `pixi.lock`, conda-forge | Node.js 26.15.1, Node's bundled npm (11.21.3 on Windows) | CLI, TypeScript execution without a separate transpile step and tests |
+| `pixi.lock` | TypeScript 5.9.3, Biome 2.6.9 | Type checking without emit, lint and format |
+| `pixi.lock` | Python 3.12.16, Quarto 1.10.20, Deno 2.7.14, Pandoc 3.10 | Interpreter for local utilities and the document renderer. Reports do not require Jupyter |
+| `pixi.lock`, `live/cpu/uv.lock` | uv 0.14.0, PyTorch 2.10.0+cpu, Transformers 4.57.6 | CPU demo on Windows AMD64 or Linux x86_64 with glibc 2.28 or newer |
+| `live/pi/package-lock.json` | Pi matching the version and bundle SHA-256 in both V6 archives | Model connector for new inference |
+| `package-lock.json`, npm | `@types/node` 26.6.12, `quickjs-emscripten` 0.32.0 and transitive dependencies | Node types and a separate WebAssembly-based JavaScript engine |
 
-Pengujian lokal menggunakan Windows x86-64. Resolver Pixi juga membuat kunci `linux-64`. Workflow [Reproduce](../.github/workflows/reproduce.yml) menyiapkan Windows dan Ubuntu di runner GitHub terpisah tanpa mengambil cache lingkungan dari pekerjaan terdahulu. Kunci yang berhasil dibuat tidak membuktikan tes Linux sudah lulus. Lihat [status proyek](STATUS.md) untuk bukti eksperimen dan batas validasi.
+Local testing uses Windows x86-64. The Pixi resolver also creates a `linux-64` lock. The [Reproduce](../.github/workflows/reproduce.yml) workflow sets up Windows and Ubuntu on separate GitHub runners without taking environment caches from earlier jobs. A successfully created lock does not prove that Linux tests have passed. See the [project status](STATUS.md) for experiment evidence and validation limits.
 
-Pilot awal memakai Node 26.7.0 dari sistem. `pixi search nodejs -p win-64 -l -1` tidak menampilkan versi itu. Kunci baru memakai versi 26.15.1 yang tersedia pada kedua platform. Untuk mengetahui versi yang benar-benar terpilih, gunakan `pixi run node -v`, `pixi run npm -v`, `pixi run python --version`, `pixi run biome --version` dan `pixi run quarto --version`. Di Windows, `pixi run where.exe node npm tsc quarto python biome` menampilkan jalur hasil resolusi. Pastikan urutan pertama berada di lingkungan Pixi.
+The initial pilot used Node 26.7.0 from the system. `pixi search nodejs -p win-64 -l -1` does not list that version. The new lock uses version 26.15.1, which is available on both platforms. To see which versions are actually selected, use `pixi run node -v`, `pixi run npm -v`, `pixi run python --version`, `pixi run biome --version` and `pixi run quarto --version`. On Windows, `pixi run where.exe node npm tsc quarto python biome` shows the resolved paths. Make sure the first entry is in the Pixi environment.
 
-Launcher `tsc.cmd` dari paket Windows gagal pada nama folder berspasi. Tugas `typecheck` menjalankan berkas CLI TypeScript langsung memakai Node dalam prefix Pixi. Launcher `quarto.cmd` mengalami masalah serupa dan nilai bawaan plugin DOM mengarah ke direktori build. Tugas `render` di Windows memanggil `quarto.js` dari paket yang sama melalui Deno yang dikunci, dengan jalur dikutip. Kedua platform memakai plugin DOM yang diaktifkan Pixi. Perender memiliki izin lokal untuk menjalankan alat pelaporan. Gunakan dokumen proyek tepercaya, jangan masukkan kode keluaran model sebagai blok eksekusi.
+The `tsc.cmd` launcher from the Windows package fails on folder names with spaces. The `typecheck` task runs the TypeScript CLI file directly using Node in the Pixi prefix. The `quarto.cmd` launcher has a similar problem and the DOM plugin default points to the build directory. The `render` task on Windows calls `quarto.js` from the same package through the pinned Deno, with a quoted path. Both platforms use the Pixi-enabled DOM plugin. The renderer has local permission to run reporting tools. Use trusted project documents; do not put model output code in executable blocks.
 
-## Menelusuri kegagalan
+## Tracing failures
 
-| Perintah | Cakupan |
+| Command | Scope |
 | --- | --- |
-| `pixi run --dry-run reproduce` | Tampilkan urutan kerja tanpa menjalankannya |
-| `pixi run inputs` | Ambil atau verifikasi arsip dan checksum sesuai `metadata/raw-sha256.json` |
-| `pixi run reproduce-offline` | Tes, analisis, audit, laporan dan slide dari arsip saja. Tidak menjalankan model |
-| `pixi run reproduce-cpu` | Hanya demo inferensi Qwen dan pemeriksaan hasil baru |
-| `pixi run reproduce-full` | Analisis arsip dan replikasi kedua model utama pada Windows x64 dengan GPU NVIDIA. Lihat [LIVE](LIVE.md) |
-| `pixi run prompt-audit` | Periksa model, bentuk pesan, alat dan hitungan token dalam arsip V6 |
-| `pixi run typecheck` | TypeScript strict, termasuk tipe pustaka. Deklarasi DOM diperlukan untuk tipe WebAssembly |
-| `pixi run format-check`, `pixi run lint` | Kode `.mts` di akar, `src`, `scripts`, dan `tests`. Peringatan lint menggagalkan tugas |
-| `pixi run format` | **Menulis** format LF pada cakupan yang sama. Biome juga dapat memformat konfigurasinya sendiri |
-| `pixi run test` | Tes Node akar dan setiap `tests/*.test.mts`. Tes sintetis hanya membuktikan perilaku komponen |
-| `pixi run test-runtime` | Tes Python di `tests/test_*.py` |
-| `pixi run check` | Gabungan pemeriksaan kode dan tes Node serta Python |
-| `pixi run capstone` | Hitung ulang dan audit hasil V6, lalu render `reports/capstone.qmd` |
-| `pixi run analyze`, `pixi run report` | Analisis saja atau analisis diikuti render laporan tambahan dan slide |
-| `pixi run demo`, `pixi run smoke`, `pixi run integration` | Demo sintetis. Dua perintah terakhir memerlukan Pi dan ekstensi SoL-Pi lokal |
-| `pixi run live` disertai argumen CLI di [LIVE](LIVE.md) | Inferensi baru. Bobot model, server lokal, PyTorch, Pi dan ekstensi terpisah dari lingkungan analisis |
+| `pixi run --dry-run reproduce` | Show the work sequence without running it |
+| `pixi run inputs` | Fetch or verify archives and checksums against `metadata/raw-sha256.json` |
+| `pixi run reproduce-offline` | Tests, analysis, audit, reports and slides from the archive only. Does not run a model |
+| `pixi run reproduce-cpu` | Only the Qwen inference demo and checks on new results |
+| `pixi run reproduce-full` | Archive analysis and replication of both main models on Windows x64 with an NVIDIA GPU. See [LIVE](LIVE.md) |
+| `pixi run prompt-audit` | Check the model, message shape, tools and token counts in the V6 archive |
+| `pixi run typecheck` | Strict TypeScript, including library types. DOM declarations are needed for WebAssembly types |
+| `pixi run format-check`, `pixi run lint` | `.mts` code in the root, `src`, `scripts`, and `tests`. Lint warnings fail the task |
+| `pixi run format` | **Writes** LF formatting over the same scope. Biome can also format its own configuration |
+| `pixi run test` | Root Node tests and every `tests/*.test.mts`. Synthetic tests only prove component behavior |
+| `pixi run test-runtime` | Python tests in `tests/test_*.py` |
+| `pixi run check` | Combined code checks and Node and Python tests |
+| `pixi run capstone` | Recompute and audit V6 results, then render `reports/capstone.qmd` |
+| `pixi run analyze`, `pixi run report` | Analysis only or analysis followed by rendering additional reports and slides |
+| `pixi run demo`, `pixi run smoke`, `pixi run integration` | Synthetic demo. The last two commands require Pi and the local SoL-Pi extension |
+| `pixi run live` with CLI arguments in [LIVE](LIVE.md) | New inference. Model weights, local server, PyTorch, Pi and extensions are separate from the analysis environment |
 
-Setiap tugas yang memerlukan paket JavaScript bergantung pada [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/). Perintah ini mengganti `node_modules` sesuai kunci dan menolak perbedaan dengan `package.json`. Instalasi menonaktifkan skrip paket. Jalankan satu proses pemasangan per salinan kerja supaya pemasangan ulang tidak mengganggu proses lain.
+Every task that needs JavaScript packages depends on [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/). This command replaces `node_modules` according to the lock and refuses differences with `package.json`. The installation disables package scripts. Run one installation process per working copy so that reinstallation does not disturb other processes.
 
-## Mengulang tanpa mengunduh paket npm
+## Repeating without downloading npm packages
 
-Sesudah satu reproduksi dengan internet, gunakan cache dan lingkungan yang sama. Nama tugas `reproduce-offline` mengacu pada analisis tanpa inferensi. Saat arsip belum ada, skrip mencoba objek Git lokal lalu HTTPS. Jalankan `pixi run --locked python scripts/fetch_data.py --offline` terlebih dahulu untuk memulihkan arsip tanpa unduhan. Hentikan prosedur jika perintah itu gagal. Dalam sesi PowerShell baru jalankan
+After one reproduction with internet, use the same cache and environment. The `reproduce-offline` task name refers to analysis without inference. When the archive is not yet present, the script tries local Git objects then HTTPS. First run `pixi run --locked python scripts/fetch_data.py --offline` to restore the archive without downloads. Stop the procedure if that command fails. In a new PowerShell session run
 
 ```powershell
 $env:npm_config_offline = 'true'
 pixi run --locked reproduce-offline
 ```
 
-Di Linux gunakan `npm_config_offline=true pixi run --locked reproduce-offline`. Mode [offline npm](https://docs.npmjs.com/cli/v11/using-npm/config/#offline) gagal bila cache tidak lengkap. Opsi standar `--prefer-offline` mengizinkan pengunduhan yang masih dibutuhkan. Jika cache kosong, jalankan kembali dua perintah instalasi awal saat terhubung. Penanda offline npm berlaku untuk npm saja. Ia tidak memblokir jaringan pada sistem operasi.
+On Linux use `npm_config_offline=true pixi run --locked reproduce-offline`. [Offline npm](https://docs.npmjs.com/cli/v11/using-npm/config/#offline) mode fails if the cache is incomplete. The standard `--prefer-offline` option allows downloads that are still needed. If the cache is empty, run the two initial installation commands again while connected. The npm offline flag applies to npm only. It does not block the network at the operating system level.
 
-Pada 29 Desember 2026, uji alat di direktori sementara Windows berspasi memeriksa instalasi terkunci, deteksi perubahan CRLF oleh format, pengujian berkas akar dan subfolder, pemuatan QuickJS, pengabaian berkas di luar cakupan, serta lokasi keluaran HTML. Pengulangan dengan cache terisi, mode offline npm dan proxy HTTP/S yang tidak dapat dihubungi juga berhasil pada fixture tersebut. Uji ini terpisah dari reproduksi keseluruhan proyek dan dari penilaian kemampuan model.
+On 29 December 2026, a tool test in a temporary Windows directory with spaces checked the locked installation, detection of CRLF changes by the formatter, testing of root and subfolder files, QuickJS loading, ignoring files outside the scope, and HTML output locations. Repeats with a filled cache, npm offline mode and an unreachable HTTP/S proxy also succeeded on that fixture. This test is separate from full project reproduction and from assessing model ability.

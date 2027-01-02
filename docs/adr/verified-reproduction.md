@@ -1,16 +1,18 @@
-# Isolasi model dan bukti reproduksi V6
+# Model isolation and V6 reproduction evidence
 
-Keputusan 30 Desember 2026. Pertahankan protokol V6 yang dibekukan dan pisahkan bukti arsip, uji CPU dan replikasi GPU. Ukur pesan yang benar-benar terkirim. Pertahankan batas biaya dan waktu ketika membandingkan strategi.
+English · [Bahasa Indonesia](verified-reproduction.id.md)
 
-## Apa yang bisa terbawa dari model lama?
+Decision 30 December 2026. Keep the frozen V6 protocol and separate archive evidence, CPU tests and GPU replication. Measure the messages actually sent. Keep cost and time limits when comparing strategies.
 
-[Pi](../../pi.mts) menggunakan direktori sementara per panggilan dan mematikan sesi, berkas konteks, ekstensi, keterampilan, templat serta alat bawaan dan MCP untuk jalur ini. [Adapter teks](../../src/portable/adapter.mts) memeriksa pasangan pesan sistem dan pengguna. [Pengendali](../../src/v6/trial.mts) membuat cache jawaban per percobaan. Cache KV model berlaku di dalam satu permintaan. [Proses inferensi](../../live/v6.py) dimulai tersendiri untuk tiap profil. Retry boleh memasukkan hasil tes publik ke permintaan berikutnya pada soal yang sama. Seluruh prompt pengguna dicocokkan dengan peristiwa pengiriman saat audit.
+## What can carry over from an old model?
 
-Yang dipakai bersama ialah aturan pencarian, sumber soal, kalibrasi pada latihan sebelumnya, batas dan penilai. Ini dapat memberi bias pada domain atau model yang memengaruhi rancangan awal sekalipun sesi benar-benar kosong. Usulan urutan operator pada kalibrasi V6 ditolak pada validasi. Bukti saat ini mendukung adaptasi terbatas, belum menunjukkan perbaikan mandiri terus-menerus. Mengosongkan direktori tidak menghapus bias desain.
+[Pi](../../pi.mts) uses a temporary directory per call and disables sessions, context files, extensions, skills, templates as well as built-in tools and MCP for this path. The [text adapter](../../src/portable/adapter.mts) checks the system and user message pair. The [controller](../../src/v6/trial.mts) creates an answer cache per trial. The model KV cache applies within one request. The [inference process](../../live/v6.py) starts separately for each profile. Retry may include public test results in the next request on the same task. All user prompts are matched against send events during the audit.
 
-## Biaya pesan sistem
+What is shared is the search rules, task sources, calibration on earlier training, limits and grader. This can introduce domain or model bias that affects the initial design even if the session is truly empty. The proposed operator order in the V6 calibration was rejected in validation. Current evidence supports limited adaptation, not yet continuous self-improvement. Clearing the directory does not remove design bias.
 
-[Tes isolasi](../../tests/test_prompt_isolation.py) dan [audit](../../scripts/audit_prompts.py) memeriksa pesan, model, pembacaan cache, daftar alat serta jumlah token di log. Untuk memeriksa ulang dengan tokenizer asli, siapkan backend serta checkpoint sesuai [panduan live](../LIVE.md), lalu jalankan di PowerShell.
+## System message cost
+
+The [isolation tests](../../tests/test_prompt_isolation.py) and [audit](../../scripts/audit_prompts.py) check messages, model, cache reads, tool lists and token counts in the log. To recheck with the original tokenizer, prepare the backend and checkpoint according to the [live guide](../LIVE.md), then run in PowerShell.
 
 ```powershell
 pixi run --locked prompt-audit
@@ -18,27 +20,27 @@ pixi run --locked prompt-audit
 .local/nan-infer/Scripts/python.exe scripts/audit_prompts.py --tokenize nanbeige
 ```
 
-| Model pada arsip | Instruksi inti | Pesan sistem termasuk keterangan Pi | Seluruh panggilan | Panggilan strategi V6 | Token sistem V6 dibagi token input V6 |
+| Model in the archive | Core instructions | System message including Pi metadata | All calls | V6 strategy calls | V6 system tokens divided by V6 input tokens |
 |---|---:|---:|---:|---:|---:|
-| LFM3-1.7B | 19 | 58 | 129 | 11 | 638 / 2.484 ≈ 25,7% |
-| Nanbeige4.3-3B | 19 | 66 | 104 | 8 | 528 / 1.826 ≈ 28,9% |
+| LFM3-1.7B | 19 | 58 | 129 | 11 | 638 / 2,484 ≈ 25.7% |
+| Nanbeige4.3-3B | 19 | 66 | 104 | 8 | 528 / 1,826 ≈ 28.9% |
 
-Kedua tokenizer menghitung instruksi yang sama. Pi menambahkan identitas model, penyedia dan direktori kerja. Token pesan sistem dihitung sendiri tanpa templat percakapan. Persentase tersebut hanya menunjukkan skala. Penghematan marginal harus diukur dengan merender ulang masukan lengkap, lalu menjalankan eksperimen berpasangan. Biaya uang juga memerlukan harga, kebijakan cache dan token keluaran setiap penyedia. Tidak ada definisi alat pada 233 permintaan ini. Filter saat ini menguji struktur dan kesesuaian pesan dengan jejak, bukan keamanan terhadap semua kemungkinan kebocoran.
+Both tokenizers count the same instructions. Pi adds the model identity, provider and working directory. System message tokens are counted separately without the conversation template. Those percentages only indicate scale. Marginal savings must be measured by re-rendering the full input, then running paired experiments. Money cost also requires pricing, cache policy and output tokens for each provider. There are no tool definitions in these 233 requests. The current filter tests message structure and agreement with the trace, not safety against every possible leak.
 
-## Mengapa tidak memisahkan semua alat atau menambah berkas instruksi?
+## Why not separate all tools or add instruction files?
 
-Pindah ke Markdown tanpa mengubah teks yang dikirim tidak menghemat token. Pertahankan instruksi inti yang pendek. Jika mengembangkan agen repositori, simpan pengetahuan panjang dalam dokumen berversi dan ambil bagian relevan saat dibutuhkan. Catat hash, teks yang terpilih dan biaya pembacaannya. Pertahankan satu katalog alat teruji dengan izin sesuai tugas dan kemampuan. Pisahkan direktori kerja, memori, kredensial dan cache berdasarkan model, revisi, tugas dan sesi. Gunakan sesi baru sebagai bawaan. Migrasi kebijakan dari model lain perlu perlakuan eksperimen tersendiri.
+Moving to Markdown without changing the sent text does not save tokens. Keep the core instructions short. If developing a repository agent, store long knowledge in versioned documents and retrieve relevant parts when needed. Record the hash, the selected text and the cost of reading it. Keep one tested tool catalog with permissions matching the task and capability. Separate working directories, memory, credentials and caches by model, revision, task and session. Use new sessions by default. Migrating a policy from another model needs separate experimental treatment.
 
-[Pairing Matters](https://arxiv.org/abs/2610.32131) menguji pengaruh kombinasi model dan agen ringan. [HarnessTax](https://arxiv.org/abs/2612.05657) membandingkan komponen secara terpisah termasuk biaya. Keduanya pracetak dengan tugas berbeda. Hasilnya memotivasi pengujian interaksi, tanpa memprediksi pemenang V6. Pada studi ini tugas dibatasi pada satu ekspresi, konteks 4.096, keluaran paling banyak 96 token per permintaan, maksimal empat panggilan dan 64 kandidat. Model frontier mungkin justru dibatasi ruang jawaban dan ketiadaan alat. Pemeriksaan lokal juga dapat menghabiskan waktu atau menghentikan pencarian saat contoh publik lolos terlalu dini.
+[Pairing Matters](https://arxiv.org/abs/2610.32131) tests the effect of combining models and lightweight agents. [HarnessTax](https://arxiv.org/abs/2612.05657) compares components separately, including cost. Both are preprints with different tasks. The results motivate testing interactions, without predicting a V6 winner. In this study the task is limited to one expression, context 4,096, at most 96 output tokens per request, at most four calls and 64 candidates. Frontier models may instead be limited by answer space and the absence of tools. Local checks can also waste time or stop the search when public examples pass too early.
 
-Untuk studi berikutnya, bekukan soal dari repositori lain sebelum melihat hasil. Pada setiap model, bandingkan sesi baru dengan dan tanpa transfer kebijakan. Uji prompt minimal dan instruksi pilihan secara terpisah. Jika ingin menguji alat, sediakan izin yang sama ke semua strategi dalam setiap kondisi dan catat penggunaan aktual. Acak urutan, ulangi pengukuran, laporkan galat, waktu, token dan keberhasilan berpasangan. Kebijakan khusus model menambah biaya pemeliharaan dan risiko penyesuaian berlebih. Terapkan hanya setelah validasi di luar data kalibrasi.
+For future studies, freeze tasks from other repositories before seeing results. On each model, compare new sessions with and without policy transfer. Test minimal prompts and optional instructions separately. To test tools, provide the same permissions to all strategies in each condition and record actual use. Randomize order, repeat measurements, report error, time, tokens and paired success. Model-specific policies add maintenance cost and the risk of overfitting. Apply them only after validation outside the calibration data.
 
-## Bukti yang dapat diperiksa
+## Evidence that can be checked
 
-[Rubrik capstone](https://khanlab.bio/cbio7501-f26/assessment/capstone-rubric.html) menekankan pengulangan hasil utama dari salinan bersih. [ML Test Score](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/) memotivasi pengujian data dan infrastruktur terpisah dari metrik kualitas model.
+The [capstone rubric](https://khanlab.bio/cbio7501-f26/assessment/capstone-rubric.html) emphasizes repeating the main results from a clean copy. The [ML Test Score](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/) motivates testing data and infrastructure separately from model quality metrics.
 
-- [Analisis arsip](archived-inputs.md) memverifikasi data, menjalankan kembali penilai dan menghasilkan laporan Quarto dari statistik yang dihitung ulang. Membaca HTML saja tidak menguji reproduksi.
-- Demo CPU memakai [dua tugas tetap](../../data/cpu-study.json) dan tujuh strategi pada Qwen. Ukuran unduhan dan waktu CPU menambah beban CI. Log, bukti inferensi, validasi protokol dan pemeriksaan akuntansi baru dibuat di luar arsip. Hasil ini tidak dipakai untuk menghitung skor LFM3 atau Nanbeige.
-- [Replikasi penuh](../../scripts/reproduce_full.py) memeriksa versi backend dan bobot, membuat log baru dan membandingkan pasangan tugas serta strategi. Keberhasilan membutuhkan identitas eksperimen yang sesuai dan ketiadaan galat proses. Skor yang berbeda tetap dilaporkan. Dua kegagalan dengan penyebab berbeda tidak dianggap cocok. Bila proses gagal setelah log lengkap tersimpan, audit independen tetap wajib dan status proses awal tetap memengaruhi kode keluar. Mode audit log yang dipanggil belakangan tidak dapat mengetahui status proses awal. Simpan keluaran terminal bersama laporan.
+- [Archive analysis](archived-inputs.md) verifies the data, reruns the grader and generates Quarto reports from recomputed statistics. Reading the HTML alone does not test reproduction.
+- The CPU demo uses [two fixed tasks](../../data/cpu-study.json) and seven strategies on Qwen. Download size and CPU time add CI load. Logs, inference evidence, protocol validation and accounting checks are newly created outside the archive. These results are not used to compute LFM3 or Nanbeige scores.
+- [Full replication](../../scripts/reproduce_full.py) checks backend versions and weights, creates new logs and compares task and strategy pairs. Success requires matching experiment identities and the absence of process errors. Different scores are still reported. Two failures with different causes are not considered a match. If the process fails after a complete log is saved, an independent audit is still required and the original process status still affects the exit code. Log audit mode called later cannot know the original process status. Keep terminal output together with the report.
 
-Berkas kunci dan checksum mendeteksi perbedaan pada komponen yang diperiksa. Bukti lokal belum menggantikan CI pada revisi rilis dan laporan reproduksi dari rekan. Batasan waktu, versi driver dan beban sistem dapat mengubah durasi atau menyebabkan galat verifikasi. Jangan memilih hanya eksekusi yang lulus.
+Key files and checksums detect differences in the components checked. Local evidence does not yet replace CI on the release revision and peer reproduction reports. Time limits, driver versions and system load can change durations or cause verification errors. Do not select only the runs that pass.

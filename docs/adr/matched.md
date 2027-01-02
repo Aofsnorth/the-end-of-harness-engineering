@@ -1,20 +1,22 @@
-# Uji pengaruh instruksi terpilih
+# Testing the effect of the selected instruction
 
-Rancangan pengembangan ditulis pada 30 Desember 2026 WIB sebelum pengukuran `matched-lfm3`. Pemilihan tiga soal dan tata bahasa instruksi sudah dipengaruhi pilot. Uji ini bersifat eksploratif. Tidak ada pendaftaran eksternal atau akses ke set akhir.
+English · [Bahasa Indonesia](matched.id.md)
 
-## Pertanyaan dan kontrol
+The development design was written on 30 December 2026 WIB before the `matched-lfm3` measurement. The choice of three tasks and the instruction grammar were already influenced by the pilot. This test is exploratory. There is no external registration and no access to the final set.
 
-[Wang dkk., bagian 3 dan 4](https://arxiv.org/html/2607.12227v4) memisahkan manfaat perubahan harness dari tambahan komputasi saat pengujian. Pada pilot pertama, strategi berbeda pada lebih dari satu hal. Untuk mengukur satu pengaruh, dua kondisi memanggil pekerja, pemilih dan pekerja lagi. Keduanya menguji usulan, memberi pekerja jawaban pertama dan hasil tes pengembangan yang sama bila jawabannya sama, serta menerima revisi hanya jika usulan sah dan hasil pengembangan berubah dari gagal menjadi lulus.
+## Question and controls
 
-- `templatePlain` meneruskan instruksi terpilih hanya ketika jawaban awal gagal dan pemilih mengirim satu digit sah.
-- `shadowPlain` memanggil pemilih yang sama dan mencatat keputusan. Pengendali menahan instruksi itu dari pekerja. Biaya pemilihan tetap dihitung. Kontrol ini mengukur efek memakai instruksi, bukan efisiensi strategi termurah.
-- `retryPlain` memberi kesempatan revisi dan umpan balik yang sama tanpa pemilih. Biayanya dua panggilan. Ia dapat menggunakan revisi yang berhasil tanpa validasi kebijakan. Perbandingan ini mengukur biaya total praktis.
+[Wang et al., sections 3 and 4](https://arxiv.org/html/2607.12227v4) separate the benefit of a harness change from additional computation during testing. In the first pilot, strategies differed in more than one thing. To measure a single effect, two conditions call a worker, a selector and a worker again. Both test the proposal, give the worker the same first answer and development test results when the answer is the same, and accept a revision only if the proposal is valid and the development result changes from fail to pass.
 
-Semua memakai Pi tanpa ekstensi, LFM3-1.7B BF16, greedy, konteks 4096, keluaran maksimum 96 per panggilan dan penguji pilot tetap. Dua blok masing-masing mengacak seluruh kombinasi tiga jalur dan tiga soal pengembangan menggunakan seed 1729. Total 18 percobaan terjadwal dan sampai 48 panggilan. Tidak mengganti percobaan gagal.
+- `templatePlain` forwards the selected instruction only when the first answer fails and the selector sends a valid single digit.
+- `shadowPlain` calls the same selector and records the decision. The controller withholds that instruction from the worker. The selection cost is still counted. This control measures the effect of using the instruction, not the efficiency of the cheapest strategy.
+- `retryPlain` gives the same revision opportunity and feedback without a selector. It costs two calls. It can use a successful revision without policy validation. This comparison measures the practical total cost.
 
-## Ukuran
+All use Pi without extensions, LFM3-1.7B BF16, greedy decoding, a 4096 context, a maximum output of 96 per call and the fixed pilot grader. Two blocks each randomize the full combination of three arms and three development tasks using seed 1729. In total there are 18 scheduled trials and up to 48 calls. Failed trials are not replaced.
 
-Hitung selisih proporsi lulus tes privat per tugas antara template dan shadow, kemudian rata-ratakan ketiga selisih. Laporkan jumlah pasangan yang benar-benar menerima instruksi berbeda dan apakah prompt awal, usulan dan umpan balik sama. Bila kalimat tambahan tidak pernah terkirim, selisih skor tidak dapat menguji efeknya. Jumlah panggilan bisa sama saat jumlah token dan waktu berbeda. Dua ulangan greedy memeriksa kestabilan, tanpa klaim signifikansi.
+## Measures
+
+Compute the difference in the private-test pass proportion per task between template and shadow, then average the three differences. Report the number of pairs that actually received a different instruction and whether the initial prompt, proposal and feedback are the same. If the additional sentence is never sent, the score difference cannot test its effect. The number of calls can be the same while the number of tokens and the time differ. Two greedy repeats check stability, without any claim of significance.
 
 ```powershell
 pixi run live matched-lfm3 2 retryPlain,shadowPlain,templatePlain stock,sheets,cycle 31804

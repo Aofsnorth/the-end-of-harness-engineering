@@ -1,153 +1,155 @@
-# Panduan mempertanggungjawabkan eksperimen
+# Guide to defending the experiment
 
-## Reproduksi dalam tiga menit
+English · [Bahasa Indonesia](SIDANG.id.md)
 
-Tiga menit cukup untuk menunjukkan prosedur dan memeriksa bukti. Siapkan satu eksekusi lengkap sebelum presentasi. Tunjukkan ID dan waktu eksekusinya. Jika menjalankan ulang di depan penguji, sebutkan tahap yang sedang berjalan dan gunakan hasil terdahulu yang diberi label untuk langkah yang belum selesai.
+## Reproduction in three minutes
 
-**0.00–0.30 · Salinan bersih.** “Saya mulai di folder kosong dengan Git, Pixi dan internet. Saya menyalin repo sesuai [README](../README.md), lalu mencatat revisi dan memastikan berkas sumber belum diubah.” Tunjukkan `git rev-parse HEAD` dan keluaran kosong `git status --short`. Cocokkan revisinya dengan yang diuji. Jangan memakai folder lama berisi model dan laporan sebagai bukti clone bersih.
+Three minutes are enough to show the procedure and check the evidence. Prepare one complete run before the presentation. Show its ID and time. If you rerun in front of the examiners, mention the stage currently running and use earlier labeled results for steps that are not finished.
 
-**0.30–1.00 · Perintah.** Ketik dari akar clone.
+**0.00–0.30 · Clean copy.** "I start in an empty folder with Git, Pixi and internet. I clone the repository according to the [README](../README.md), then record the revision and make sure the source files have not changed." Show `git rev-parse HEAD` and the empty output of `git status --short`. Match the revision with the one being tested. Do not use an old folder containing models and reports as evidence of a clean clone.
+
+**0.30–1.00 · Commands.** Type from the clone root.
 
 ```sh
 pixi install --locked
 pixi run reproduce
 ```
 
-“Perintah pertama memastikan versi alat cocok dengan berkas kunci. Perintah kedua memulihkan data dari revisi yang ditetapkan, memeriksa checksum, menguji kode, mengolah arsip, dan menjalankan model lokal di CPU.” Tunjukkan satu nama berkas dan SHA-256 di `metadata/raw-sha256.json`. Bila pemeriksaan gagal, simpan galat dan hentikan kesimpulan.
+"The first command ensures the tool versions match the lock file. The second command recovers the data from the pinned revision, checks checksums, tests the code, processes the archives and runs a local model on CPU." Show one file name and SHA-256 in `metadata/raw-sha256.json`. If a check fails, keep the error and stop drawing conclusions.
 
-**1.00–1.45 · Hasil utama.** “Untuk mereproduksi angka penelitian, perangkat lunak memutar ulang jawaban yang tersimpan, memeriksa keputusan dan menilai ulang hasilnya. Python memeriksa perhitungan TypeScript. Quarto menyusun tabel dari keluaran baru.” Buka `reports/capstone.html`. Cocokkan baris V6 dengan entri `v6-lfm3` dan `v6-nanbeige` di `data/derived/summary.json`. Acuan arsip masing-masing 7/8 dan 8/8. Waktu GPU berasal dari rekaman awal. Tunjukkan satu jejak dengan perintah berikut.
+**1.00–1.45 · Main results.** "To reproduce the research numbers, the software replays stored answers, checks decisions and grades the results again. Python checks the TypeScript calculations. Quarto builds the tables from the new output." Open `reports/capstone.html`. Match the V6 rows with the `v6-lfm3` and `v6-nanbeige` entries in `data/derived/summary.json`. The archive reference values are 7/8 and 8/8 respectively. GPU times come from the original records. Show one trace with the following command.
 
 ```sh
 pixi run --locked node cli.mts explain-v6 data/v6/lfm3.jsonl py-search
 ```
 
-**1.45–2.30 · Bukti inferensi baru.** “Qwen2.5-Coder-0.5B-Instruct diunduh ketika bobot belum tersedia. Program mencocokkan hash, menjalankan model di CPU, lalu menulis log baru. Dua kasus pengembangan dan empat percobaan validasi memilih kebijakan. Setelah itu program menguji enam strategi pada dua soal.” Buka `reports/v7.html`. Tunjukkan ID di `reports/v7.json` dan salah satu respons pada `logs/<id>.jsonl`. Tunjukkan baris gagal juga, bila ada. Jumlah panggilan berbeda dari jumlah percobaan karena pemeriksaan lokal bisa menyelesaikan tugas lebih awal. Demo CPU V6 menghasilkan 14 percobaan terpisah.
+**1.45–2.30 · New inference evidence.** "Qwen2.5-Coder-0.5B-Instruct is downloaded when the weights are not yet available. The program matches the hash, runs the model on CPU and writes a new log. Two development cases and four validation trials select the policy. After that the program tests six strategies on two tasks." Open `reports/v7.html`. Show the ID in `reports/v7.json` and one response in `logs/<id>.jsonl`. Show failed rows too, if any. The number of calls differs from the number of trials because local checks can finish a task earlier. The V6 CPU demo produces 14 separate trials.
 
-**2.30–3.00 · Pemeriksaan independen.** “Python menghitung ulang biaya, pasangan dan keputusan. Node memutar ulang tiap peristiwa. Lima salinan yang dimanipulasi harus ditolak. Hasil inferensi baru bisa berbeda, jadi saya catat ID, revisi, biaya dan jumlah solusi.” Tunjukkan pesan `V7 integrity check passed`. Sebagai contoh kegagalan pemeriksaan, mengubah skor tanpa mengubah respons membuat replay menolak slot itu. Rekan mencatat hasil sendiri di [lembar replikasi](REPRODUKSI-REKAN.md). Pilot GPU V7 dan replikasi 112 percobaan V6 punya [perintah terpisah](V7.md).
+**2.30–3.00 · Independent checks.** "Python recomputes costs, pairs and decisions. Node replays every event. Five manipulated copies must be rejected. New inference results can differ, so I record the ID, revision, cost and number of solutions." Show the message `V7 integrity check passed`. As an example of a failed check, changing a score without changing the response makes replay reject that slot. A peer records their own results in the [replication sheet](REPRODUKSI-REKAN.md). The V7 GPU pilot and the replication of 112 V6 trials have [separate commands](V7.md).
 
-## Narasi singkat
+## Short narrative
 
-Pertanyaan penelitian saya adalah apakah agent dapat mengubah cara kerjanya untuk menyelesaikan tugas baru dengan lebih baik setelah biaya belajar ikut dihitung. Model yang sama dijalankan melalui beberapa strategi. Model mengusulkan perbaikan, pengendali membatasi sumber daya, lalu penguji terpisah menilai jawaban. Pada tugas sederhana pun, sebagian usulan gagal format dan harus ditolak. Hasil ini memberi diagnosis teknis tentang hambatan sebelum manfaat evolusi dapat diuji secara meyakinkan.
+My research question is whether an agent can change its way of working to solve new tasks better once the cost of learning is counted. The same model is run through several strategies. The model proposes a repair, the controller limits resources, and then a separate evaluator grades the answer. Even on simple tasks, some proposals fail the format and must be rejected. This result gives a technical diagnosis of the obstacle before the benefit of evolution can be tested convincingly.
 
-## Bagaimana mendemonstrasikannya
+## How to demonstrate it
 
-1. Buka `src/problems.mts` pada tugas stok. Prediksi hasil ketika jumlah yang dikeluarkan lebih besar dari persediaan. Lihat mengapa rumus awal menghasilkan angka negatif.
-2. Jalankan `pixi run node --test tests/sandbox.test.mts`. Tunjukkan bahwa jawaban yang cocok dengan contoh bisa gagal pada kasus privat lain. Wadah per kasus mencegah jawaban mengingat masukan sebelumnya.
-3. Jalankan `pixi run node cli.mts audit data/raw/pilot-lfm3.jsonl`. Buka satu peristiwa `policy.evolution.proposal` dan keputusan yang mengikuti. Hubungkan tag yang tidak diharapkan dengan kesalahan format. Jelaskan mengapa membuang bagian yang salah secara manual tidak sah.
-4. Buka `reports/index.html` dan bandingkan dengan `data/derived/trials.csv`. Waktu seluruh kegagalan juga harus dibagi dengan jumlah sukses. Bila tidak ada sukses, nilai per sukses tidak ada.
-5. Jalankan ulang satu eksperimen segar dengan panduan [LIVE](LIVE.md) bila GPU tersedia. Catat ID, prediksi sebelum eksekusi dan satu kegagalan yang Anda periksa sendiri.
+1. Open `src/problems.mts` on the stock task. Predict the result when the amount withdrawn is greater than the stock. See why the initial formula produces a negative number.
+2. Run `pixi run node --test tests/sandbox.test.mts`. Show that an answer that matches the examples can fail on other private cases. A container per case prevents an answer from remembering earlier inputs.
+3. Run `pixi run node cli.mts audit data/raw/pilot-lfm3.jsonl`. Open one `policy.evolution.proposal` event and the decision that follows. Connect the unexpected tag with the format error. Explain why removing the wrong part by hand is not valid.
+4. Open `reports/index.html` and compare it with `data/derived/trials.csv`. The time of all failures must also be divided by the number of successes. If there are no successes, the per-success value does not exist.
+5. Rerun one fresh experiment with the [LIVE](LIVE.md) guide if a GPU is available. Record the ID, a prediction before execution and one failure that you examine yourself.
 
-## Demonstrasi perbandingan Pi dan TEOHE
+## Demonstration comparing Pi and TEOHE
 
 ```sh
 pixi run node cli.mts compare data/raw/confirm-lfm3.jsonl
 ```
 
-Perintah tersebut memutar ulang pengujian dari arsip, memeriksa urutan dan menghitung tabel. Periksa jumlah lulus dalam tabel per soal dengan menjumlahkan sendiri baris yang bertanda Lulus.
+That command replays the tests from the archive, checks the order and computes the tables. Check the number of passes in the per-task table by adding up the rows marked Passed yourself.
 
-**Mengapa masih memakai Pi di dalam TEOHE?** Pi adalah sarana yang menghubungkan pekerja dengan model. Eksperimen ini mempertahankan sarana dan model yang sama, lalu membandingkan cara mengambil keputusan di sekelilingnya. Baseline Pi hanya memanggil pekerja sekali tanpa alat. Penelitian ini tidak mengukur semua kemampuan Pi di repositori sungguhan.
+**Why still use Pi inside TEOHE?** Pi is the means that connects the worker with the model. This experiment keeps the same means and model, then compares how decisions are made around them. The Pi baseline calls the worker only once without tools. This research does not measure all of Pi's capabilities on real repositories.
 
-**Dari mana satu kemenangan berasal?** Ikuti jejak `dispatch`, `completion` dan `check` dalam arsip. Bila pekerja berhasil pada revisi pertama, pemilih belum dipanggil. Bila berhasil pada panggilan keempat, periksa `policy.adaptive.proposal` dan `policy.evolution.decision`. Pisahkan keberhasilan instruksi pilihan dari penggunaan aturan cadangan.
+**Where does one win come from?** Follow the `dispatch`, `completion` and `check` trace in the archive. If the worker succeeds on the first revision, the selector is not called yet. If it succeeds on the fourth call, check `policy.adaptive.proposal` and `policy.evolution.decision`. Separate the success of the chosen instruction from the use of the fallback rule.
 
-**Mengapa tidak mengulang konfirmasi sampai skornya bagus?** Sesudah melihat hasil satu set, rancangan berikutnya dapat menyesuaikan diri terhadap kekhasan soal itu. Pengukuran utama karena itu memakai satu jadwal yang ditentukan sebelumnya. Seluruh revisi untuk memperbaiki metode dilakukan pada bagian pengembangan. Set yang sudah pernah dilihat tidak dapat menjadi bukti independen lagi bagi revisi selanjutnya.
+**Why not repeat confirmation until the score looks good?** After seeing the results of one set, the next design can adapt to the quirks of those tasks. The main measurement therefore uses one schedule fixed in advance. All revisions to improve the method take place in the development part. A set that has already been seen can no longer be independent evidence for later revisions.
 
-**Apa arti seri?** Dua metode bisa sama-sama berhasil atau sama-sama gagal. Laporkan skor mentah dan pasangan yang berbeda. Dua belas soal buatan dengan tipe masukan serupa belum cukup untuk mengklaim kesetaraan umum.
+**What does a tie mean?** Two methods can both succeed or both fail. Report raw scores and the pairs that differ. Twelve constructed tasks with similar input types are not enough to claim general equivalence.
 
-## Pertanyaan yang patut dilatih
+## Questions worth practicing
 
-**Apakah judul berarti semua pekerjaan merancang harness sudah hilang?** Judul menyatakan pertanyaan ambisius. Ruang kebijakan, grammar, pemeriksa, dan protokol masih dirancang manusia dengan bantuan AI. Pilot hanya menguji sebagian otomatisasi.
+**Does the title mean all the work of designing the harness is gone?** The title states an ambitious question. The policy space, grammar, checkers and protocol are still designed by humans with AI assistance. The pilot only tests part of the automation.
 
-**Apa bedanya evolusi dan retry?** Retry memperbaiki teks jawaban pada tugas yang sama. Evolusi harus menghasilkan aturan lain yang dapat dipakai kembali, memiliki induk, dan memberi manfaat pada validasi terpisah. Pencatatan perubahan saja tidak membuktikan manfaat.
+**What is the difference between evolution and retry?** Retry repairs the answer text on the same task. Evolution must produce another rule that can be reused, has a parent, and gives a benefit on separate validation. Recording a change alone does not prove a benefit.
 
-**Apa arti skor nol?** Tidak ada jawaban yang memenuhi seluruh kontrak pada kondisi itu. Kesalahan bisa berasal dari format, pemotongan keluaran, rumus, batas waktu atau layanan. Periksa trace sebelum menafsirkan kemampuan model.
+**What does a zero score mean?** No answer meets the whole contract under that condition. The cause can be format, truncated output, formula, time limit or service. Check the trace before interpreting the model's ability.
 
-**Apakah SoL-Pi terbukti buruk?** Tugas singkat tidak memicu penghematan untuk observasi panjang. Menambahkan skema alat mengubah konteks model kecil. Desain ini tidak mengukur performa SoL-Pi lengkap pada pekerjaan nyata.
+**Is SoL-Pi proven to be bad?** Short tasks do not trigger savings for long observations. Adding a tool schema changes the context of a small model. This design does not measure the performance of full SoL-Pi on real work.
 
-**Mengapa memakai Wasm?** JavaScript bebas di proses host dapat mengakses lingkungan eksperimen. Di sini parser membatasi apa yang dapat ditulis, runtime terpisah membatasi efek, dan penguji tetap di host. Risiko kegagalan runtime atau implementasi masih ada.
+**Why use Wasm?** Free JavaScript in the host process can access the experiment environment. Here the parser limits what can be written, a separate runtime limits the effects, and the evaluator stays on the host. The risk of runtime or implementation failure remains.
 
-**Apakah checksum menjamin rekaman dibuat oleh model?** Checksum mendeteksi perubahan terhadap referensi. Penyerang yang mengganti seluruh berkas dan semua hash sekaligus tidak dihentikan oleh checksum saja. Replikasi independen, pengawasan dan penandatanganan arsip diperlukan untuk kepercayaan lebih tinggi.
+**Do checksums guarantee that the records were created by the model?** Checksums detect changes against the reference. An attacker who replaces the whole file and all hashes at once is not stopped by checksums alone. Independent replication, supervision and archive signing are needed for higher trust.
 
-**Bagaimana mengetahui titik impas?** Pelajari `breakEven`, lalu hitung lagi dengan penghematan nol. Penghematan belum terbukti ketika kualitas turun atau biaya per sukses tidak tersedia.
+**How do we know the break-even point?** Study `breakEven`, then calculate again with zero savings. Savings are not proven when quality drops or the cost per success is unavailable.
 
-**Apa kontribusi pribadi saya?** Jelaskan hanya keputusan, pengujian dan penilaian yang betul-betul dilakukan sendiri. Catat bantuan AI dan patuhi kebijakan kampus. Narasi di atas adalah draf latihan, bukan pernyataan telah melakukan eksperimen sendiri.
+**What is my personal contribution?** Explain only the decisions, tests and assessments that you really did yourself. Record AI assistance and follow the campus policy. The narrative above is a practice draft, not a statement that you performed the experiments yourself.
 
-**Mengapa masih perlu shadow jika sudah ada retry?** Retry murah karena tidak membayar pemilih. Shadow membayar pemilih, membaca usulan dan menjalankan validasi yang sama dengan template. Hanya instruksi tambahannya yang ditahan. Bandingkan dua catatan `sheets` pada pengulangan pertama di [arsip](../data/raw/matched-lfm3.jsonl). Identifikasi teks yang diterima pekerja dan jelaskan mengapa ekspresi yang benar diikuti uraian tetap ditolak.
+**Why is shadow still needed if retry already exists?** Retry is cheap because it does not pay for a selector. Shadow pays for the selector, reads the proposal and runs the same validation as the template. Only the additional instruction is withheld. Compare the two `sheets` records on the first repetition in the [archive](../data/raw/matched-lfm3.jsonl). Identify the text received by the worker and explain why a correct expression followed by an explanation is still rejected.
 
-**Apakah batch empat membuat jawaban empat kali lebih cepat?** GPU menyelesaikan lebih banyak token jika empat permintaan pendek datang bersama. Di data ini laju dekode per pengguna berkisar 14 token per detik. Periksa [rumus dan contoh](adr/batch.md). Kualitas penyelesaian tugas harus diukur dengan penguji kode terpisah.
+**Does a batch of four make answers four times faster?** The GPU completes more tokens if four short requests arrive together. In this data the decode rate per user is around 14 tokens per second. Check the [formula and example](adr/batch.md). The quality of task completion must be measured with a separate code evaluator.
 
-## Mengapa membandingkan dengan Retry?
+## Why compare with Retry?
 
-Jalankan dua contoh berikut dari akar proyek setelah reproduksi. Keduanya memeriksa semua percobaan dalam arsip, kemudian hanya menampilkan satu soal. Ganti `fence` dengan ID lain dari tabel laporan. Angka di awal baris respons menunjukkan urutan panggilan pekerja.
+Run the two examples below from the project root after reproduction. Both check all trials in the archive, then show only one task. Replace `fence` with another ID from the report table. The number at the start of the response line shows the order of worker calls.
 
 ```sh
 pixi run node cli.mts explain-transfer data/raw/transfer-lfm3.jsonl fence
 pixi run node cli.mts explain-transfer data/raw/transfer-qwen-coder.jsonl fence
 ```
 
-Jika model mendapat kesempatan tambahan, ia bisa memperbaiki kesalahannya hanya dengan membaca hasil tes. Retry mengukur seberapa jauh cara sederhana itu berhasil. Pada uji transfer, model mulai dengan satu jawaban. Jika gagal, model menerima jawaban terakhir beserta umpan balik publik. Ia bisa merevisi hingga tiga kali. Saat jawaban lolos pemeriksaan publik, proses berhenti. Tes privat hanya menilai jawaban akhir.
+If the model gets an additional chance, it can fix its mistake just by reading the test results. Retry measures how far that simple approach works. In the transfer test, the model starts with one answer. If it fails, the model receives the last answer along with public feedback. It can revise up to three times. When the answer passes the public checks, the process stops. Private tests grade only the final answer.
 
-**Contoh untuk latihan.** Misalkan model menulis `x + y` di baris pertama lalu penjelasan di baris kedua. Retry memeriksa seluruh teks. Retry + format dan v4 dapat memeriksa baris pertama dengan aturan yang sudah dikunci. Jika seluruh respons tetap gagal, v4 mencoba satu perubahan per kandidat, misalnya mengganti operator. Semua kandidat diuji dengan contoh publik. Jika kandidat pertama yang lolos ternyata gagal pada tes privat, percobaan tetap dihitung gagal. Contoh ini hanya ilustrasi. Gunakan jejak dari perintah tadi sebagai bukti saat sidang.
+**Example for practice.** Suppose the model writes `x + y` on the first line and then an explanation on the second line. Retry checks the whole text. Retry + format and v4 can check the first line with fixed rules. If the whole response still fails, v4 tries one change per candidate, for example replacing an operator. All candidates are tested with public examples. If the first candidate that passes turns out to fail the private tests, the trial still counts as a failure. This example is only an illustration. Use the trace from the commands above as evidence during the defense.
 
-**Apa yang dipelajari model?** Bobot tidak berubah. V4 menambah prosedur pemeriksaan dan pencarian yang ditulis peneliti. Kenaikan skor sistem tidak cukup untuk membuktikan agen sudah mampu mengembangkan strateginya sendiri.
+**What did the model learn?** The weights do not change. V4 adds a checking and search procedure written by the researcher. A rise in the system score is not enough to prove that the agent can already develop its own strategy.
 
-**Mengapa perlu dua model dan empat metode?** Gunakan tabel dua model di laporan. Bandingkan v4 dengan Retry pada kolom model yang sama. Lalu bandingkan dengan pemformatan saja dan pencarian tanpa model. Jika pencarian tanpa model sudah sering berhasil, sebagian pekerjaan memang dapat diselesaikan dengan aturan. Periksa juga jumlah kandidat, token dan waktu. Dua belas soal yang sama pada dua model tetap dua belas keluarga.
+**Why two models and four methods?** Use the two-model table in the report. Compare v4 with Retry in the same model column. Then compare with formatting alone and no-model search. If no-model search already succeeds often, part of the work can indeed be done with rules. Check the number of candidates, tokens and time as well. The same twelve tasks on two models are still twelve families.
 
-**Apa syarat agar model lain bisa dipakai?** Strategi menerima teks lewat fungsi yang sama. Adapter memeriksa identitas dan tokenizer setiap model. Jelaskan [syarat runtime](adr/portable.md), lalu tunjukkan [cara mengulang eksperimen](LIVE.md). Kemampuan menjalankan model dan keberhasilan menyelesaikan soal adalah dua pertanyaan berbeda.
+**What is required to use another model?** The strategy receives text through the same function. The adapter checks the identity and tokenizer of each model. Explain the [runtime requirements](adr/portable.md), then show [how to repeat the experiment](LIVE.md). The ability to run a model and success in solving tasks are two different questions.
 
-## Kapan boleh mengatakan TEOHE mengungguli Pi?
+## When can we say TEOHE outperforms Pi?
 
-Pi adalah perangkat lunak yang menjalankan interaksi dengan model. Di sini semua strategi berbasis model menggunakan Pi sebagai jalur komunikasi. Istilah **Pi satu panggilan** berarti menjalankan Pi tanpa ekstensi dan alat, meminta satu jawaban lalu langsung menilainya. TEOHE mengubah proses setelah model menjawab. Kesimpulan hanya berlaku untuk konfigurasi tersebut.
+Pi is the software that runs the interaction with the model. Here all model-based strategies use Pi as the communication path. The term **single-call Pi** means running Pi without extensions and tools, requesting one answer and then grading it directly. TEOHE changes the process after the model answers. The conclusion applies only to that configuration.
 
-Pada perbandingan v3, lihat blok Pi yang dijalankan sendiri pada soal lama. Pada transfer v4 dengan LFM3 dan Qwen, angka awal berasal dari penilaian ulang jawaban pertama Retry. Pada Nanbeige, ada blok tersendiri berisi 12 panggilan Pi pada soal transfer. Periksa `data/supplement/nanbeige-pi.jsonl` dan `data/supplement/nanbeige.jsonl`. Jalankan perintah untuk [studi tambahan](LIVE.md) lalu baca tabel menang, seri, kalah dari sisi v4.
+In the v3 comparison, see the Pi block run separately on the old tasks. In the v4 transfer with LFM3 and Qwen, the initial numbers come from re-grading Retry's first answers. For Nanbeige, there is a separate block of 12 Pi calls on the transfer tasks. Check `data/supplement/nanbeige-pi.jsonl` and `data/supplement/nanbeige.jsonl`. Run the commands for the [additional studies](LIVE.md) and then read the win, tie and loss table from the v4 side.
 
-Perhatikan tiga pertanyaan berbeda.
+Note three different questions.
 
-1. Jika Pi gagal dan Retry lulus, apakah revisi biasa sudah cukup? Periksa giliran pertama yang lulus.
-2. Jika Retry gagal dan v4 lulus, apakah Retry + format juga lulus? Jika ya, pengaruh edit lokal belum terlihat pada soal tersebut.
-3. Jika hanya pencarian yang berhasil, apakah metode tanpa model menyelesaikan soal yang sama? Periksa apakah draf model memberi tambahan dibandingkan kode awal.
+1. If Pi fails and Retry passes, is ordinary revision already enough? Check the first turn that passes.
+2. If Retry fails and v4 passes, does Retry + format pass too? If yes, the effect of the local edit is not yet visible on that task.
+3. If only search succeeds, does the no-model method solve the same task? Check whether the model draft adds anything compared with the initial code.
 
-Keberhasilan satu metode pada sampel dapat ditunjukkan dengan hitungan. Klaim umum memerlukan soal baru, replikasi independen dan analisis ketidakpastian. Kuantisasi NF4 pada Nanbeige juga menjadi alasan untuk menahan kesimpulan mengenai peringkat kemampuan antar model.
+The success of one method on a sample can be shown by counting. General claims need new tasks, independent replication and uncertainty analysis. NF4 quantization on Nanbeige is also a reason to withhold conclusions about the ability ranking between models.
 
-## Menjelaskan target waktu dan biaya kepada penguji
+## Explaining time and cost targets to the examiners
 
-Buka grafik pertama di laporan. Pilih waktu, kemudian token. Lihat kolom jumlah lulus sebelum membaca panjang batang. Metode yang terlalu cepat menyerah bisa mencatat waktu total rendah. Waktu per keberhasilan memperhitungkan waktu yang habis untuk jawaban gagal.
+Open the first chart in the report. Choose time, then tokens. Look at the number of passes before reading the bar length. A method that gives up too quickly can record a low total time. Time per success accounts for the time spent on failed answers.
 
-Contoh pada blok Nanbeige pertama, v4 memakai 91,235 detik untuk 10 soal yang lulus. Waktu per keberhasilan menjadi 9,12 detik. Pi memakai 48,303 detik untuk 6 soal yang lulus atau 8,05 detik per keberhasilan. V4 memberi empat penyelesaian tambahan. Untuk pembanding ini waktu per keberhasilannya masih lebih tinggi. Retry memakai 132,921 detik untuk enam penyelesaian atau 22,15 detik per keberhasilan. Keputusan tentang efisiensi bergantung pada pembanding.
+Example from the first Nanbeige block, v4 uses 91.235 seconds for 10 tasks that pass. Time per success becomes 9.12 seconds. Pi uses 48.303 seconds for 6 tasks that pass or 8.05 seconds per success. V4 provides four additional solutions. For this comparator its time per success is still higher. Retry uses 132.921 seconds for six solutions or 22.15 seconds per success. The decision about efficiency depends on the comparator.
 
-**Apakah memakai Claude Code berarti menguji Claude?** Seluruh CLI pada tabel delapan konfigurasi memakai Nanbeige. Nama CLI menandai program yang membentuk pesan dan mengelola respons. Tahap ini tidak memanggil layanan Claude, DeepSeek, atau MiniMax. Untuk menyebut model frontier tertentu lebih hemat, perlu menguji model dan *effort* itu sendiri, menghitung harga masukan, cache dan keluaran, serta mengukur biaya adaptasi.
+**Does using Claude Code mean testing Claude?** All CLIs in the eight-configuration table use Nanbeige. The CLI name marks the program that builds the messages and manages the response. This stage does not call Claude, DeepSeek or MiniMax services. To say that a particular frontier model is cheaper, we would need to test that model and *effort* itself, count input, cache and output prices, and measure adaptation cost.
 
-**Apa batas keadilannya?** Semua metode menerima soal, model dan penguji yang sama. Satu kelompok mengirim tepat satu permintaan. Kelompok lain boleh merevisi dan menguji kandidat. Perbandingan antarkelompok mengukur kebijakan lengkap termasuk kesempatan tambahan. Kontrol Retry + format membantu memisahkan manfaat aturan pemformatan dari pencarian lokal. Angka satu panggilan tanpa alat tidak mewakili mode agen yang dapat membuka berkas, menjalankan tes atau memanggil alat.
+**What are the fairness limits?** All methods receive the same tasks, model and evaluator. One group sends exactly one request. The other groups may revise and test candidates. Comparisons between groups measure the complete policy including additional chances. The Retry + format control helps separate the benefit of formatting rules from local search. One-call numbers without tools do not represent an agent mode that can open files, run tests or call tools.
 
-**Bagaimana menilai model yang lebih kuat?** Sebelum mencoba, catat hipotesis dan pilih tugas repositori yang belum pernah dipakai saat pengembangan. Ukur selisih berpasangan pada anggaran yang sama. Jika sebagian besar soal sudah lulus pada kesempatan pertama, ada sedikit ruang untuk menambah jumlah lulus. Kinerja pada tugas singkat belum menjawab hasil tugas panjang.
+**How do we evaluate a stronger model?** Before trying, record a hypothesis and choose repository tasks that have never been used during development. Measure the paired difference on the same budget. If most tasks already pass on the first chance, there is little room to increase the number of passes. Performance on short tasks does not yet answer results on long tasks.
 
-## Cara menjelaskan keputusan v5
+## How to explain the v5 decision
 
-**Mengapa mengubah urutan?** Jika kode awal hanya perlu perubahan satu langkah, memanggil model empat kali sebelum mencoba perbaikan itu bisa membuang waktu. V5 memeriksa kode awal lebih dulu. Jika hanya satu kandidat lolos setelah semua kemungkinan lokal diperiksa, v5 mengirimkannya langsung. Jika ragu, v5 memanggil Retry + format. Seluruh keputusan memakai tes publik. Tiga contoh publik memungkinkan sistem belajar dari kesalahan tanpa melihat delapan kasus privat.
+**Why change the order?** If the initial code only needs a one-step change, calling the model four times before trying that repair can waste time. V5 checks the initial code first. If only one candidate passes after all local possibilities are checked, v5 sends it directly. If in doubt, v5 calls Retry + format. All decisions use public tests. Three public examples let the system learn from mistakes without seeing the eight private cases.
 
-**Kapan ini berhasil?** Jalankan `pixi run node cli.mts explain-fresh data/fresh/lfm3.jsonl seat`. Untuk kursi pada baris x kolom y, ada x−1 baris penuh sebelumnya. V5 mengganti x menjadi x−1, lalu lulus seluruh pemeriksaan tanpa panggilan model. Biaya token nol pada soal ini. Waktu pemeriksaan tetap masuk anggaran.
+**When does it work?** Run `pixi run node cli.mts explain-fresh data/fresh/lfm3.jsonl seat`. For a seat in row x column y, there are x−1 full rows before it. V5 changes x to x−1, then passes all checks without a model call. The token cost on this task is zero. The checking time still counts in the budget.
 
-**Mengapa masih gagal?** Ganti `seat` dengan `snap`. Perintah itu memperlihatkan rumus v5 yang memakai x+1 untuk pembulatan. Ketika x = 8 dan y = 5, 8 berjarak 2 dari 10 dan 3 dari 5. Rumus mengembalikan 5. Kesalahan ini lolos ketiga contoh publik. Jangan mengubah penguji atau menambah contoh tersebut ke prompt untuk menaikkan nilai setelah eksperimen.
+**Why does it still fail?** Replace `seat` with `snap`. That command shows the v5 formula that uses x+1 for rounding. When x = 8 and y = 5, 8 is 2 away from 10 and 3 away from 5. The formula returns 5. This error passes all three public examples. Do not change the evaluator or add those examples to the prompt to raise the score after the experiment.
 
-**Apa yang dikorbankan?** Periksa `circuit`. Draf LFM3 mengandung `Math.ceil((x*y)/(x+y))`. V4 bisa mencoba menghapus pembulatan dari draf model. V5 hanya menjalankan pencarian pada kode awal. Ia kehilangan kesempatan memperbaiki draf tersebut. Perbandingan ini melibatkan perubahan sumber kandidat dan urutan. Jangan menyimpulkan bahwa urutan sendirian menyebabkan selisih.
+**What is sacrificed?** Check `circuit`. The LFM3 draft contains `Math.ceil((x*y)/(x+y))`. V4 can try removing the rounding from the model draft. V5 only runs search on the initial code. It loses the chance to repair that draft. This comparison involves a change in the candidate source and the order. Do not conclude that the order alone causes the difference.
 
-**Apa kontribusi ilmiahnya?** Pertanyaan yang diuji adalah kapan aturan tambahan membayar biaya komputasinya. Bandingkan v5 dengan Retry + format untuk mengukur dampak pemeriksaan awal, dengan pencarian tanpa model untuk menilai peran model, dan dengan v4 untuk menilai kompromi kedua rancangan. Pisahkan [diagnostik masukan baru](adr/fresh-challenge.md), [penyaringan batas biaya](adr/fresh-budget.md) dan [simulasi kelanjutan](adr/fresh-residual.md) dari perbandingan langsung. Dua belas soal tetap dua belas unit pembanding per model. Hasil dari dua model di soal yang sama tidak membuat 24 keluarga independen.
+**What is the scientific contribution?** The question tested is when an additional rule pays for its computation cost. Compare v5 with Retry + format to measure the effect of initial checks, with no-model search to assess the role of the model, and with v4 to assess the trade-off between the two designs. Separate the [new-input diagnostics](adr/fresh-challenge.en.md), [cost-bound filtering](adr/fresh-budget.en.md) and [continuation simulation](adr/fresh-residual.md) from the direct comparison. Twelve tasks remain twelve comparison units per model. Results from two models on the same tasks do not make 24 independent families.
 
-## Cara menjelaskan keputusan V6
+## How to explain the V6 decision
 
-**Apa yang diuji?** Bandingkan V6 dengan V4 pada delapan soal yang sama. Apakah V6 tetap lulus setiap soal yang diluluskan V4 dan menurunkan waktu serta token per solusi? Jika ada satu keberhasilan lama yang hilang, syarat tersebut gagal sekalipun skor total meningkat. Perbandingan tambahan meliputi Pi satu kali, Retry sampai empat kali, Retry dengan pemformatan, V5 dan V6 lokal tanpa model.
+**What is tested?** Compare V6 with V4 on the same eight tasks. Does V6 keep passing every task that V4 passed and lower the time and tokens per solution? If one old success is lost, that condition fails even if the total score rises. Additional comparisons include single-call Pi, Retry up to four calls, Retry with formatting, V5 and local V6 without a model.
 
-**Mengapa mengubah urutan?** V4 dapat mencoba revisi berulang sebelum melakukan perubahan sederhana sendiri. V5 mendahulukan pencarian tetapi kehilangan kesempatan memperbaiki draf. V6 memberi jatah awal 16 kandidat pada kode asal, lalu bergantian mencoba perubahan draf dan kode awal. Pengulangan dua draf serta umpan balik identik menghentikan permintaan model. Konsekuensinya V6 dapat melewatkan revisi ketiga yang sebenarnya berguna.
+**Why change the order?** V4 can try repeated revisions before making a simple change itself. V5 prioritizes search but loses the chance to repair the draft. V6 gives an initial quota of 16 candidates on the original code, then alternates between trying changes to the draft and to the initial code. Repeating two drafts and identical feedback stop the model requests. As a consequence V6 can skip a third revision that is actually useful.
 
-**Bagaimana membaca satu soal?** Jalankan `pixi run --locked node cli.mts explain-v6 data/v6/lfm3.jsonl py-search`. Pencarian biner sudah memeriksa indeks x. Jika nilai target lebih besar, x dan semua indeks sebelumnya tidak mungkin cocok. Awal baru harus x+1. Mengembalikan x dapat mengulang interval yang sama. Melompati dua indeks dapat membuang solusi. Periksa jumlah panggilan, putusan dan jawaban akhir masing-masing strategi. Bedakan perbaikan oleh model dengan keberhasilan yang juga dicapai kontrol lokal.
+**How do we read one task?** Run `pixi run --locked node cli.mts explain-v6 data/v6/lfm3.jsonl py-search`. The binary search has already checked index x. If the target value is greater, x and all earlier indices cannot match. The new start must be x+1. Returning x can repeat the same interval. Skipping two indices can discard the solution. Check the number of calls, verdicts and final answer of each strategy. Distinguish a repair by the model from a success that the local control also achieves.
 
-**Bagian mana yang berubah sendiri?** Hanya urutan empat operator. Program induk memakai 36 pemeriksaan dan usulan 35 pada empat soal lama, keduanya lulus tiga. Di validasi, induk butuh satu pemeriksaan dan usulan dua. Aturan penerimaan menolak tambahan biaya itu. Inilah contoh rollback yang dapat dijelaskan dari jejak. Pengembang tetap merancang operator, kontrak dan batas. Bobot model tetap sama.
+**Which part changes by itself?** Only the order of the four operators. The parent program uses 36 checks and the proposal 35 on four old tasks, both pass three. In validation, the parent needs one check and the proposal two. The acceptance rule rejects that additional cost. This is an example of a rollback that can be explained from the trace. Developers still design the operators, contract and limits. The model weights stay the same.
 
-**Bagaimana menghitung biaya?** Jumlahkan waktu semua percobaan, tambahkan sekali waktu kalibrasi untuk varian V6, lalu bagi jumlah yang lulus. Jangan membuang biaya kegagalan. Token mencakup masukan dan keluaran model. Waktu mesin dengan GPU lokal dan token tidak cukup untuk memperkirakan tagihan API layanan lain.
+**How do we compute the cost?** Add the time of all trials, add the calibration time once for V6 variants, then divide by the number that pass. Do not drop the cost of failures. Tokens cover model input and output. Time on a machine with a local GPU and tokens are not enough to estimate the API bill of another service.
 
-**Sejauh mana ini menguji kode asli?** Model mengisi satu ekspresi numerik di lokasi yang diketahui. Penguji utama memakai enam contoh pengembangan dan delapan kasus privat per soal. [Diagnostik tambahan](adr/v6-integration.md) memeriksa jawaban akhir dalam fungsi sumber dengan delapan skenario lain per soal. Dependensi JavaScript dibatasi, operasi Python memakai interpreter aritmetika, dan `FromPercent` hanya mencakup fraksi 3/8. Jangan menyebut hasilnya skor resmi QuixBugs atau perbaikan Phaser lengkap.
+**How far does this test the original code?** The model fills one numeric expression at a known location. The main evaluator uses six development examples and eight private cases per task. [Additional diagnostics](adr/v6-integration.en.md) check the final answer inside the source function with eight other scenarios per task. JavaScript dependencies are limited, Python operations use an arithmetic interpreter, and `FromPercent` only covers the 3/8 fraction. Do not call the result an official QuixBugs score or a complete Phaser repair.
 
-## Lembar latihan pemilik
+## Owner practice sheet
 
-- Pilih satu keputusan, misalnya membuang usulan yang gagal format atau menambah retry. Tulis dua alternatif, risiko masing-masing dan tes pembeda.
-- Tulis tanggal dan ID eksperimen yang Anda jalankan ulang, hasil yang diperkirakan dan hasil aktual.
-- Pilih satu percobaan gagal. Tulis keluaran, bagian kontrak yang dilanggar, implikasi terhadap klaim, dan satu percobaan lanjutan yang tetap adil.
+- Pick one decision, for example discarding a proposal that fails format or adding retry. Write two alternatives, the risk of each and a distinguishing test.
+- Write the date and ID of the experiment you rerun, the expected result and the actual result.
+- Pick one failed trial. Write the output, the contract part that was violated, the implication for the claim, and one follow-up trial that is still fair.

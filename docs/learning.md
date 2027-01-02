@@ -1,28 +1,30 @@
-# Belajar sebelum dan selama tugas
+# Learning before and during tasks
 
-## Mengapa dipisahkan?
+English · [Bahasa Indonesia](learning.id.md)
 
-Jika agent memperbaiki satu jawaban setelah melihat contoh yang gagal, ia mungkin hanya menyelesaikan contoh itu. Untuk menguji transfer, pisahkan soal yang dipakai untuk belajar, soal pemilihan perubahan dan soal tempat mengukur dampaknya. Jalur belajar memakai tiga peran data. `distance` untuk latihan, `lower` untuk validasi B3 dan `stock` untuk demonstrasi setelah pembekuan. Semuanya miniatur yang sudah diketahui pengembang. Tidak ada hasil final dari jalur ini.
+## Why are they separated?
 
-### B3 dan perubahan dalam tugas
+If an agent fixes one answer after seeing a failed example, it may only solve that example. To test transfer, separate the tasks used for learning, the tasks used to select changes and the tasks where their effect is measured. The learning path uses three data roles. `distance` for training, `lower` for B3 validation and `stock` for demonstration after freezing. All of them are miniatures already known to the developers. There are no final results from this path.
 
-`learn live NAME b3` menjalankan `predeploy`. Dua strategi pengusul dicoba pada data latih. Blueprint terpilih mendapat pemeriksaan ulang pada validasi. Perubahan hanya dipertahankan bila rerata meningkat tanpa kehilangan keberhasilan sebelumnya. Snapshot disalin sebelum mengerjakan setiap tugas berikutnya. Di dalam satu tugas, pekerja mengusulkan jawaban, tes pengembangan memberi diagnosis, lalu evolver memilih perubahan yang dapat diperiksa. Perubahan dalam tugas direset saat tugas berakhir.
+### B3 and changes within a task
 
-### B4 dan perubahan lintas tugas
+`learn live NAME b3` runs `predeploy`. Two proposer strategies are tried on the training data. The selected blueprint gets a recheck on validation. A change is kept only if the mean improves without losing any previous success. A snapshot is copied before each subsequent task. Within one task, the worker proposes an answer, development tests give a diagnosis, and the evolver chooses a change that can be checked. Within-task changes are reset when the task ends.
 
-`b4` memulai dua tahap pengembangan dari memori kosong. `b4-reverse` membalik urutan dan memulai ulang. Keduanya memisahkan tugas pertama tiap tahap, validasi, kasus lama dan probe yang hanya dibaca untuk laporan. Setiap tahap mencatat keputusan sebelum belajar. Memori yang dipertahankan tersedia di jurnal hasil. Perintah baru tidak otomatis mengambil memori lama. Kehilangan kemampuan dihitung dari selisih nilai terbaik terdahulu dengan nilai terakhir pada tiap kelompok probe lama. Lihat `src/teams/continual.mts` dan [ADR delegasi](adr/teams.md).
+### B4 and changes across tasks
 
-### C3 dan pemilihan tim
+`b4` starts two development phases from empty memory. `b4-reverse` reverses the order and starts again. Both separate the first task of each phase, validation, old cases and probes that are only read for the report. Each phase records its decision before learning. Retained memory is available in the result journal. A new command does not automatically load old memory. Loss of ability is computed from the difference between the best previous value and the final value in each old-probe group. See `src/teams/continual.mts` and the [delegation ADR](adr/teams.md).
 
-`router` mencatat sukses pada tes pengembangan, jumlah panggilan dan batas tim untuk solo serta dua pekerja independen. Perkiraan keberhasilan dihaluskan supaya satu kemenangan tidak memberi probabilitas sempurna. Nilai memperhitungkan fraksi kuota terpakai. Pencarian PUCT menyeimbangkan eksplorasi dan cabang dengan hasil baik. `router-full` menambahkan delegasi perencanaan, pemeriksaan dan Council. Model keputusan hanya tabel kecil. Satu tugas latih tidak cukup untuk membuktikan router belajar generalisasi.
+### C3 and team selection
 
-### Pengusul RL
+`router` records success on development tests, the number of calls and the team limit for solo and two independent workers. The success estimate is smoothed so that one win does not give perfect probability. The value accounts for the fraction of quota used. PUCT search balances exploration and branches with good results. `router-full` adds planning, checking and Council delegation. The decision model is only a small table. One training task is not enough to prove that the router learns to generalize.
 
-`rl` mengubah parameter tabel dengan REINFORCE. Keadaan menunjukkan tes awal berhasil atau gagal. Pilihan berupa perubahan satu instruksi. Jika dua pilihan mempunyai bobot terbaik sama, model menahan perubahan. Lihat bagian [evolusi](adr/evolution.md). Latihan ini tidak melatih LLM dengan GRPO. Sebuah update bernilai nol adalah hasil sah ketika reward sama dengan baseline.
+### RL proposer
 
-## Urutan demo
+`rl` changes table parameters with REINFORCE. The state shows whether the initial test passed or failed. The choice is a change to one instruction. If two choices have the same best weight, the model withholds the change. See the [evolution](adr/evolution.md) section. This training does not train an LLM with GRPO. A zero-valued update is a valid result when the reward equals the baseline.
 
-Jalankan setelah server hidup dan prasyarat pada [panduan live](LIVE.md) terpenuhi.
+## Demo order
+
+Run after the server is live and the prerequisites in the [live guide](LIVE.md) are met.
 
 ```powershell
 pixi run node cli.mts learn live demo-router router
@@ -33,6 +35,6 @@ pixi run node cli.mts learn live demo-reverse b4-reverse
 pixi run node cli.mts learn live demo-rl rl
 ```
 
-Jangan memakai ulang nama hasil. Label `frozen` menandai pengukuran setelah strategi belajar dibekukan. Waktu tiap segmen tidak boleh dihitung ganda bila jam dua tugas saling bertumpang tindih. Total kerja pengusul, verifikasi dan model tetap ditagihkan. Batas panggilan berlaku per konteks tugas dan batas waktu B3 mulai saat kedua konteks dibuka. Kegagalan latihan menghentikan evaluasi yang bergantung padanya dan tetap tercatat.
+Do not reuse result names. The `frozen` label marks measurements after the learning strategy is frozen. The time of each segment must not be counted twice if the clocks of two tasks overlap. The total work of proposers, verification and the model is still charged. Call limits apply per task context, and the B3 time limit starts when both contexts open. A training failure stops the evaluation that depends on it and is still recorded.
 
-**Latihan sidang.** Periksa segmen pertama pada arsip router. Tunjukkan variabel yang tersedia untuk pembelajaran. Temukan peristiwa `score`, lalu periksa bahwa hanya tahap evaluasi beku yang memuatnya. Jelaskan mengapa urutan tugas B4 perlu dibalik dan mengapa kemenangan satu tugas belum membuktikan penghematan lintas tugas.
+**Defense practice.** Inspect the first segment in the router archive. Show the variables available for learning. Find the `score` event, then check that only the frozen evaluation phase contains it. Explain why the B4 task order needs to be reversed and why a single-task win does not yet prove savings across tasks.

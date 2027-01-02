@@ -1,41 +1,43 @@
-# Pengungkapan bantuan AI
+# AI assistance disclosure
 
-Pemilik memberikan pertanyaan penelitian, spesifikasi, arsitektur yang disetujui, alur Council, prioritas dan paket awal. Codex dengan bantuan agen paralel membaca bahan, menelusuri sumber primer, menyusun kode dan soal, menjalankan perintah lokal, menganalisis masalah, dan menyiapkan draf laporan serta presentasi. Keluaran eksperimen berasal dari LFM3 dan Qwen Coder lokal, serta Nanbeige4.3-3B lokal pada studi tambahan. Kontrol pencarian tanpa model hanya memakai aturan program. Tes otomatis dengan data buatan dipisahkan.
+English · [Bahasa Indonesia](AI.id.md)
 
-Dokumen ini tidak menyatakan bahwa pemilik menulis, membaca, menguji atau memvalidasi sendiri bagian yang dibuat otomatis. Sebelum pengumpulan, pemilik perlu memeriksa contoh kegagalan, mereproduksi hasil, menyesuaikan pengungkapan dengan aturan kampus dan mengisi identitas resmi. Belum ada penilaian manusia independen yang dilaporkan. Sesuai permintaan pemilik, riwayat Git lokal dipisah menurut fungsi. Tidak ada atribusi kontributor Git kepada AI atau publikasi oleh asisten.
+The owner provides the research question, specifications, the approved architecture, the Council flow, priorities and the initial package. Codex, with the help of parallel agents, reads the materials, traces primary sources, writes code and tasks, runs local commands, analyzes problems, and prepares report and presentation drafts. Experiment outputs come from local LFM3 and Qwen Coder, and local Nanbeige4.3-3B in the supplemental study. The search control without a model only uses program rules. Automated tests with synthetic data are kept separate.
 
-## Studi v5
+This document does not state that the owner wrote, read, tested or validated the automatically created parts themselves. Before submission, the owner needs to check failure examples, reproduce results, adjust the disclosure to campus rules and fill in official identity details. No independent human evaluation has been reported. As requested by the owner, the local Git history is separated by function. There is no Git contributor attribution to AI or publication by the assistant.
 
-Codex membantu merancang dan menulis strategi, runner, evaluasi, audit, dokumentasi dan laporan. Pembuatan 12 soal beserta kasus penilaian ditangani oleh agen terpisah yang diminta menghindari pemeriksaan strategi. Agen lain membantu audit Python dan statistik. Pemisahan ini belum menggantikan peninjauan mandiri oleh manusia. Soal dan penguji studi baru dibekukan bersama kebijakan sebelum inferensi. Analisis batas pengiriman dirancang sesudah proses LFM3 mulai berjalan dan sebelum membuka skor. Pengukuran dijalankan oleh perangkat lunak lokal. Validasi kontribusi pemilik dan persetujuan akademik masih diperlukan.
+## v5 study
 
-## Studi V6
+Codex helped design and write the strategies, runner, evaluation, audit, documentation and reports. The creation of the 12 tasks and their grading cases was handled by a separate agent asked to avoid inspecting the strategies. Another agent helped with the Python audit and statistics. This separation does not yet replace independent human review. The tasks and graders of the new study were frozen together with the policy before inference. The submission-limit analysis was designed after the LFM3 process started and before opening the scores. Measurements were run by local software. Validation of the owner's contribution and academic approval are still required.
 
-Codex membantu merancang protokol, kebijakan, implementasi, pemeriksaan, dokumentasi, pengumpulan lokal dan analisis. Agen terpisah menyiapkan kasus Phaser serta QuixBugs dan memeriksa pemetaan operasi ke sumber. Pengembang meninjau tugas sebelum pembekuan. Studi ini eksploratif. Pemilihan soal dan desain kebijakan tidak sepenuhnya buta satu sama lain. Empat operator perbaikan dan aturan penghentian ditulis terlebih dahulu. Seleksi otomatis hanya mengatur urutan operator dengan contoh lama.
+## V6 study
 
-Pengukuran utama memakai rencana yang dibekukan sebelum inferensi. Pemeriksaan fungsi asal dirancang setelah pengukuran dimulai, dikunci terpisah sebelum melihat skor dan tidak memberi umpan balik ke model. Ekspresi rujukan dalam tes regresi menguji perangkat lunak. Tidak ada jawaban buatan yang dihitung sebagai keberhasilan model. Riwayat commit lokal mempertahankan pemisahan antara sumber, arsip dan analisis.
+Codex helped design the protocol, policies, implementation, checks, documentation, local collection and analysis. A separate agent prepared the Phaser and QuixBugs cases and checked the mapping of operations to sources. The developer reviewed the tasks before freezing. This study is exploratory. Task selection and policy design are not fully blind to each other. Four repair operators and the stopping rule were written in advance. Automatic selection only orders operators using old examples.
 
-## Reproduksi dan audit
+The main measurement uses a plan frozen before inference. The original-function check was designed after measurement started, locked separately before viewing scores and gives no feedback to the model. Reference expressions in the regression tests check the software. No synthetic answer is counted as a model success. The local commit history preserves the separation between sources, archives and analysis.
 
-Pemilik melaporkan adanya bantuan AI lain pada perubahan alur reproduksi. Codex membantu meninjau alur tersebut, memisahkan analisis arsip, demo CPU dan replikasi GPU, menyusun audit pesan serta pemeriksaan integritas, dan memperbarui dokumentasi. Rencana demo CPU menggunakan dua soal yang telah diketahui. Simpan hasilnya terpisah dari studi GPU. Pengujian otomatis dan tinjauan agen AI tidak memenuhi peran rekan mahasiswa yang mengulang hasil secara mandiri dari README.
+## Reproduction and audit
 
-## Studi V7
+The owner reports other AI assistance on changes to the reproduction flow. Codex helped review that flow, separate archive analysis, the CPU demo and GPU replication, set up the message audit and integrity checks, and update the documentation. The CPU demo plan uses two already known tasks. Keep its results separate from the GPU study. Automated testing and AI agent review do not fulfill the role of a fellow student repeating results independently from the README.
 
-Codex membantu memeriksa perubahan sebelumnya, merancang dan mengimplementasikan isolasi, pemilihan kebijakan, dua soal kalibrasi tambahan, pengujian, audit, paket dan dokumentasi. Agen terpisah membantu penelusuran literatur, pengendali kebijakan, backend dan peninjauan. Data uji otomatis untuk mekanisme tidak dihitung sebagai hasil inferensi. Jawaban yang diukur berasal dari model lokal. Delapan soal pilot GPU pernah diamati dalam V6. Audit independen di sini berarti perhitungan ulang lewat implementasi terpisah. Laporan replikasi oleh mahasiswa lain masih diperlukan.
+## V7 study
 
-## Pilot V8
+Codex helped review previous changes, design and implement isolation, policy selection, two additional calibration tasks, testing, audit, packaging and documentation. A separate agent helped with literature tracing, the policy controller, backend and review. Automated test data for the mechanisms is not counted as inference results. Measured answers come from the local model. The eight GPU pilot tasks were already observed in V6. Independent audit here means recomputation through a separate implementation. A replication report by another student is still required.
 
-Codex membantu merancang dan menjalankan pilot, mengembangkan adapter CLI, pemeriksaan log, laporan dan pengujian. Agen terpisah meninjau keterbatasan perbandingan dan cara menghitung biaya. Data sintetis dipakai untuk memeriksa format pesan dan perubahan log. Hasil studi berasal dari inferensi Qwen lokal, respons API atau pencarian kandidat yang dinilai tanpa model. Keberhasilan tanpa model dicatat tersendiri.
+## V8 pilot
 
-Delapan soal berasal dari V6. Pemilihan desain dilakukan dengan pengetahuan tentang eksperimen sebelumnya. Ulangan CPU disusun setelah melihat pembatasan panggilan pilot. Kedua protokol punya identitas terpisah. Lihat [panduan V8](V8.md) untuk keterbatasan identitas backend, penggunaan cache, waktu, jumlah soal dan interpretasi biaya.
+Codex helped design and run the pilot, develop CLI adapters, log checks, reports and tests. A separate agent reviewed the comparison limits and how to compute costs. Synthetic data is used to check message formats and log changes. Study results come from local Qwen inference, API responses or candidate search graded without a model. Successes without a model are recorded separately.
 
-## Pilot Dory2.0
+The eight tasks come from V6. Design choices were made with knowledge of previous experiments. The CPU repeat was drafted after seeing the pilot's call limits. Both protocols have separate identities. See the [V8 guide](V8.md) for limits on backend identity, cache use, time, task count and cost interpretation.
 
-Asisten AI membantu membaca paper, menghubungkan llama.cpp dengan matriks V8, menjalankan pengukuran, menguji validasi dan menulis laporan. Empat eksekusi CUDA memakai model lokal dan penguji TEOHE. Respons uji koneksi sintetis tidak masuk ke hasil. Audit setelah inferensi memperbaiki perhitungan waktu gabungan agar hanya memasukkan satu kalibrasi aktual per blok. Lihat [protokol dan batas studi](DORY.md).
+## Dory2.0 pilot
 
-## V8 GPU dan V9
+An AI assistant helped read the paper, connect llama.cpp with the V8 matrix, run measurements, test validation and write the report. The four CUDA runs use the local model and the TEOHE grader. Synthetic connection-test responses are not included in the results. A post-inference audit fixed the combined time calculation so that it includes only one actual calibration per block. See the [study protocol and limits](DORY.md).
 
-Asisten AI membantu menambahkan jalur V8 untuk LFM3 dan Nanbeige di GPU lokal, memverifikasi ulang log tanpa bobot, dan merancang V9 sebagai penggabungan mekanisme V8 dengan pesan sistem V7. Pengukuran inferensi dijalankan perangkat lunak lokal pada model lokal dan rute API yang disediakan pemilik. Ulangan rute `qd/mmodel_latest` dijalankan setelah galat `context-limit` pertama terlihat dan kedua eksekusi dilaporkan. Label `auto` dari gateway tidak membuktikan identitas model. Lihat [panduan V8 GPU](V8-GPU.md) dan [protokol V9](V9.md).
+## V8 GPU and V9
 
-## Laporan bahasa Inggris
+An AI assistant helped add the V8 path for LFM3 and Nanbeige on the local GPU, re-verify logs without weights, and design V9 as a merge of the V8 mechanisms with the V7 system message. Inference measurements were run by local software on the local model and the API route provided by the owner. The `qd/mmodel_latest` route repeat was run after the first `context-limit` error was seen, and both runs are reported. The gateway's `auto` label does not prove model identity. See the [V8 GPU guide](V8-GPU.md) and [V9 protocol](V9.md).
 
-Asisten AI menambahkan versi bahasa Inggris sebagai default untuk laporan yang dihasilkan dan memindahkan templat bahasa Indonesia ke berkas `*.id.qmd`. Teks laporan diterjemahkan tanpa mengubah log, checksum, protokol, angka atau bukti arsip. Pilihan bahasa tersedia melalui opsi `--lang id` pada skrip laporan dan reproduksi.
+## English reports
+
+An AI assistant added English as the default version for generated reports and moved the Indonesian templates to `*.id.qmd` files. Report text is translated without changing logs, checksums, protocols, numbers or archive evidence. The language choice is available through the `--lang id` option on report and reproduction scripts.

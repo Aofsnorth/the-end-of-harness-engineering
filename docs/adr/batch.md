@@ -1,22 +1,24 @@
-# Mengukur kapasitas GPU secara terpisah
+# Measuring GPU capacity separately
 
-## Keputusan E2
+English · [Bahasa Indonesia](batch.id.md)
 
-Pengukuran tanggal 30 Desember 2026 menggunakan model, bobot BF16, tokenizer, template dan batas keluaran yang sama dengan pilot. [NVIDIA, definisi metrik inferensi](https://docs.nvidia.com/nim/benchmarking/llm/metrics) menjelaskan pentingnya titik mulai, titik selesai, dan pembilang pada metrik token. [HarnessTax](https://arxiv.org/html/2612.05657v1) menjadi alasan memisahkan biaya saat menjalankan agent dari biaya komputasi model saja.
+## Decision E2
 
-Di sini satu pemanggilan Transformers menerima matriks dengan 1, 2 atau 4 salinan prompt yang sama. Tujuannya mengukur seberapa banyak teks yang bisa diproses bersama. Setiap baris meminta XML alat lookup untuk judul Dune. Model harus melewati probe format sebelum pengukuran. Program tidak mengeksekusi alat. Penggunaan satu prompt menahan variasi panjang dan isi, tetapi membatasi generalisasi ke beban interaktif. Server HTTP pilot tetap melayani satu permintaan dalam satu waktu. Nilai concurrency di header engine merujuk pada server itu. Kolom width tiap pengukuran menunjukkan ukuran batch fisik.
+The 30 December 2026 measurement uses the same model, BF16 weights, tokenizer, template and output limit as the pilot. [NVIDIA, inference metric definitions](https://docs.nvidia.com/nim/benchmarking/llm/metrics) explain the importance of start point, end point, and numerator in token metrics. [HarnessTax](https://arxiv.org/html/2612.05657v1) is the reason for separating the cost of running an agent from the cost of model computation alone.
 
-Urutan pemanasan adalah 1, 2, 4. Tiga blok tercatat memakai urutan 1–2–4, 2–4–1 dan 4–1–2. Setiap ukuran menempati posisi pertama, kedua dan terakhir sekali. Seluruh pemanasan tersimpan dan dikecualikan dari statistik. Tiga pengulangan terlalu sedikit untuk klaim stabilitas. Implementasi konvolusi yang terpakai adalah jalur referensi PyTorch, sesuai peringatan saat eksekusi.
+Here one Transformers call receives a matrix with 1, 2 or 4 copies of the same prompt. The goal is to measure how much text can be processed together. Each row requests a lookup tool XML for the title Dune. The model must pass a format probe before measurement. The program does not execute the tool. Using a single prompt holds length and content variation fixed, but limits generalization to interactive workloads. The pilot HTTP server still serves one request at a time. The concurrency value in the engine header refers to that server. The width column of each measurement shows the physical batch size.
 
-## Perhitungan yang bisa diperiksa
+The warm-up order is 1, 2, 4. Three recorded blocks use the orders 1–2–4, 2–4–1 and 4–1–2. Each size occupies the first, second and last position once. All warm-ups are stored and excluded from the statistics. Three repetitions are too few for a stability claim. The convolution implementation used is the PyTorch reference path, as warned during execution.
 
-- TTFT adalah median waktu dari awal tokenisasi sampai callback pertama untuk ID token keluaran di CPU. Ini pengukuran internal. Waktu antrean HTTP, pembentukan template, pembacaan bobot dan dekode string tidak dihitung.
-- Laju agregat membagi jumlah token keluaran semua baris, termasuk EOS, dengan jumlah durasi batch. Durasi dimulai sebelum tokenisasi dan berakhir setelah sinkronisasi CUDA dan salinan hasil ke CPU.
-- Laju dekode rata-rata per aliran membagi jumlah token setelah token pertama dengan jumlah detik dekode dikalikan ukuran batch. Bila satu baris selesai lebih awal, sisa waktu bersama tetap dihitung. Padding setelah EOS dikeluarkan.
-- Puncak memori adalah alokasi tensor PyTorch tertinggi. Ini tidak mencakup seluruh memori yang dipakai sistem operasi.
+## Computations that can be checked
 
-Contoh dari arsip, tiga batch berukuran empat menghasilkan 216 token dalam 3,973519 detik, sekitar 54,36 token per detik secara agregat. Laju dekode per aliran sekitar 13,87 token per detik. Angka pertama relevan bagi kapasitas bersama. Angka kedua membantu menjawab berapa lama satu pengguna menunggu teks. Keduanya tidak mengukur waktu hingga perbaikan kode lulus tes.
+- TTFT is the median time from the start of tokenization to the first callback for output token IDs on CPU. This is an internal measurement. HTTP queue time, template construction, weight reading and string decoding are not counted.
+- Aggregate rate divides the number of output tokens of all rows, including EOS, by the total batch duration. Duration starts before tokenization and ends after CUDA synchronization and copying the results to CPU.
+- Average decode rate per stream divides the number of tokens after the first token by the number of decode seconds multiplied by the batch size. If one row finishes earlier, the remaining shared time is still counted. Padding after EOS is excluded.
+- Peak memory is the highest PyTorch tensor allocation. This does not cover all memory used by the operating system.
 
-## Verifikasi dan batas
+An example from the archive, three batches of size four produced 216 tokens in 3.973519 seconds, about 54.36 tokens per second in aggregate. The decode rate per stream is about 13.87 tokens per second. The first figure is relevant to shared capacity. The second helps answer how long one user waits for text. Neither measures the time until a code fix passes tests.
 
-`live/batch.py` menyimpan ID token, teks, waktu, urutan dan identitas mesin. `src/batch.mts` menghitung ulang XML sah dari teks dan memeriksa EOS, jadwal, panjang, checksum dan waktu. Uji negatif ada di `tests/batch.test.mts`. Analisis offline tidak memuat tokenizer untuk menerjemahkan ulang ID. Perbandingan backend, trafik berbeda panjang, continuous batching dan replikasi lintas GPU belum dijalankan.
+## Verification and limits
+
+`live/batch.py` stores token IDs, text, time, order and machine identity. `src/batch.mts` recomputes valid XML from the text and checks EOS, schedule, length, checksum and time. Negative tests are in `tests/batch.test.mts`. The offline analysis does not include a tokenizer to translate IDs back. Backend comparisons, traffic of different lengths, continuous batching and cross-GPU replication have not been run.

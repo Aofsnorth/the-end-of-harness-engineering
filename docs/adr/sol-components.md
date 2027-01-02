@@ -1,6 +1,8 @@
-# Memeriksa perilaku ekstensi SoL-Pi
+# Checking the behavior of the SoL-Pi extension
 
-Sumber yang diperiksa adalah [naskah SoL-Pi v1](https://arxiv.org/html/2609.20519v1) dan [kode NVIDIA](https://github.com/NVlabs/SoL-Pi/tree/9f549646f846df9a8c51980eaf0a399c31bc58d2) berlisensi MIT. Uji ekstensi memakai SDK Pi 1.3.0 pada kunci NVIDIA. Jalur pilot memakai CLI Pi 1.12.0. Perbedaan versi ini membatasi perbandingan. Keduanya tidak boleh berbagi direktori pemasangan.
+English · [Bahasa Indonesia](sol-components.id.md)
+
+The sources checked are the [SoL-Pi v1 manuscript](https://arxiv.org/html/2609.20519v1) and the MIT-licensed [NVIDIA code](https://github.com/NVlabs/SoL-Pi/tree/9f549646f846df9a8c51980eaf0a399c31bc58d2). The extension test uses Pi SDK 1.3.0 at the NVIDIA pin. The pilot path uses Pi CLI 1.12.0. This version difference limits the comparison. The two must not share an installation directory.
 
 ```powershell
 git clone https://github.com/NVlabs/SoL-Pi.git .local/sol-check
@@ -9,13 +11,13 @@ pixi run npm ci --prefix .local/sol-check --ignore-scripts --no-audit --no-fund
 pixi run node --test tests/sol-components.mts
 ```
 
-Uji integrasi menjalankan handler resmi terpisah dan bersama-sama dalam proses dengan izin baca terbatas, tulis direktori sementara, tanpa jaringan dan peluncuran proses. Ini uji perilaku ekstensi dengan fixture sintetis. Probe hanya memakai data tepercaya dan tidak diberi kode agent eksternal.
+The integration test runs the official handlers separately and together in-process with limited read permissions, temporary-directory writes, no network and no process launch. This is an extension behavior test with synthetic fixtures. The probe uses only trusted data and is not given external agent code.
 
-| Mekanisme | Bukti yang harus dilihat |
+| Mechanism | Evidence to look for |
 |---|---|
-| Action Fusion | Perubahan berkas tepercaya diikuti panggilan pemeriksaan dalam satu giliran. Tidak ada shell dari keluaran model. |
-| ObservationPack | Dua proyeksi menampilkan observasi asli. Berikutnya berupa referensi stabil. Recall mengembalikan isi yang cocok. |
-| Evidence-Preserving Reducer | Kutipan dengan bukti valid diterima. Kutipan yang tidak cocok memulihkan log asli. Permintaan model adalah fixture. |
-| Online Context Compact | Plan selesai memicu jalur pemadatan pada konteks buatan. Tes memeriksa pemanggilan, bukan mutu ringkasan. |
+| Action Fusion | A trusted file change is followed by a check call in one turn. No shell from model output. |
+| ObservationPack | Two projections show the original observation. The next one is a stable reference. Recall returns the matching content. |
+| Evidence-Preserving Reducer | A quote with valid evidence is accepted. A mismatched quote restores the original log. The model request is a fixture. |
+| Online Context Compact | A finished plan triggers the compaction path on constructed context. The test checks the invocation, not the summary quality. |
 
-Pada pilot, penawaran alat hanya sah bila proxy benar-benar menerima `obs_recall`. Tidak tersedia hasil alat besar. Karena itu tak ada bukti penghematan dari pemadatan di tugas ini. Varian v2 multi-model memerlukan persetujuan dan kontrol terpisah agar biaya model pendamping tidak tercampur dengan perbandingan utama.
+In the pilot, offering the tool is only valid if the proxy actually receives `obs_recall`. No large tool results are available. Therefore there is no evidence of savings from compaction on this task. The v2 multi-model variant requires approval and separate controls so that companion model costs are not mixed into the main comparison.
