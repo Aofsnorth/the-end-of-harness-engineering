@@ -8,6 +8,8 @@ Bisakah agent memperbaiki cara kerjanya sendiri dengan biaya yang masuk akal? Pr
 
 **Studi opsional V8.** [Panduan dan hasil V8](docs/V8.md) membandingkan enam strategi pada delapan soal dan sebelas strategi pada tiga soal bersama. Panduan memisahkan inferensi CPU, API berbayar, penghitungan ulang log dan percobaan yang terhenti. Perintah reproduksi standar tetap menjalankan V7 tanpa kunci API.
 
+**Dory2.0 4B lokal.** [Hasil dan reproduksi](docs/DORY.md) mencakup empat kedalaman model dan sebelas konfigurasi. Pada k = 2 dan 3, 61 dari 63 slot lulus, termasuk 10 solusi tanpa pemanggilan model. Dengan arsip pendamping `reports/TEOHE-Dory2-20270102.zip` atau log asli, jalankan `pixi run --locked dory-reproduce` untuk menghasilkan `reports/dory-<hash>/hasil.html` tanpa GPU. Inferensi baru melalui `pixi run --locked dory-live --cuda` memerlukan persiapan runtime dan klien lokal. [Manifest bukti](metadata/dory-sha256.json) menyimpan checksum. Perintah standar proyek tetap menjalankan V7.
+
 ## Cara mereproduksi hasil utama
 
 1. **Apa yang diuji?** Apakah memilih jatah pemeriksaan lokal secara terpisah untuk setiap profil menghemat waktu dan token per solusi? V7 menguji enam strategi pada dua soal di CPU. Arsip V6 berisi tujuh strategi pada delapan soal untuk LFM3 dan Nanbeige.

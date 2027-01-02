@@ -53,6 +53,11 @@ v8-cpu = { cmd = "python live/v8_cpu.py", depends-on = ["inputs", "deps"] }
 v8-api = { cmd = "node scripts/v8.mts api", depends-on = ["inputs", "deps"] }
 v8-audit = "python scripts/audit_v8.py"
 v8-report = "python scripts/report_v8.py"
+dory-build = "python scripts/build_dory.py"
+dory-live = { cmd = "python scripts/run_dory.py", depends-on = ["inputs", "deps"] }
+dory-audit = "python scripts/audit_dory.py"
+dory-report = "python scripts/report_dory.py"
+dory-reproduce = { cmd = "python scripts/reproduce_dory.py", depends-on = ["inputs", "deps"] }
 reproduce-full = { cmd = "python scripts/reproduce_full.py", depends-on = ["reproduce-offline"] }
 
 # quarto.cmd from conda-forge loses quotes around paths containing spaces.

@@ -19,5 +19,6 @@ logs/
 /reports/*
 !/reports/capstone.qmd
 !/reports/v7.qmd
+!/reports/dory.qmd
 .env*
 *.tsbuildinfo
