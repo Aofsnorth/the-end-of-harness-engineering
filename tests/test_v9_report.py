@@ -79,6 +79,26 @@ def baseline_head(model, *, loops=None):
 
 
 class SummaryTests(unittest.TestCase):
+    def test_dory_cuda_requires_matching_depth_and_reports_measured_time(self):
+        model = "dory2-local"
+        protocol = (ROOT / "data/v9/dory.sha256").read_text().strip()
+        header = dict(head("local", model, SOURCE_ID, "e" * 64, loops=2),
+                      schema="TEOHE-v9-dory-1", key="dory2", protocol=protocol)
+
+        def source(run, *, source=False):
+            if source:
+                controls = [make_row(a, t, model) for a in ("v7Hybrid", "teohe8") for t in TASKS]
+                return baseline_head(model, loops=2), controls, "e" * 64
+            return header, [make_row("teohe9", t, model) for t in TASKS], "f" * 64
+
+        with patch.object(report_v9, "read_log", side_effect=source):
+            run = report_v9.audit(V9_ID)
+            self.assertEqual(run["groups"]["teohe9"]["msPerPass"], (7 + 8 * 5) / 8)
+            self.assertIn("1 dari 1 panel", report_v9.overview([run]))
+            header.update(loops=3, key="dory3")
+            with self.assertRaisesRegex(ValueError, "depth mismatch"):
+                report_v9.audit(V9_ID)
+
     def test_partial_receipts_are_counted_but_unit_costs_are_suppressed(self):
         rows = [
             make_row("teohe9", "js-center", "m", pass_=True, ms=5),

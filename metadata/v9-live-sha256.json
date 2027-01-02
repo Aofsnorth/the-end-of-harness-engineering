@@ -1,0 +1,97 @@
+{
+  "schema": "TEOHE-v9-live-archive-1",
+  "protocol": "683acec3473fcb123b12c85c621cb27e52ef7262d845c4ffa49c01e45e00ea6a",
+  "doryProtocol": "e3b15a50946fe39c42e0252cec43a933c15076ba72ab953109ee7f82685f7c19",
+  "filename": "TEOHE-V9-Live-20270102.zip",
+  "runs": [
+    {
+      "id": "v9-c4850932-5545-4274-ac1f-e1c114b32b2e",
+      "bytes": 84778,
+      "sha256": "d1149cecf9178cd70c8f9fdc3b2536ddc1fba874b4bd8ce99da9c5fae3d7b937"
+    },
+    {
+      "id": "v9-2d78928c-d2ec-4e39-971d-349f82405a5b",
+      "bytes": 65255,
+      "sha256": "204b87d50d27e562e96e921ef155a9f9ed478410c9b2e66ef31fa9ee792cc39b"
+    },
+    {
+      "id": "v9-bb33bf97-056c-4bc1-9a02-dce65eab4331",
+      "bytes": 75353,
+      "sha256": "5f436caf398042f78e6966625fe9ad697354f99b4dedac57cd88af0d237cdadc"
+    },
+    {
+      "id": "v9-44326113-edc9-46cf-963b-1b7c0c4fbcbc",
+      "bytes": 145394,
+      "sha256": "b399ed031c99f61659c9b992a396237065d507fa7a76d042959177b4387ea0f8"
+    },
+    {
+      "id": "v9-69f79565-984d-41cb-bbbb-42783792a3fa",
+      "bytes": 140633,
+      "sha256": "edac48e23466a26da9678821f602181c02631b291ce956e948727a97d13721ab"
+    },
+    {
+      "id": "v9-dd80d2e8-ce5c-4e44-aabb-05d39e9d96e1",
+      "bytes": 140762,
+      "sha256": "08aa63e451e8639574a795c18807ad9666014bea544c121044c5e72ba8a9774f"
+    },
+    {
+      "id": "v9-c61b86a3-1963-4876-9586-dcd5a367126c",
+      "bytes": 61255,
+      "sha256": "7c9d869f9d9b274fc27c9247c3b2327f92cf5afbf9da52301bed2689bf8308f7"
+    },
+    {
+      "id": "v9-ea353021-90fc-4784-91bc-ee34fd36326a",
+      "bytes": 50977,
+      "sha256": "88462e23d1a7b8482599f9a79bbe4993efe9f04cdeb723f145b95ff3a781f129"
+    },
+    {
+      "id": "v9-6deea1bb-5453-442e-88db-0e56e801b324",
+      "bytes": 50944,
+      "sha256": "2876239b1bd7e0de52b7ecac2eb6f4c9503ad745e2eb412e2a5ec6812104eefb"
+    },
+    {
+      "id": "v9-29a293a9-2b7c-458b-a17d-43fb738cb8d3",
+      "bytes": 56421,
+      "sha256": "4556b7bf8fb32640b8719d36f78b975d4bdcfebc18c4306feb8f5f13fe98aec1"
+    }
+  ],
+  "controls": [
+    {
+      "id": "dory-283d341e-57cc-4e03-b1e8-f48c3cf93a18",
+      "bytes": 152904,
+      "sha256": "5ea62722d6a40307a6ac89f6f7b53926ea73ee056f4a334b256c06b3308f2f23"
+    },
+    {
+      "id": "dory-7677290f-914a-4312-8748-bf6011c6f008",
+      "bytes": 165817,
+      "sha256": "cff0906f4ff928871abbef5dd6f6a2fe2728d397298369f116db532db3fbb36e"
+    },
+    {
+      "id": "dory-dad7d6a3-d835-466f-b5f5-3e83ee3644ea",
+      "bytes": 214582,
+      "sha256": "e2a5af34a193d587e278b66bbe040cd3cd61f8c11af21bd0dad86b6045ef6eba"
+    },
+    {
+      "id": "dory-e61c0489-2767-42b7-91bc-85ab518bc1c0",
+      "bytes": 153083,
+      "sha256": "95a1862165cef4ef51db0fab3c14f98e7ccb68d6fa218f8d9c836dd94c16cd9c"
+    },
+    {
+      "id": "v8-ae55d7fe-4ceb-4403-b4d4-75824981352c",
+      "bytes": 232833,
+      "sha256": "8964ea3f141f4e133ab38319da6d5e3cc489ab5cd44ec8b8088a3f13132f254a"
+    },
+    {
+      "id": "v8gpu-e4d02c95-3355-455a-9c17-b36808eed04e",
+      "bytes": 276873,
+      "sha256": "cedd80becda9c83f9ad52a1701f3c7a13dae6a9d3c140e7e82548e2ea744fad0"
+    },
+    {
+      "id": "v8gpu-eaf3d2e8-778b-4fee-aadf-1642a4a208ad",
+      "bytes": 188794,
+      "sha256": "b2f728be2dcb62288b51c5870a08ce49a4455520f9cac60b1c2520edd16a16cf"
+    }
+  ],
+  "bytes": 875030,
+  "sha256": "d15e5b253193d60340d667f20ae278301008b0cc003bcbcfd2e4055de54c0f9b"
+}

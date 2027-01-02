@@ -14,17 +14,27 @@ from audit_v7 import unique
 from replica_setup import ROOT, local_path
 
 
-def restore(root, archive=None):
-    meta = json.loads((root / "metadata/v9-sha256.json").read_bytes(), object_pairs_hook=unique)
+def restore(root, archive=None, *, live=False):
+    manifest = "metadata/v9-live-sha256.json" if live else "metadata/v9-sha256.json"
+    meta = json.loads((root / manifest).read_bytes(), object_pairs_hook=unique)
     runs = meta["runs"]
-    require(meta["schema"] == "TEOHE-v9-archive-1" and
+    schema = "TEOHE-v9-live-archive-1" if live else "TEOHE-v9-archive-1"
+    prefix = "TEOHE-V9-Live-" if live else "TEOHE-V9-"
+    require(meta["schema"] == schema and
             meta["protocol"] == (root / "data/v9/study.sha256").read_text().strip() and
             len(runs) == 10 and
-            re.fullmatch(r"TEOHE-V9-[0-9]{8}\.zip", meta["filename"]), "Invalid V9 archive metadata")
+            re.fullmatch(prefix + r"[0-9]{8}\.zip", meta["filename"]), "Invalid V9 archive metadata")
+    controls = meta["controls"] if live else []
+    if live:
+        cfg = json.loads((root / "data/v9/study.json").read_bytes(), object_pairs_hook=unique)
+        require(meta["doryProtocol"] == (root / "data/v9/dory.sha256").read_text().strip() and
+                sorted(r["id"] for r in controls) == sorted(cfg["baselines"].values()),
+                "Invalid V9 control set")
     specs = {}
-    for r in runs:
+    for r in runs + controls:
         name = r["id"] + ".jsonl"
-        require(re.fullmatch(r"v9-[a-f0-9-]{36}\.jsonl", name) and name not in specs and
+        pattern = r"(?:v8gpu|v8|dory)" if r in controls else "v9"
+        require(re.fullmatch(pattern + r"-[a-f0-9-]{36}\.jsonl", name) and name not in specs and
                 re.fullmatch(r"[a-f0-9]{64}", r["sha256"]) and 0 < r["bytes"] < 1_000_000,
                 "Invalid V9 log metadata")
         specs[name] = (r["bytes"], r["sha256"])
@@ -63,5 +73,8 @@ def restore(root, archive=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, help="Path to the unchanged V9 evidence ZIP")
-    ids = restore(ROOT, parser.parse_args().archive)
+    parser.add_argument("--live-archive", action="store_true",
+                        help="Rebuild the combined live report offline, including Dory controls")
+    args = parser.parse_args()
+    ids = restore(ROOT, args.archive, live=args.live_archive)
     subprocess.run([sys.executable, "scripts/report_v9.py", *ids], cwd=ROOT, check=True)

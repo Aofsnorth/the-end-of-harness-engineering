@@ -18,6 +18,7 @@ from report_v8 import number, provenance
 ARMS = {"v7Hybrid": "V7 Hybrid", "teohe8": "V8", "teohe9": "V9"}
 MODES = {"local": "Inferensi lokal", "api": "Permintaan API", "trace": "Simulasi jejak"}
 UUID = r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}"
+DORY_SCHEMA = "TEOHE-v9-dory-1"
 
 
 def read_log(run, *, source=False):
@@ -33,7 +34,8 @@ def read_log(run, *, source=False):
     if source:
         require(footer["kind"] == "summary", "Incomplete baseline log")
     else:
-        subprocess.run(["node", "scripts/v9.mts", "replay", run], cwd=ROOT, check=True)
+        script = "scripts/v9-dory.mts" if head["schema"] == DORY_SCHEMA else "scripts/v9.mts"
+        subprocess.run(["node", script, "replay", run], cwd=ROOT, check=True)
         require(path.read_bytes() == raw and sidecar.read_text(encoding="ascii").strip() == digest,
                 "Log changed during replay")
     return head, rows, digest
@@ -92,6 +94,11 @@ def audit(run):
     require(mode in MODES and re.fullmatch("[0-9a-f]{64}", head["protocol"]), "Invalid V9 header")
     literal(model)
     source = head["source"]
+    live_dory = head.get("schema") == DORY_SCHEMA
+    if live_dory:
+        protocol = (ROOT / "data/v9/dory.sha256").read_text(encoding="ascii").strip()
+        require(head["protocol"] == protocol and mode == "local" and model == "dory2-local",
+                "Invalid Dory V9 runtime")
     source_hash = loops = None
     baseline_setup = head["setup"]
     if mode == "api":
@@ -105,6 +112,10 @@ def audit(run):
         loops = original.get("loops")
         if loops is not None:
             require(type(loops) is int and loops in (1, 2, 3, 4), "Invalid loop count")
+        if live_dory:
+            require(loops is not None and type(head["loops"]) is int and head["loops"] == loops
+                    and head["key"] == f"dory{loops}" and source.startswith("dory-"),
+                    "Dory V9 baseline depth mismatch")
         rows.extend(r for r in control if r["arm"] in ("v7Hybrid", "teohe8"))
     tasks = json.loads((ROOT / "data/v7/pilot.json").read_bytes(), object_pairs_hook=unique)["tasks"]
     expected = {(a, t) for a in ARMS for t in tasks}
@@ -137,6 +148,47 @@ def names(values):
 
 def frequencies(items):
     return ", ".join(f"{literal(k)} ({n})" for k, n in items.items()) or "—"
+
+
+def overview(runs):
+    """Separate measured runs from simulations and retain the original trace report."""
+    measured = [r for r in runs if r["backend"] != "trace"]
+    if not any(r["model"] == "dory2-local" for r in measured):
+        return ""
+    eligible = [r for r in measured if all(r["pairs"].values())]
+    lines = ["## Ringkasan inferensi", ""]
+    if eligible:
+        retained = sum(all(pair["noRegression"] for pair in r["pairs"].values()) for r in eligible)
+        lines.extend([f"**V9 mempertahankan semua solusi V7 Hybrid dan V8 pada {retained} dari "
+                      f"{len(eligible)} panel yang dapat dibandingkan.** Setiap kedalaman Dory dihitung sebagai "
+                      "satu panel. Satu soal yang lulus pada salah satu pembanding dan gagal pada V9 sudah "
+                      "cukup untuk menyatakan ada penurunan.", ""])
+    lines.extend(["Tiga kolom pertama setelah nama model menunjukkan jumlah soal lulus. Tiga kolom berikutnya "
+                  "menunjukkan token per solusi, termasuk biaya percobaan gagal. Angka yang lebih kecil "
+                  "berarti lebih sedikit token per solusi.", "",
+                  "| Model atau rute | V7 Hybrid | V8 | V9 | Token V7 Hybrid | Token V8 | Token V9 |",
+                  "|---|---:|---:|---:|---:|---:|---:|"])
+    counts = Counter((r["model"], r["loops"]) for r in measured)
+    seen = Counter()
+    for r in measured:
+        key = r["model"], r["loops"]
+        label = f"Dory2.0 4B · k = {r['loops']}" if r["loops"] else literal(r["label"])
+        seen[key] += 1
+        if counts[key] > 1:
+            label += f" · uji {seen[key]}"
+        groups = [r["groups"][a] for a in ARMS]
+        scores = [f"{g['passed']}/{g['n']}" if g["complete"] else "Galat" for g in groups]
+        costs = [number(g["tokensPerPass"]) for g in groups]
+        lines.append("| " + " | ".join([label, *scores, *costs]) + " |")
+    if len(eligible) < len(measured):
+        lines.extend(["", "Panel dengan galat atau identitas respons yang belum dapat dicocokkan tetap "
+                      "ditampilkan. Panel tersebut dikecualikan dari hitungan di atas."])
+    if any(r["model"] == "qd/mmodel_latest" for r in measured):
+        lines.extend(["", "Ketiga strategi meminta batas keluaran 1.536 token melalui `qd/mmodel_latest` "
+                      "dan 96 token pada panel lain. Bandingkan strategi dalam baris yang sama."])
+    if any(r["model"] == "cbai/deepseek-v4.1-flash" for r in measured):
+        lines.extend(["", "Respons DeepSeek tidak mengonfirmasi label revisi 1214."])
+    return "\n".join(lines) + "\n\n"
 
 
 def panel(run):
@@ -214,7 +266,8 @@ def main():
     data = json.dumps(dict(versions=versions, runs=runs), ensure_ascii=False, allow_nan=False,
                       sort_keys=True, indent=2) + "\n"
     markdown = local_path(ROOT, Path("reports/v9.qmd")).read_text(encoding="utf8")
-    for key, body in (("RESULTS", "\n\n".join(map(panel, runs))), ("EVIDENCE", evidence(runs, versions))):
+    for key, body in (("OVERVIEW", overview(runs)), ("RESULTS", "\n\n".join(map(panel, runs))),
+                      ("EVIDENCE", evidence(runs, versions))):
         marker = f"<!-- V9_{key} -->"
         require(markdown.count(marker) == 1, "Missing V9 template marker")
         markdown = markdown.replace(marker, body)

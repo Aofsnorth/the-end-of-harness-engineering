@@ -58,6 +58,7 @@ v8-gpu-audit = "python scripts/audit_v8_gpu.py"
 v8-gpu-report = "python scripts/report_v8_gpu.py"
 v8-gpu-reproduce = { cmd = "python scripts/reproduce_v8_gpu.py", depends-on = ["inputs", "deps"] }
 v9-check = "node scripts/v9.mts check"
+v9-dory = "python scripts/run_v9_dory.py"
 v9-trace = { cmd = "python live/v9.py --trace", depends-on = ["inputs", "deps"] }
 v9-live = { cmd = "python live/v9.py", depends-on = ["inputs", "deps"] }
 v9-api = "node scripts/v9.mts api"

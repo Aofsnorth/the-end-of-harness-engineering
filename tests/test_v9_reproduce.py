@@ -14,6 +14,40 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class V9ArchiveTests(unittest.TestCase):
+    def test_live_restore_brings_back_all_controls_before_analysis(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "data/v9").mkdir(parents=True)
+            (root / "metadata").mkdir()
+            for name in ("study.sha256", "dory.sha256", "study.json"):
+                (root / "data/v9" / name).write_bytes((ROOT / "data/v9" / name).read_bytes())
+            cfg = json.loads((root / "data/v9/study.json").read_bytes())
+            bundle = root / "TEOHE-V9-Live-20270102.zip"
+            runs, controls = [], []
+            with ZipFile(bundle, "w") as archive:
+                for group, names in [(runs, ["v9-" + str(i) * 36 for i in range(10)]),
+                                     (controls, list(cfg["baselines"].values()))]:
+                    for name in names:
+                        body = name.encode()
+                        digest = sha256(body).hexdigest()
+                        archive.writestr(name + ".jsonl", body)
+                        archive.writestr(name + ".jsonl.sha256", digest + "\n")
+                        group.append(dict(id=name, bytes=len(body), sha256=digest))
+                archive.writestr("hasil.html", "test")
+                archive.writestr("hasil.json", "{}")
+            meta = dict(schema="TEOHE-v9-live-archive-1", filename=bundle.name, runs=runs, controls=controls,
+                        bytes=bundle.stat().st_size, sha256=sha256(bundle.read_bytes()).hexdigest(),
+                        protocol=(root / "data/v9/study.sha256").read_text().strip(),
+                        doryProtocol=(root / "data/v9/dory.sha256").read_text().strip())
+            manifest = root / "metadata/v9-live-sha256.json"
+            manifest.write_text(json.dumps(meta))
+            self.assertEqual(restore(root, bundle, live=True), [r["id"] for r in runs])
+            self.assertEqual(len(list((root / "logs").glob("*.jsonl"))), 17)
+            controls.pop()
+            manifest.write_text(json.dumps(meta))
+            with self.assertRaisesRegex(ValueError, "control set"):
+                restore(root, live=True)
+
     def test_restore_only_verified_missing_logs(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
