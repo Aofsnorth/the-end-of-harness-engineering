@@ -1,25 +1,27 @@
-# Soal baru untuk perbandingan dengan retry
+# New tasks for comparison with retry
 
-## Keputusan 30 Desember 2026 WIB
+English · [Bahasa Indonesia](transfer-tasks.id.md)
 
-Hasil pengujian sebelumnya sudah diketahui saat menyusun strategi berikutnya. Kami memisahkan 12 soal baru ke dalam 12 keluarga tugas dengan nama dan tujuan berbeda dari latihan, pilot dan konfirmasi terdahulu. Seluruh soal dibuat dengan bantuan AI sebelum inferensi pada set ini. Pemilihan didasarkan pada variasi operasi, komposisi rumus dan batas domain. Tidak ada penyaringan soal berdasarkan kinerja strategi atau model. Untuk evaluasi, masukkan seluruh soal dan pertahankan setiap kegagalan.
+## Decision 30 December 2026 WIB
 
-[Dwork dkk.](https://arxiv.org/abs/1506.02629) membahas risiko penyesuaian metode terhadap set uji yang berulang kali dibuka. [Wang dkk.](https://arxiv.org/abs/2607.12227) memotivasi pemisahan tugas dan pembanding revisi dengan jatah inferensi serta umpan balik sebanding. Setelah hasil dibuka, gunakan set lain untuk menguji versi yang dikembangkan dari hasil ini.
+Previous test results were already known when designing the next strategies. We separate 12 new tasks into 12 task families with names and purposes different from earlier training, pilot and confirmation. All tasks were created with AI assistance before inference on this set. Selection was based on variation in operations, formula composition and domain limits. No tasks were filtered based on strategy or model performance. For evaluation, include all tasks and retain every failure.
 
-## Pemisahan penguji
+[Dwork et al.](https://arxiv.org/abs/1506.02629) discusses the risk of tuning a method to a test set opened repeatedly. [Wang et al.](https://arxiv.org/abs/2607.12227) motivates separating tasks and revision baselines with comparable inference quotas and feedback. After results are opened, use another set to test versions developed from these results.
 
-Setiap soal memiliki fungsi awal yang gagal pada contoh publik, tiga contoh publik dan delapan kasus privat dengan pasangan masukan berbeda. Format prompt mengikuti studi awal. Strategi hanya memperoleh deskripsi melalui `exposed` serta umpan balik publik melalui pengendali. `gradeTransfer` memeriksa identitas tugas, lalu memanggil sandbox yang sama untuk seluruh sebelas kasus. Penguji hanya mengembalikan nilai boolean pada tugas sah. Solusi acuan disimpan dalam tes regresi di luar jalur inferensi.
+## Tester separation
 
-[Liu dkk. dalam EvalPlus](https://arxiv.org/abs/2305.01210) menjelaskan bagaimana cakupan pengujian memengaruhi kesimpulan tentang kode hasil generasi. Pilihan kami memperluas pemeriksaan dengan kasus batas dan nilai di luar contoh publik sambil menjaga beban pemeriksaan tetap kecil. Untuk menjaga perbandingan numerik eksak, hasil pecahan pada kasus yang dipilih dapat direpresentasikan tepat dalam bilangan biner. Pendekatan ini belum mencakup pengujian otomatis skala EvalPlus.
+Each task has an initial function that fails the public examples, three public examples and eight private cases with distinct input pairs. The prompt format follows the earlier study. Strategies only receive the description through `exposed` and public feedback through the controller. `gradeTransfer` checks the task identity, then calls the same sandbox for all eleven cases. The tester only returns a boolean on valid tasks. Reference solutions are stored in regression tests outside the inference path.
 
-## Bukti dan batas
+[Liu et al. in EvalPlus](https://arxiv.org/abs/2305.01210) explains how test coverage affects conclusions about generated code. Our choice extends checks with boundary cases and values outside the public examples while keeping the checking load small. To keep exact numerical comparison, fractional results in the selected cases can be represented exactly in binary. This approach does not yet include EvalPlus-scale automated testing.
 
-Perintah `pixi run node --test tests/transfer-problems.test.mts` meluluskan ketiga tes sebelum inferensi. Seluruh fungsi awal gagal pemeriksaan publik dan setiap solusi acuan lulus dua kali. Untuk setiap soal, tes juga menambahkan suku yang bernilai nol hanya pada nilai x dalam contoh publik. Seluruh 12 jawaban buatan tersebut lulus contoh publik lalu gagal pada kasus privat. Pengujian itu mengukur perilaku penguji. Skor kemampuan model berasal dari percobaan terpisah.
+## Evidence and limits
 
-| Berkas | SHA-256 sebelum inferensi |
+The `pixi run node --test tests/transfer-problems.test.mts` command passes all three tests before inference. All initial functions fail the public check and every reference solution passes twice. For each task, the tests also add a zero-valued term only at x values in the public examples. All 12 of those constructed answers pass the public examples and then fail the private cases. That test measures tester behavior. Model capability scores come from separate trials.
+
+| File | SHA-256 before inference |
 |---|---|
 | `src/transfer/problems.mts` | `c5d590ef47e3ff02f537f45207804892444682f89432578ca7f16e0d0b20ebdc` |
 | `src/transfer/grade.mts` | `5d322952333a8a72aaec64e82353d651982b5ce8142a98123486f7d02b3e8c40` |
 | `tests/transfer-problems.test.mts` | `3952bb0b4b0594865abbedc43613f88864448d77dd09e9f45c75f92c2d679e2a` |
 
-Nama keluarga berbeda tidak menjamin independensi statistik. Tugas berbagi bahasa dan bentuk fungsi yang sama. Sebelas kasus belum membuktikan kebenaran pada seluruh domain. Berkas privat dapat dibaca setelah publikasi untuk audit sehingga pemisahan hanya berlaku bagi pekerja selama pengukuran. Tidak ada penilaian pihak ketiga. Bila ada kesalahan soal atau perbedaan hash, simpan rekaman, tangguhkan kesimpulan dan terapkan koreksi dalam versi baru dengan seluruh pembanding.
+Different family names do not guarantee statistical independence. The tasks share the same language and function shape. Eleven cases do not yet prove correctness over the whole domain. Private files can be read after publication for audit, so separation only applies to workers during measurement. There is no third-party grading. If there is a task error or hash mismatch, keep the record, suspend conclusions and apply the correction in a new version with all baselines.

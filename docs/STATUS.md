@@ -1,284 +1,286 @@
-# Status pengumpulan awal · TEOHE 0.2.0
+# Initial collection status · TEOHE 0.2.0
 
-Pembaruan 30 Desember 2026 WIB. Studi awal diukur dari HEAD `67d68e1` ditambah berkas kerja. Kedua manifest V6 mencatat `5510706` ditambah berkas kerja. Identitas Git pada log tetap mencerminkan keadaan saat pengukuran. Deadline awal 30 Desember, jam belum ditetapkan. Status ini membedakan kelulusan perangkat lunak dari kelulusan jawaban AI.
+English · [Bahasa Indonesia](STATUS.id.md)
 
-## V7 · Pilot per profil
+Update 30 December 2026 WIB. The initial study was measured from HEAD `67d68e1` plus working files. Both V6 manifests record `5510706` plus working files. The Git identity in the logs still reflects the state at measurement time. The initial deadline was 30 December; the time was not yet fixed. This status distinguishes whether the software passes from whether AI answers pass.
 
-[Panduan V7](V7.md) memisahkan eksperimen CPU yang berjalan lewat `pixi run reproduce` dari pilot GPU. Rencana dan kode pengukuran dikunci pada `aaf8f05`. Pengujian awal Qwen sebelum commit ini telah menyelesaikan 18 percobaan tanpa galat setelah perbaikan direktori cache Windows. Seluruh strategi menyelesaikan satu dari dua tugas. Validasi mempertahankan 16 pemeriksaan awal. Pengukuran sebelum commit merupakan bukti pengembangan. Laporan dari checkout bersih yang bersangkutan menjadi acuan pengumpulan. Klaim tentang arsip dan rilis di bagian historis di bawah tetap terkait dengan revisinya.
+## V7 · Pilot per profile
 
-## Cara membaca riwayat ini
+The [V7 guide](V7.md) separates the CPU experiment that runs through `pixi run reproduce` from the GPU pilot. The measurement plan and code are locked at `aaf8f05`. The initial Qwen test before this commit completed 18 trials without errors after a Windows cache directory fix. Every strategy solved one of two tasks. Validation kept 16 initial checks. Measurements before the commit are development evidence. The report from the corresponding clean checkout is the collection reference. Claims about archives and releases in the historical sections below remain tied to their revisions.
 
-Catatan milestone 0–12 mempertahankan nama perintah dan hasil pada saat pengukuran. Di versi saat ini, gunakan `pixi run reproduce-offline` untuk analisis arsip yang dahulu disebut `reproduce`. Tugas `pixi run reproduce` sekarang juga menjalankan demo CPU. Lihat [perintah terkini](toolchain.md) dan [panduan tiga menit](SIDANG.md).
+## How to read this history
 
-## Milestone 0 · Audit sebelum implementasi
+Milestone notes 0–12 keep the command names and results as they were at measurement time. In the current version, use `pixi run reproduce-offline` for archive analysis that was formerly called `reproduce`. The `pixi run reproduce` task now also runs the CPU demo. See the [current commands](toolchain.md) and the [three-minute guide](SIDANG.md).
 
-Empat spesifikasi pada paket lokal dibaca sebelum penyalinan kode. Paket asli dikecualikan dari Git. `git status --short --branch` menunjukkan main mengikuti origin/main, README dan LICENSE sudah diubah pengguna serta paket awal belum terlacak. Judul README dan atribusi lisensi dipertahankan. Tidak ada commit baru atau perubahan di Pi global.
+## Milestone 0 · Audit before implementation
 
-| Pemeriksaan sekitar 18.55 WIB | Hasil dan keputusan |
+Four specifications in the local package were read before copying code. The original package is excluded from Git. `git status --short --branch` showed main following origin/main, README and LICENSE already changed by the user and the initial package not yet tracked. The README title and license attribution were kept. There were no new commits or changes to global Pi.
+
+| Check around 18:55 WIB | Result and decision |
 |---|---|
-| `Get-CimInstance Win32_OperatingSystem`, `Get-CimInstance Win32_Processor`, `Get-PSDrive` | Windows 11 Pro build 28000, Ryzen 7 7435HS, RAM 16 GiB, sekitar 2 GiB RAM tersedia, ruang D sekitar 57 GiB dan C sekitar 46 GiB. Operasi tulis berhasil di checkout dan direktori sementara. |
-| `nvidia-smi` | RTX 4060 Laptop 8.188 MiB, terpakai 2.047 MiB saat audit, driver 621.40 dan CUDA UMD 13.5. Ketersediaan aktual berubah selama pekerjaan. |
-| `Get-Command`, `Get-NetTCPConnection -State Listen` | WSL, Docker, nvcc, sglang dan vllm tidak ditemukan di PATH. Tidak ada listener di port umum yang diperiksa 8000, 30000, 1234, 8080, 11434 dan 8888. Tidak mengubah fitur Windows. |
-| `node -v`, `npm -v`, `python -V`, `pixi --version`, `git --version` | Node sistem 26.7.0, npm 12.2.1, Python 3.12.10, Pixi 0.87.0, Git 2.55.0.windows.5. Python awal memiliki torch 2.5.1+cu121 dengan CUDA aktif dan Transformers 4.48.3. |
-| Inventaris model, `node cli.mts doctor` | Dua berkas lokal LFM3 GGUF BF16 dan Q8_0 tidak digunakan. Pi 1.12.0 dan SoL-Pi 9f549646 terdeteksi. File kunci pada checkout global berbeda, sehingga live memakai clone sumber tersendiri. |
-| Dari paket awal, `node --test tests.mts`, `node cli.mts demo`, `node cli.mts smoke`, `node --test integration.mts` | 8 tes unit lulus, satu integrasi lulus. 9 simulasi menghasilkan 11 permintaan. Pi menawarkan daftar kosong dan Sol menawarkan obs_recall. Semuanya sintetis. |
-| `pixi install --locked`, `pixi run --locked reproduce` dari paket awal | Lulus tetapi menggunakan Node PATH dan simulasi, tanpa laporan. Perbaikan berikutnya mengunci toolchain dan memasukkan pemeriksaan data. |
+| `Get-CimInstance Win32_OperatingSystem`, `Get-CimInstance Win32_Processor`, `Get-PSDrive` | Windows 11 Pro build 28000, Ryzen 7 7435HS, 16 GiB RAM, about 2 GiB RAM available, about 57 GiB free on D and about 46 GiB on C. Write operations succeeded in the checkout and temporary directory. |
+| `nvidia-smi` | RTX 4060 Laptop 8,188 MiB, 2,047 MiB used during the audit, driver 621.40 and CUDA UMD 13.5. Actual availability changed during the work. |
+| `Get-Command`, `Get-NetTCPConnection -State Listen` | WSL, Docker, nvcc, sglang and vllm were not found in PATH. There was no listener on the common ports checked: 8000, 30000, 1234, 8080, 11434 and 8888. Windows features were not changed. |
+| `node -v`, `npm -v`, `python -V`, `pixi --version`, `git --version` | System Node 26.7.0, npm 12.2.1, Python 3.12.10, Pixi 0.87.0, Git 2.55.0.windows.5. The initial Python had torch 2.5.1+cu121 with CUDA active and Transformers 4.48.3. |
+| Model inventory, `node cli.mts doctor` | Two local LFM3 GGUF files, BF16 and Q8_0, were not used. Pi 1.12.0 and SoL-Pi 9f549646 were detected. Lock files in the global checkout differ, so live uses a separate source clone. |
+| From the initial package, `node --test tests.mts`, `node cli.mts demo`, `node cli.mts smoke`, `node --test integration.mts` | 8 unit tests passed, one integration test passed. 9 simulations produced 11 requests. Pi offered an empty list and Sol offered obs_recall. All of it was synthetic. |
+| `pixi install --locked`, `pixi run --locked reproduce` from the initial package | Passed but used Node from PATH and simulations, without reports. The next fix locked the toolchain and included data checks. |
 
-## Milestone 1 · Ekspresi kode dan penilaian privat
+## Milestone 1 · Code expressions and private grading
 
-- **Perubahan.** Tugas stok, lembar label dan indeks siklis dimulai dari ekspresi JS yang salah. Pengendali membuat salinan berkas per pengujian dan mengeksekusi ekspresi yang lolos grammar di QuickJS Wasm. Satu port QuixBugs terpisah memakai masukan berlisensi MIT.
-- **Alasan.** Parnas mendukung pemisahan keputusan. Risiko overfit patch pada QuixBugs mengharuskan pengujian privat baru. Penilai hanya dipegang controller.
-- **Bukti.** `pixi run node --test tests/sandbox.test.mts tests/quix.test.mts`. Cek kode awal gagal, patch tepercaya lulus dua kali dan jawaban yang hanya cocok contoh gagal privat.
-- **Batas.** Belum ada edit multi-file, instalasi dependensi usulan agent, atau sandbox untuk repositori Python lengkap.
+- **Change.** The stock task, label sheet and cyclic index start from a wrong JS expression. The controller makes a file copy per test and executes expressions that pass the grammar in QuickJS Wasm. A separate QuixBugs port uses MIT-licensed inputs.
+- **Reason.** Parnas supports separating decisions. The risk of patch overfitting on QuixBugs requires new private tests. Only the controller holds the evaluator.
+- **Evidence.** `pixi run node --test tests/sandbox.test.mts tests/quix.test.mts`. Initial code checks fail, the trusted patch passes twice and an answer that only matches the examples fails the private tests.
+- **Limits.** There are no multi-file edits, installation of dependencies proposed by an agent, or sandbox for complete Python repositories yet.
 
-## Milestone 2 · Inferensi dan pengukuran
+## Milestone 2 · Inference and measurement
 
-- **Perubahan.** Server lokal native Transformers 5.27.1 dan PyTorch 2.10.0+cu128 memakai Python 3.12.15 terpisah. SHA-256 bobot, tokenizer dan template cocok. Probe XML untuk lookup berhasil tanpa menjalankan alat. Mesin tidak memakai llama.cpp.
-- **Alasan.** SoL-Pi dan HarnessTax memerlukan bukti permintaan efektif. BATS memotivasi reservasi sumber daya di luar agent. Waktu percobaan mencakup Pi dan penguji.
-- **Bukti.** `pixi run node cli.mts audit data/raw/pilot-lfm3.jsonl` mengulang 36 percobaan dan 63 panggilan. Pi dan retry masing-masing lulus 3/9. Sol dan TEOHE lulus 0/9. Sembilan perubahan TEOHE gagal grammar. Ulangan stok terpisah di `clean-pair` mengonfirmasi dua pengulangan dari kondisi baru.
-- **Batas.** Saat memuat bobot, dua permintaan diagnostik awal melewati batas tunggu 120 dan 60 detik. Probe HTTP pertama menolak bentuk pesan array sebelum normalisasi diperbaiki. Semua itu terjadi sebelum jadwal pilot. Antara 19.19.45 dan 19.20.43 WIB, dependensi tes sempat dipasang pada clone sementara SoL-Pi yang dipakai pilot. Dependensi itu dipindah ke clone pengujian, kebersihan diverifikasi dan percobaan tidak dibuang. Ulangan bersih mendapat nama terpisah. Jangan menarik kesimpulan peringkat waktu.
-- **Contoh biaya.** Jumlah durasi percobaan pilot sekitar 374,3 detik tanpa waktu pemuatan server. Ini observasi pada mesin ini. Aktivitas desktop dan beban lain berubah.
+- **Change.** A local native Transformers 5.27.1 and PyTorch 2.10.0+cu128 server uses a separate Python 3.12.15. The weight, tokenizer and template SHA-256 match. The XML probe for lookup succeeded without running the tool. The machine does not use llama.cpp.
+- **Reason.** SoL-Pi and HarnessTax require evidence of effective requests. BATS motivates resource reservation outside the agent. Trial time includes Pi and the evaluator.
+- **Evidence.** `pixi run node cli.mts audit data/raw/pilot-lfm3.jsonl` replays 36 trials and 63 calls. Pi and retry each pass 3/9. Sol and TEOHE pass 0/9. All nine TEOHE changes fail the grammar. The separate stock repetition in `clean-pair` confirms two repetitions from a fresh state.
+- **Limits.** While loading the weights, two initial diagnostic requests exceeded the 120 and 60 second timeouts. The first HTTP probe rejected the array message shape before normalization was fixed. All of that happened before the pilot schedule. Between 19:19:45 and 19:20:43 WIB, test dependencies were briefly installed in the temporary SoL-Pi clone used by the pilot. Those dependencies were moved to the test clone, cleanliness was verified and the trial was not discarded. The clean repetition has a separate name. Do not draw conclusions about time ranking.
+- **Cost example.** Total pilot trial duration is about 374.3 seconds without server loading time. This is an observation on this machine. Desktop activity and other load varied.
 
-## Milestone 3 · Perubahan kebijakan dan delegasi
+## Milestone 3 · Policy changes and delegation
 
-- **Perubahan.** Registri mencakup evolusi, revisi, delegasi, pemilihan tim dan perubahan fungsi JS terbatas. Pengusul, evaluasi dan keputusan menerima atau membatalkan tercatat. Mode belajar memisahkan transfer lintas tugas dari adaptasi dalam satu tugas.
-- **Alasan.** SylphAI dan Hierarchical Self-Improvement memberi loop bertingkat. Meta-Harness memotivasi arsip bukti. Exo membatasi otoritas perubahan. SHIFT, Teams dan HCL mengarahkan percobaan delegasi dan pembelajaran. Rincian per paper di [peta riset](RISET.md).
-- **Bukti.** Kelima kontrol dicoba pada stok dalam `controls`. Council kehabisan jatah 24 panggilan tanpa lolos. Latihan tabular tercatat di `rl-lfm3`, router di `router-lfm3` dan seleksi dua tingkat di `b3-lfm3`. Jalur B3 mempertahankan revisi induk. Uji dengan model mengonfirmasi alur kerja, sementara efektivitas perlu bukti pada tugas baru.
-- **Batas.** Tidak ada klaim pelatihan GRPO, replikasi penuh SHIFT, atau evaluasi model kedua. SoL-Pi lengkap diuji melalui event sintetis. Tidak ada alat bebas aktif di jalur model.
+- **Change.** The registry covers evolution, revision, delegation, team selection and limited JS function changes. Proposers, evaluation and accept or cancel decisions are recorded. The learning mode separates transfer across tasks from adaptation within one task.
+- **Reason.** SylphAI and Hierarchical Self-Improvement provide nested loops. Meta-Harness motivates evidence archives. Exo limits change authority. SHIFT, Teams and HCL guide the delegation and learning experiments. Details per paper are in the [research map](RISET.md).
+- **Evidence.** The five controls were tried on stock in `controls`. Council exhausted its quota of 24 calls without passing. Tabular training is recorded in `rl-lfm3`, the router in `router-lfm3` and two-level selection in `b3-lfm3`. The B3 path keeps the parent revision. Tests with a model confirm the workflow, while effectiveness needs evidence on new tasks.
+- **Limits.** There is no GRPO training claim, full SHIFT replication or second-model evaluation. Full SoL-Pi was tested through synthetic events. No active free tools exist in the model path.
 
-## Milestone 4 · Reproduksi dan audit
+## Milestone 4 · Reproduction and audit
 
-- **Perubahan.** Data mentah, turunan, log dan laporan dipisahkan. `data/index.json` mengunci katalog dan hash. CI mendefinisikan pekerjaan Windows dan Linux. Quarto merender laporan dan presentasi.
-- **Alasan.** Rubrik Khan Lab menekankan perhitungan ulang dan sumber yang bisa ditelusuri. Periksa [ADR engineering](adr/engineering.md) dan [toolchain](toolchain.md).
-- **Bukti.** Jalankan `pixi install --locked` lalu `pixi run reproduce`. Tes negatif menggagalkan arsip hilang, checksum salah, skema asing, urutan salah dan perubahan skor walaupun checksum dihitung ulang.
-- **Batas.** Pada tahap ini perubahan belum masuk commit sehingga klon publik saat itu belum memuat hasil ini. Verifikasi lokal memakai clone HEAD baru ditambah berkas sumber yang terlihat oleh Git. Tidak ada klaim GitHub Actions atau reproduksi pihak ketiga telah berjalan.
+- **Change.** Raw data, derived data, logs and reports are separated. `data/index.json` locks the catalog and hashes. CI defines Windows and Linux jobs. Quarto renders reports and presentations.
+- **Reason.** The Khan Lab rubric emphasizes recomputation and traceable sources. See the [engineering ADR](adr/engineering.md) and [toolchain](toolchain.md).
+- **Evidence.** Run `pixi install --locked` then `pixi run reproduce`. Negative tests fail a missing archive, a wrong checksum, a foreign schema, a wrong order and a score change even when the checksum is recomputed.
+- **Limits.** At this stage the changes were not yet committed, so the public clone did not contain these results at that time. Local verification used a fresh HEAD clone plus source files visible to Git. There is no claim that GitHub Actions or third-party reproduction has run.
 
-## Rekaman verifikasi awal 29 Desember 2026
+## Initial verification record, 29 December 2026
 
-Katalog mencakup 12 arsip pengembangan dan 244 panggilan model yang terekam. Jumlah ini tidak mencakup probe awal atau fixture. Identitas model dan hash data ada di setiap header dan katalog. Perintah analisis memeriksa seluruh berkas, menjalankan ulang strategi dari respons tersimpan dan memeriksa skor. Tidak ada permintaan ke provider berbayar. Server dihentikan setelah pengumpulan, sehingga GPU tidak lagi menahan bobot.
+The catalog covers 12 development archives and 244 recorded model calls. This count excludes initial probes or fixtures. Model identity and data hashes are in every header and in the catalog. Analysis commands check every file, rerun strategies from stored responses and check scores. There were no requests to paid providers. The server was stopped after collection, so the GPU no longer holds the weights.
 
-| Arsip | Perintah atau pemeriksaan | Makna |
+| Archive | Command or check | Meaning |
 |---|---|---|
-| `pilot-lfm3`, `clean-pair`, `controls` | `pixi run node cli.mts audit data/raw/controls.jsonl` | Perbandingan utama, pengulangan bersih dan lima kontrol. Perbedaan ukuran sampel tidak boleh diabaikan. |
-| `ablation-plain`, `bounded` | `pixi run node cli.mts audit data/raw/bounded.jsonl` | Tanpa ekstensi. Pada sheets model memilih digit 1. Pengendali membentuk patch `failed ? 1 : 0`, memeriksa kedua cabang, mengeksekusi kebijakan, lalu membatalkan karena skor pengembangan tidak naik. Model memilih alternatif yang ditentukan peneliti. Ia tidak menulis program JS bebas. |
-| `quix-lfm3` | `pixi run node cli.mts quix replay data/raw/quix-lfm3.jsonl` | Keempat jawaban pada port JS gagal. Tidak ada skor benchmark Python resmi. |
-| `router-lfm3`, `rl-lfm3`, `b3-lfm3` | `pixi run node cli.mts learn replay data/raw/b3-lfm3.jsonl` | Latihan dan evaluasi beku terpisah. Pembaruan parameter tabel tidak menjamin keberhasilan pada stok. |
-| `stream-lfm3`, `reverse-lfm3` | `pixi run node cli.mts learn replay data/raw/reverse-lfm3.jsonl` | Dua urutan tahap dari memori kosong. Tidak ada kandidat lolos. Nilai forgetting nol terjadi bersama skor probe nol. |
-| `mechanisms` | `pixi run node cli.mts audit data/raw/mechanisms.jsonl` | Satu uji tiap variasi pada stok. Termasuk perencanaan, verifikasi, penelusuran arsip, seleksi Pareto dan kesadaran kuota. Belum cukup untuk mengestimasi efek. |
+| `pilot-lfm3`, `clean-pair`, `controls` | `pixi run node cli.mts audit data/raw/controls.jsonl` | Main comparison, clean repetition and five controls. Differences in sample size must not be ignored. |
+| `ablation-plain`, `bounded` | `pixi run node cli.mts audit data/raw/bounded.jsonl` | Without extensions. On sheets the model chooses digit 1. The controller builds the patch `failed ? 1 : 0`, checks both branches, executes the policy, then cancels because the development score does not rise. The model chooses an alternative defined by the researcher. It does not write free JS programs. |
+| `quix-lfm3` | `pixi run node cli.mts quix replay data/raw/quix-lfm3.jsonl` | All four answers on the JS port fail. There is no official Python benchmark score. |
+| `router-lfm3`, `rl-lfm3`, `b3-lfm3` | `pixi run node cli.mts learn replay data/raw/b3-lfm3.jsonl` | Training and frozen evaluation are separate. Table parameter updates do not guarantee success on stock. |
+| `stream-lfm3`, `reverse-lfm3` | `pixi run node cli.mts learn replay data/raw/reverse-lfm3.jsonl` | Two phase orders from empty memory. No candidate passes. A zero forgetting value occurs together with a zero probe score. |
+| `mechanisms` | `pixi run node cli.mts audit data/raw/mechanisms.jsonl` | One test per variation on stock. Includes planning, verification, archive lookup, Pareto selection and quota awareness. Not enough yet to estimate effects. |
 
-Pada Windows, `pixi run reproduce` mengembalikan exit 0, memeriksa TypeScript, format dan lint, serta menjalankan 58 tes tanpa kegagalan. Integrasi opsional Pi dengan SDK lokal 1.12.0 dan probe terpisah empat mekanisme SoL-Pi juga lulus dengan masukan sintetis. Delapan slide dan laporan dirender, lalu tampilan pembuka laporan serta tabel pilot pada slide kelima diperiksa di Chrome. Angka dapat direproduksi tanpa server.
+On Windows, `pixi run reproduce` returns exit 0, checks TypeScript, formatting and lint, and runs 58 tests without failure. The optional Pi integration with local SDK 1.12.0 and separate probes of four SoL-Pi mechanisms also pass with synthetic inputs. Eight slides and the report were rendered, then the report opening view and the pilot table on the fifth slide were inspected in Chrome. Numbers can be reproduced without a server.
 
-Perintah untuk dua snapshot adalah `pwsh -File scripts/verify-clean.ps1 -Offline`. Tiap clone berasal dari HEAD lokal dengan 124 berkas sumber dan data saat pengujian, tanpa environment lama. Cache paket dipakai kembali. Bandingkan `data/derived/SHA256SUMS`, khususnya hash `summary.json` yang diharapkan `1e16f015f5b396add850ce89a44aa840955eb39d4f89e0ae01faa0ddc298d753`. Perubahan dokumentasi sesi setelah verifikasi tidak memengaruhi perhitungan. Beberapa skrip dan strategi juga ditambahkan setelah pilot pertama, sehingga tidak semua hash sumber dari pilot pertama identik dengan pohon terakhir. Hash penilai dan replay keputusan tetap diperiksa.
+The command for the two snapshots is `pwsh -File scripts/verify-clean.ps1 -Offline`. Each clone comes from local HEAD with 124 source and data files at test time, without an old environment. The package cache is reused. Compare `data/derived/SHA256SUMS`, especially the `summary.json` hash expected to be `1e16f015f5b396add850ce89a44aa840955eb39d4f89e0ae01faa0ddc298d753`. Session documentation changes after verification do not affect the computation. Some scripts and strategies were also added after the first pilot, so not all source hashes from the first pilot are identical to the final tree. The evaluator hash and decision replay are still checked.
 
-## Milestone 5 · Uji pembanding dan kapasitas GPU pada 30 Desember
+## Milestone 5 · Matched comparison and GPU capacity on 30 December
 
-**Pertanyaan.** Bagaimana kita tahu perbedaan skor berasal dari instruksi yang dipilih, jika satu strategi diberi lebih banyak panggilan untuk berpikir? Berdasarkan [Wang dkk.](https://arxiv.org/html/2607.12227v4), kontrol baru menghabiskan panggilan pemilih yang sama tetapi menahan instruksinya. Lihat [protokol berpasangan](adr/matched.md). SHA-256 dokumen sebelum dan sesudah pengukuran adalah `986cc1d7f04e74ae0491d1afb572f06e91108068732cc86f20c5135f7b12439c`. Ini bukti lokal, tanpa cap waktu pihak ketiga.
+**Question.** How do we know a score difference comes from the chosen instruction, if one strategy gets more calls to think? Based on [Wang et al.](https://arxiv.org/html/2607.12227v4), the new control spends the same selector calls but withholds the instruction. See the [paired protocol](adr/matched.md). The document SHA-256 before and after measurement is `986cc1d7f04e74ae0491d1afb572f06e91108068732cc86f20c5135f7b12439c`. This is local evidence, without a third-party timestamp.
 
-**Bukti model.** `matched-lfm3` menambah 18 percobaan, 48 panggilan dan 171,338 detik waktu percobaan. Katalog kini memuat 13 arsip tugas dengan 292 panggilan, ditambah satu arsip kapasitas GPU terpisah. Jumlah panggilan meliputi semua peran. Jumlah tugas independen jauh lebih kecil. Periksa hasil dengan `pixi run node cli.mts audit data/raw/matched-lfm3.jsonl`.
+**Model evidence.** `matched-lfm3` adds 18 trials, 48 calls and 171.338 seconds of trial time. The catalog now covers 13 task archives with 292 calls, plus one separate GPU capacity archive. The call count covers all roles. The number of independent tasks is much smaller. Check the result with `pixi run node cli.mts audit data/raw/matched-lfm3.jsonl`.
 
-| Pi tanpa ekstensi | Lulus tes privat | Panggilan | Token input dan output | Detik |
+| Pi without extensions | Passed private tests | Calls | Input and output tokens | Seconds |
 |---|---:|---:|---:|---:|
-| Retry langsung | 4/6 | 12 | 2766 | 41,916 |
-| Shadow, instruksi ditahan | 4/6 | 18 | 3726 | 59,487 |
-| Template, instruksi diterapkan bila sah dan perlu | 2/6 | 18 | 3926 | 69,935 |
+| Direct retry | 4/6 | 12 | 2766 | 41.916 |
+| Shadow, instruction withheld | 4/6 | 18 | 3726 | 59.487 |
+| Template, instruction applied when valid and needed | 2/6 | 18 | 3926 | 69.935 |
 
-Semua enam pasangan cocok untuk jawaban awal dan pemilihan. Pada dua ulangan soal `sheets`, model memilih 1 dan instruksi tambahan benar-benar terkirim. Pekerja memasukkan uraian setelah rumus sehingga kontrak gagal. Kedua kontrol mengirim rumus saja dan lulus. Empat pasangan lain tidak menguji pengaruh instruksi karena pemilih mengirim usulan tidak sah. Selisih deskriptif seluruh pasangan sebesar −33,3 poin persentase berasal dari satu soal. Hasil ini tidak dapat digeneralisasi. Penguji dan batas sumber daya mempertahankan hash `4b3b196cbc5f063d64512c1835cf00483a113edfb4e3baf61cd57b7f09a3396d`.
+All six pairs match for the initial answer and selection. On the two repetitions of task `sheets`, the model chooses 1 and the additional instruction is actually sent. The worker inserts an explanation after the formula, so the contract fails. Both controls send only the formula and pass. The other four pairs do not test the instruction effect because the selector sends an invalid proposal. The descriptive difference over all pairs of −33.3 percentage points comes from one task. This result cannot be generalized. The evaluator and resource limits keep the hash `4b3b196cbc5f063d64512c1835cf00483a113edfb4e3baf61cd57b7f09a3396d`.
 
-**Bukti GPU.** `pixi run node cli.mts batch data/raw/batch-lfm3.jsonl` membaca tiga blok pengukuran setelah pemanasan. Sebanyak 21 dari 21 respons pengukuran mengikuti pola XML. Kapasitas agregat batch 1, 2 dan 4 masing-masing 13,62, 29,13 dan 54,36 token/detik. [Cara hitung dan keterbatasan](adr/batch.md) menjelaskan mengapa waktu penyelesaian tugas belum tentu ikut membaik.
+**GPU evidence.** `pixi run node cli.mts batch data/raw/batch-lfm3.jsonl` reads three measurement blocks after warm-up. 21 of 21 measurement responses follow the XML pattern. Aggregate capacity for batch 1, 2 and 4 is 13.62, 29.13 and 54.36 tokens/second respectively. [Calculation method and limits](adr/batch.md) explain why task completion time does not necessarily improve as well.
 
-**Verifikasi.** Pemeriksaan awal menemukan perbedaan hash adapter saat replay pembelajaran. Kode yang terikat pada percobaan dipulihkan dan validasi probe dipindah ke batas manifest. Pemeriksaan ketat sumber tetap aktif. Pengujian berikutnya meluluskan 63 tes, TypeScript, format, lint dan analisis 14 arsip. Hash `summary.json` kini `0fc4d3a755f0a7d4b3e3b8cff9030f279fcb4c190a5abccaf61e549f3090d5ee`. Angka lama di atas hanya berlaku bagi versi 12 arsip. Server sementara sudah ditutup. Tidak ada klaim tentang model atau mesin lain.
+**Verification.** Initial checks found an adapter hash difference during learning replay. The code tied to the trial was restored and probe validation moved to the manifest boundary. Strict source checks remain active. The next test run passed 63 tests, TypeScript, formatting, lint and analysis of 14 archives. The `summary.json` hash is now `0fc4d3a755f0a7d4b3e3b8cff9030f279fcb4c190a5abccaf61e549f3090d5ee`. The old numbers above apply only to the 12-archive version. The temporary server has been closed. There is no claim about other models or machines.
 
-## Milestone 6 · Perbaikan bertahap pada soal pengembangan
+## Milestone 6 · Gradual repair on development tasks
 
-**Masalah.** TEOHE awal menambahkan skema alat dan meminta usulan kebijakan pada setiap soal, termasuk saat pekerja pertama sudah lulus. Pilot belum memisahkan manfaat kesempatan kedua dari manfaat perubahan kebijakan. Kesempatan revisi lebih murah daripada selalu meminta diagnosis.
+**Problem.** Early TEOHE added a tool schema and requested a policy proposal on every task, including when the first worker answer already passed. The pilot did not separate the benefit of a second chance from the benefit of a policy change. A revision chance is cheaper than always requesting a diagnosis.
 
-**Perubahan.** [Strategi adaptif](../src/adaptive.mts) memakai Pi tanpa ekstensi dan mempertahankan jawaban yang sudah lolos contoh publik. Ia meminta satu revisi saat diperlukan. Jika dua jawaban gagal, TEOHE v2 meminta model memilih instruksi berikutnya. TEOHE v3 menambah contoh klasifikasi kegagalan dan aturan cadangan. Pemilih mengusulkan digit, pengendali membangun ekspresi kebijakan terbatas dan memeriksa kedua cabang dalam QuickJS. Keberhasilan aturan cadangan dilaporkan terpisah. Penilaian ekspresi tetap memakai teks lengkap yang diberikan pekerja.
+**Change.** The [adaptive strategy](../src/adaptive.mts) uses Pi without extensions and keeps an answer that already passes the public examples. It requests one revision when needed. If two answers fail, TEOHE v2 asks the model to choose the next instruction. TEOHE v3 adds failure-classification examples and a fallback rule. The selector proposes a digit, the controller builds a limited policy expression and checks both branches in QuickJS. Success of the fallback rule is reported separately. Expression grading still uses the full text given by the worker.
 
-**Dasar.** [Wang dkk.](https://arxiv.org/html/2607.12227v4) mengingatkan bahwa revisi dengan feedback dapat menjelaskan peningkatan skor. Kontrol `retry4Plain` karena itu mengalokasikan hingga empat panggilan bagi pekerja. TEOHE v3 dapat membelanjakan satu panggilan untuk memilih kebijakan. Pemisahan usulan dan pengujian mengikuti gagasan [Exo](https://arxiv.org/html/2611.00463v1). Tiga pilihan dan aturan cadangan masih ditentukan peneliti.
+**Basis.** [Wang et al.](https://arxiv.org/html/2607.12227v4) note that revision with feedback can explain a score increase. The `retry4Plain` control therefore allocates up to four calls to the worker. TEOHE v3 can spend one call to select a policy. Separating proposal and testing follows the idea of [Exo](https://arxiv.org/html/2611.00463v1). The three choices and the fallback rule are still defined by the researcher.
 
-**Bukti.** Kedua putaran di bawah memakai tiga soal pengembangan yang sama. Setiap konfigurasi dipanggil kembali melalui Pi. Waktu dan token mencakup kegagalan.
+**Evidence.** Both rounds below use the same three development tasks. Each configuration was called again through Pi. Time and tokens include failures.
 
-| Arsip | Metode | Lulus | Panggilan | Token | Detik |
+| Archive | Method | Passed | Calls | Tokens | Seconds |
 |---|---|---:|---:|---:|---:|
-| adaptive-dev | Pi | 1/3 | 3 | 611 | 9,548 |
-| adaptive-dev | Retry | 2/3 | 7 | 1931 | 35,340 |
-| adaptive-dev | TEOHE v2 | 2/3 | 7 | 1781 | 34,142 |
-| guided-dev | Pi | 1/3 | 3 | 611 | 9,732 |
-| guided-dev | Retry | 2/3 | 7 | 1931 | 33,012 |
-| guided-dev | TEOHE v3 | 2/3 | 7 | 1728 | 29,230 |
+| adaptive-dev | Pi | 1/3 | 3 | 611 | 9.548 |
+| adaptive-dev | Retry | 2/3 | 7 | 1931 | 35.340 |
+| adaptive-dev | TEOHE v2 | 2/3 | 7 | 1781 | 34.142 |
+| guided-dev | Pi | 1/3 | 3 | 611 | 9.732 |
+| guided-dev | Retry | 2/3 | 7 | 1931 | 33.012 |
+| guided-dev | TEOHE v3 | 2/3 | 7 | 1728 | 29.230 |
 
-Jawaban awal lulus pada stok. Pada lembar label, umpan balik cukup untuk mengubah pembulatan ke atas. Indeks siklis tetap gagal. Di soal terakhir pemilih v2 menulis paragraf panjang. Pemilih v3 menghasilkan digit 3 yang sah, namun pekerja tetap menambah penjelasan. **Pada data ini revisi pertama menjelaskan seluruh tambahan keberhasilan.** Pemeriksaan dapat diulang dengan `pixi run node cli.mts audit data/raw/guided-dev.jsonl` dan `pixi run node --test tests/adaptive.test.mts`.
+The initial answer passes on stock. On the label sheet, feedback is enough to change rounding to round up. The cyclic index still fails. On the last task the v2 selector writes a long paragraph. The v3 selector produces a valid digit 3, but the worker still adds an explanation. **On this data the first revision explains the entire gain in success.** The check can be repeated with `pixi run node cli.mts audit data/raw/guided-dev.jsonl` and `pixi run node --test tests/adaptive.test.mts`.
 
-**Batas.** Versi v2 dan v3 adalah strategi eksperimental dalam TEOHE 0.2.0. Membandingkan langsung skor TEOHE awal dari pilot dengan versi baru menggabungkan beberapa perubahan sekaligus. Tidak ada bobot model yang dilatih ulang.
+**Limits.** Versions v2 and v3 are experimental strategies in TEOHE 0.2.0. Directly comparing early TEOHE scores from the pilot with the new versions combines several changes at once. No model weights were retrained.
 
-## Milestone 7 · Konfirmasi terhadap Pi pada 12 keluarga baru
+## Milestone 7 · Confirmation against Pi on 12 new families
 
-**Protokol.** Pada 30 Desember 2026 pukul 00.35.58 WIB, [rencana](../data/confirmation-plan.json) dibekukan dengan SHA-256 `c7db9623feece3ef35921cfd348cae7dc67fcdcc4340027e74ab2583037294a6`. [Keputusan teknis](adr/confirmation.md) dan [soal](adr/confirmation-tasks.md) memisahkan pengembangan dari konfirmasi. Dua belas soal disusun sebelum percobaan. Penguji baru hanya berlaku bagi soal tersebut. Penguji pilot tetap memiliki hash lama. Satu model LFM3-1.7B BF16 lokal dijalankan melalui Pi tanpa alat. Masing-masing soal memiliki tiga kasus publik dan delapan privat.
+**Protocol.** On 30 December 2026 at 00:35:58 WIB, the [plan](../data/confirmation-plan.json) was frozen with SHA-256 `c7db9623feece3ef35921cfd348cae7dc67fcdcc4340027e74ab2583037294a6`. [Technical decisions](adr/confirmation.en.md) and [tasks](adr/confirmation-tasks.md) separate development from confirmation. Twelve tasks were constructed before the trials. The new evaluator applies only to those tasks. The pilot evaluator keeps its old hash. One local LFM3-1.7B BF16 model runs through Pi without tools. Each task has three public cases and eight private cases.
 
-**Bukti.** Seluruh 36 percobaan selesai pada 00.45 WIB tanpa timeout atau galat layanan. Total waktu percobaan 537,237 detik di luar pemuatan model. SHA-256 [log](../data/raw/confirm-lfm3.jsonl) adalah `07918cc084bb56c04ae052347842a1089fa88ff53f9b8cec8ce2c263e8a1216c`. Semua 21 berkas yang terikat protokol cocok ketika diperiksa ulang. Perintah tampilan `compare` dan materi laporan ditambahkan terpisah dari jalur pengukuran. Pemeriksaan kedua dengan Python terhadap data mentah mengonfirmasi jumlah lulus, panggilan, token, waktu, kesamaan prompt dan pasangan menang, seri, kalah.
+**Evidence.** All 36 trials finished at 00:45 WIB without timeout or service errors. Total trial time is 537.237 seconds, excluding model loading. The [log](../data/raw/confirm-lfm3.jsonl) SHA-256 is `07918cc084bb56c04ae052347842a1089fa88ff53f9b8cec8ce2c263e8a1216c`. All 21 files tied to the protocol match when checked again. The `compare` display command and report material were added separately from the measurement path. A second check in Python against the raw data confirms the number of passes, calls, tokens, time, prompt equality and win, tie and loss pairs.
 
-| Jalur | Lulus | Panggilan | Token | Detik | Detik/lulus | Token/lulus |
+| Path | Passed | Calls | Tokens | Seconds | Seconds/solution | Tokens/solution |
 |---|---:|---:|---:|---:|---:|---:|
-| Pi | 1/12 | 12 | 2874 | 66,576 | 66,576 | 2874 |
-| Retry | 4/12 | 43 | 13820 | 260,445 | 65,111 | 3455 |
-| TEOHE v3 | 2/12 | 43 | 11882 | 210,216 | 105,108 | 5941 |
+| Pi | 1/12 | 12 | 2874 | 66.576 | 66.576 | 2874 |
+| Retry | 4/12 | 43 | 13820 | 260.445 | 65.111 | 3455 |
+| TEOHE v3 | 2/12 | 43 | 11882 | 210.216 | 105.108 | 5941 |
 
-**Makna.** Semua prompt dan respons pertama identik per soal. Kesebelas prompt revisi pertama juga identik di antara dua metode yang merevisi. TEOHE v3 menang satu kali atas Pi, seri sebelas kali dan tidak pernah kalah. Selisihnya +8,33 poin persentase. Interval bootstrap deskriptif 95% berkisar dari 0 sampai +25 poin, p eksak dua sisi 1,0. Terhadap retry, TEOHE v3 menang nol, seri sepuluh kali dan kalah dua kali. Selisih −16,67 poin persentase, interval −41,67 sampai 0 poin, p eksak 0,5. Sampel kecil dan sengaja dipilih. Angka ini belum memberi dasar untuk kesimpulan umum atau kesetaraan statistik.
+**Meaning.** All first prompts and responses are identical per task. The eleven first-revision prompts are also identical between the two methods that revise. TEOHE v3 wins once against Pi, ties eleven times and never loses. The difference is +8.33 percentage points. The descriptive 95% bootstrap interval ranges from 0 to +25 points, two-sided exact p 1.0. Against retry, TEOHE v3 wins zero, ties ten times and loses twice. The difference is −16.67 percentage points, interval −41.67 to 0 points, exact p 0.5. The sample is small and deliberately chosen. These numbers do not yet provide a basis for general conclusions or statistical equivalence.
 
-**Apa yang harus dijelaskan saat sidang.** Ketiganya lulus pada `duration`. TEOHE dan retry menambah satu keberhasilan pada `mirror` setelah revisi pertama. Retry juga lulus pada `triangle` dan `series` saat percobaan keempat. Pada sepuluh pemanggilan pemilih, seluruh usulan berupa digit 3. Semua sah, tidak ada yang menambah keberhasilan. Strategi belum memperlihatkan pemilihan yang beragam dan efektif. TEOHE v3 melampaui Pi pada jumlah lulus di sampel ini. Biaya waktu dan token per keberhasilan lebih tinggi. Jika memilih strategi berdasarkan sampel ini, retry bersyarat memberi hasil tertinggi.
+**What to explain during the defense.** All three pass on `duration`. TEOHE and retry add one success on `mirror` after the first revision. Retry also passes `triangle` and `series` on the fourth trial. On ten selector calls, every proposal is digit 3. All are valid; none adds a success. The strategy does not yet show varied and effective selection. TEOHE v3 exceeds Pi in the number of passes on this sample. Time and token cost per success is higher. If choosing a strategy based on this sample, conditional retry gives the highest result.
 
-**Reproduksi.** Jalankan `pixi install --locked`, `pixi run reproduce-offline`, lalu `pixi run node cli.mts compare data/raw/confirm-lfm3.jsonl`. Seluruh katalog setelah perluasan memuat 16 arsip tugas dengan 424 panggilan ditambah satu arsip pengukuran batch terpisah. Rincian inferensi baru ada di [LIVE](LIVE.md). Untuk verifikasi paket sumber lokal, setelah pembuatan kedua ZIP gunakan `pwsh -File scripts/verify-package.ps1 -Offline` dengan cache yang sudah terisi.
+**Reproduction.** Run `pixi install --locked`, `pixi run reproduce-offline`, then `pixi run node cli.mts compare data/raw/confirm-lfm3.jsonl`. The full catalog after expansion covers 16 task archives with 424 calls, plus one separate batch measurement archive. New inference details are in [LIVE](LIVE.md). To verify the local source package, after creating both ZIPs use `pwsh -File scripts/verify-package.ps1 -Offline` with a filled cache.
 
-## Milestone 8 · Perbandingan v4 dengan Retry pada dua model
+## Milestone 8 · Comparison of v4 with Retry on two models
 
-**Apa yang berubah.** Pada 30 Desember 2026 WIB, strategi v4 mempertahankan hingga empat panggilan pekerja, menambahkan pemeriksaan format lalu mencoba edit lokal apabila respons pekerja tetap gagal. Tujuannya mengatasi kegagalan format dan biaya kesempatan pemilih v3. Eksperimen ini menguji strategi yang ditulis peneliti tanpa pembaruan bobot. Lihat [metode dan landasan riset](adr/transfer.md), [kontrak adapter](adr/portable.md) dan [konstruksi tugas](adr/transfer-tasks.md).
+**What changed.** On 30 December 2026 WIB, the v4 strategy keeps up to four worker calls, adds a format check and then tries local edits if the worker response still fails. The goal is to address format failures and the cost of the v3 selector chance. This experiment tests a strategy written by the researcher without weight updates. See [method and research basis](adr/transfer.en.md), the [adapter contract](adr/portable.md) and [task construction](adr/transfer-tasks.md).
 
-**Apa yang dikunci.** [Rencana](../data/transfer-plan.json) ber-SHA-256 `51625b7a9d00d33f3a461db0d206f6882b66737a756cc9317dec947d37b3b3f7` memuat dua profil, 12 keluarga baru, urutan, kode metode dan penguji. Kedua profil menjalankan Pi 1.12.0 tanpa alat, Transformers 5.27.1, PyTorch 2.10.0+cu128 BF16 pada RTX 4060 Laptop. Maksimum per soal 4 panggilan, 16.384 token, 180 detik dan 64 cek kandidat publik. Pengukuran GPU berjalan berurutan. Tidak ada pemilihan ulang hasil. [LFM3](../data/raw/transfer-lfm3.jsonl) selesai pukul 01.12 WIB dengan hash `91ab5b7dab07614b4703acff294192141ebec5fd5db0c47bce375152d8262315`. [Qwen](../data/raw/transfer-qwen-coder.jsonl) selesai pukul 01.16 WIB dengan hash `011490c9c5580660880413d8db1ba9f3ca7c8f58759f6b243edae2bbfb9df481`.
+**What is locked.** The [plan](../data/transfer-plan.json) with SHA-256 `51625b7a9d00d33f3a461db0d206f6882b66737a756cc9317dec947d37b3b3f7` contains two profiles, 12 new families, order, method codes and the evaluator. Both profiles run Pi 1.12.0 without tools, Transformers 5.27.1, PyTorch 2.10.0+cu128 BF16 on an RTX 4060 Laptop. The per-task maximum is 4 calls, 16,384 tokens, 180 seconds and 64 public candidate checks. GPU measurements run sequentially. There is no reselection of results. [LFM3](../data/raw/transfer-lfm3.jsonl) finished at 01:12 WIB with hash `91ab5b7dab07614b4703acff294192141ebec5fd5db0c47bce375152d8262315`. [Qwen](../data/raw/transfer-qwen-coder.jsonl) finished at 01:16 WIB with hash `011490c9c5580660880413d8db1ba9f3ca7c8f58759f6b243edae2bbfb9df481`.
 
-| Profil | Metode | Lulus | Panggilan | Token | Cek publik | Detik |
+| Profile | Method | Passed | Calls | Tokens | Public checks | Seconds |
 |---|---|---:|---:|---:|---:|---:|
-| LFM3-1.7B | Retry | 8/12 | 30 | 9121 | 30 | 162,520 |
-| LFM3-1.7B | Retry + format | 9/12 | 27 | 8181 | 38 | 155,894 |
-| LFM3-1.7B | V4 | 9/12 | 27 | 8181 | 172 | 149,379 |
-| LFM3-1.7B | Pencarian saja | 2/12 | 0 | 0 | 249 | 0,412 |
-| Qwen2.5-Coder-0.5B-Instruct | Retry | 0/12 | 48 | 10328 | 48 | 82,559 |
-| Qwen2.5-Coder-0.5B-Instruct | Retry + format | 0/12 | 48 | 10328 | 48 | 74,851 |
-| Qwen2.5-Coder-0.5B-Instruct | V4 | 2/12 | 48 | 10328 | 416 | 79,958 |
-| Qwen2.5-Coder-0.5B-Instruct | Pencarian saja | 2/12 | 0 | 0 | 249 | 0,426 |
+| LFM3-1.7B | Retry | 8/12 | 30 | 9121 | 30 | 162.520 |
+| LFM3-1.7B | Retry + format | 9/12 | 27 | 8181 | 38 | 155.894 |
+| LFM3-1.7B | V4 | 9/12 | 27 | 8181 | 172 | 149.379 |
+| LFM3-1.7B | No-model search | 2/12 | 0 | 0 | 249 | 0.412 |
+| Qwen2.5-Coder-0.5B-Instruct | Retry | 0/12 | 48 | 10328 | 48 | 82.559 |
+| Qwen2.5-Coder-0.5B-Instruct | Retry + format | 0/12 | 48 | 10328 | 48 | 74.851 |
+| Qwen2.5-Coder-0.5B-Instruct | V4 | 2/12 | 48 | 10328 | 416 | 79.958 |
+| Qwen2.5-Coder-0.5B-Instruct | No-model search | 2/12 | 0 | 0 | 249 | 0.426 |
 
-**Cara membaca.** Seluruh 96 percobaan selesai tanpa galat layanan atau timeout. Ada 72 percobaan yang memakai model dan 24 kontrol tanpa model. Jumlah 228 panggilan baru memberi total 652 panggilan dalam 18 arsip tugas, di luar satu arsip batch, probe dan tes sintetis. Durasi percobaan tercatat 705,999 detik atau sekitar 11 menit 46 detik, di luar pemuatan layanan. Ini acuan waktu untuk replikasi, bukan jaminan. Prompt setelah template dan teks pertama ketiga jalur model cocok untuk 12/12 soal di dalam tiap profil. Pada set ini tidak ada jawaban akhir yang lolos publik lalu gagal privat. Tes regresi terpisah tetap memeriksa kemungkinan tersebut.
+**How to read.** All 96 trials finished without service errors or timeout. 72 trials use a model and 24 are controls without a model. The 228 new calls bring the total to 652 calls in 18 task archives, excluding one batch archive, probes and synthetic tests. Recorded trial duration is 705.999 seconds or about 11 minutes 46 seconds, excluding service loading. This is a time reference for replication, not a guarantee. The prompt after the template and the first text of the three model paths match for 12/12 tasks within each profile. On this set no final answer passes the public checks and then fails the private cases. A separate regression test still checks that possibility.
 
-**Hasil berpasangan.** Pada LFM3, v4 menang 1, seri 11, kalah 0 terhadap Retry. Selisih +8,33 poin persentase, interval bootstrap 95% 0 sampai +25, p eksak dua sisi 1. Enam keberhasilan v4 berasal dari respons utuh, tiga dari pemformatan. Hanya `overlap` yang menambah jumlah lulus dibanding Retry. Pada Qwen, v4 menang 2, seri 10, kalah 0. Selisih +16,67 poin, interval 0 sampai +41,67, p eksak 0,5. Kedua keberhasilan berasal dari edit lokal di `matrix` dan `routes`. Pencarian tanpa model lulus pada dua soal yang sama dalam kedua jadwal. Hasil Qwen tidak menunjukkan nilai tambah draf model atas aturan itu. Pada LFM3, Retry + format memberi skor yang sama dengan v4 dengan 134 cek lebih sedikit. Perbedaan waktu satu kali pengukuran belum menetapkan strategi tercepat.
+**Paired results.** On LFM3, v4 wins 1, ties 11 and loses 0 against Retry. The difference is +8.33 percentage points, 95% bootstrap interval 0 to +25, two-sided exact p 1. Six v4 successes come from complete responses, three from formatting. Only `overlap` adds to the number of passes compared with Retry. On Qwen, v4 wins 2, ties 10 and loses 0. The difference is +16.67 points, interval 0 to +41.67, exact p 0.5. Both successes come from local edits in `matrix` and `routes`. No-model search passes the same two tasks in both schedules. The Qwen results do not show added value from the model draft beyond that rule. On LFM3, Retry + format scores the same as v4 with 134 fewer checks. A time difference from a single measurement does not establish the fastest strategy.
 
-**Cara membuktikan.** Jalankan `pixi install --locked` dan `pixi run --locked reproduce-offline`. Replay memeriksa strategi dan penguji dari log. Python menghitung ulang biaya serta pasangan dari JSONL dan membandingkannya dengan CSV serta JSON keluaran TypeScript. Untuk pemeriksaan satu tugas, jalankan `pixi run node cli.mts explain-transfer data/raw/transfer-lfm3.jsonl overlap` dan `pixi run node cli.mts explain-transfer data/raw/transfer-qwen-coder.jsonl matrix`. Lihat [LIVE](LIVE.md) untuk inferensi baru. Sampel ini tidak mengukur Pi satu panggilan secara terpisah. Perbandingan dengan Pi pada milestone 7 memakai soal lain.
+**How to prove it.** Run `pixi install --locked` and `pixi run --locked reproduce-offline`. Replay checks the strategy and evaluator from the log. Python recomputes cost and pairs from JSONL and compares them with the CSV and JSON output of TypeScript. For one task check, run `pixi run node cli.mts explain-transfer data/raw/transfer-lfm3.jsonl overlap` and `pixi run node cli.mts explain-transfer data/raw/transfer-qwen-coder.jsonl matrix`. See [LIVE](LIVE.md) for new inference. This sample does not measure single-call Pi separately. The comparison with Pi in milestone 7 uses other tasks.
 
-**Verifikasi rilis kerja.** Pada Windows, `pixi run --locked reproduce` meluluskan 87 tes TypeScript dan 5 tes Python, pemeriksaan tipe, format, lint, replay katalog dan audit Python. Quarto menghasilkan laporan serta presentasi. Kedua perintah penjelasan di atas juga dijalankan pada arsip asli. Pengujian otomatis memeriksa alur perangkat lunak. Skor model hanya diambil dari log inferensi nyata. Verifikasi ZIP dan salinan sumber menggunakan skrip di bawah `scripts/`. Belum ada bukti CI jarak jauh berjalan.
+**Working release verification.** On Windows, `pixi run --locked reproduce` passes 87 TypeScript tests and 5 Python tests, type checks, formatting, lint, catalog replay and the Python audit. Quarto produces reports and presentations. Both explanation commands above were also run on the original archives. Automated tests check the software flow. Model scores come only from real inference logs. ZIP and source copy verification use scripts under `scripts/`. There is no evidence yet that remote CI has run.
 
-**Batas.** Ini uji sistem pada 12 soal pendek dengan satu pengukuran per kombinasi. Kedua interval terhadap Retry mencakup nol. Tidak ada klaim signifikansi, generalisasi ke seluruh model, kemenangan atas seluruh pembanding, atau evolusi kebijakan yang efektif. Pemilihan strategi berangkat dari log pengembangan LFM3. Protokol kini sudah dilihat dan memerlukan soal baru jika strategi diubah. Model tambahan Qwen belum memenuhi sasaran Nanbeige INT4.
+**Limits.** This is a system test on 12 short tasks with one measurement per combination. Both intervals against Retry include zero. There is no significance claim, generalization to all models, win over all comparators, or effective policy evolution. Strategy selection started from LFM3 development logs. The protocol has now been seen and requires new tasks if the strategy changes. The additional Qwen model does not yet meet the Nanbeige INT4 target.
 
-## Milestone 9 · Nanbeige4.3-3B dan Pi satu panggilan langsung
+## Milestone 9 · Nanbeige4.3-3B and direct single-call Pi
 
-**Perubahan dan alasan.** Model ketiga diuji pada set transfer yang sudah diketahui. Pi satu panggilan mendapat blok pengukuran tersendiri. Bobot resmi Nanbeige4.3-3B berukuran sekitar 8,34 GB sehingga digunakan kuantisasi NF4 saat memuat model dengan komputasi BF16. Dua modul arsitektur dan dua shard bobot diverifikasi bersama berkas tokenizer. [Protokol](adr/nanbeige.md) mencatat sumber, keterbatasan dan percobaan pertama yang dihentikan karena sampling. [Rencana awal](../data/nanbeige-initial-plan.json) dipertahankan. SHA-256 [rencana perbaikan](../data/nanbeige-plan.json) adalah `aca5f410c7b208fb62ad7b0550afcf45e2b7b665b51d06adc6d5ca0b49e183d1`.
+**Change and reason.** The third model was tested on the known transfer set. Single-call Pi gets its own measurement block. Official Nanbeige4.3-3B weights are about 8.34 GB, so NF4 quantization is used when loading the model with BF16 compute. Two architecture modules and two weight shards were verified together with the tokenizer files. The [protocol](adr/nanbeige.en.md) records the source, limitations and the first trial that was stopped due to sampling. The [initial plan](../data/nanbeige-initial-plan.json) is kept. The [revised plan](../data/nanbeige-plan.json) SHA-256 is `aca5f410c7b208fb62ad7b0550afcf45e2b7b665b51d06adc6d5ca0b49e183d1`.
 
-**Bukti.** Pengulangan lengkap memakai `greedy_search` dengan 154 lapisan linear NF4, dua lintasan dan 22 lapisan Transformer. Seluruh 60 percobaan selesai tanpa galat. Versi greedy mulai pukul 01.55 WIB dan selesai pukul 02.09 WIB pada 30 Desember 2026, termasuk pemuatan awal. [Indeks](../data/supplement/index.json) mengikat dua log dengan checksum. Rekaman memuat 80 panggilan model. Prompt dan teks awal cocok pada kedua belas soal untuk keempat metode berbasis model.
+**Evidence.** The full repetition uses `greedy_search` with 154 NF4 linear layers, two passes and 22 Transformer layers. All 60 trials finished without errors. The greedy version started at 01:55 WIB and finished at 02:09 WIB on 30 December 2026, including initial loading. The [index](../data/supplement/index.json) binds two logs with checksums. The records contain 80 model calls. The prompt and first text match on all twelve tasks for the four model-based methods.
 
-| Jalur | Lulus | Panggilan | Cek kandidat | Token | Detik | Token/lulus | Detik/lulus |
+| Path | Passed | Calls | Candidate checks | Tokens | Seconds | Tokens/solution | Seconds/solution |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Pi | 6/12 | 12 | 0 | 2631 | 48,303 | 438,5 | 8,05 |
-| Retry | 6/12 | 30 | 30 | 7693 | 132,921 | 1282,2 | 22,15 |
-| Retry + format | 10/12 | 19 | 30 | 4823 | 89,268 | 482,3 | 8,93 |
-| TEOHE v4 | 10/12 | 19 | 142 | 4823 | 91,235 | 482,3 | 9,12 |
-| Pencarian saja | 2/12 | 0 | 249 | 0 | 0,469 | 0 | 0,23 |
+| Pi | 6/12 | 12 | 0 | 2631 | 48.303 | 438.5 | 8.05 |
+| Retry | 6/12 | 30 | 30 | 7693 | 132.921 | 1282.2 | 22.15 |
+| Retry + format | 10/12 | 19 | 30 | 4823 | 89.268 | 482.3 | 8.93 |
+| TEOHE v4 | 10/12 | 19 | 142 | 4823 | 91.235 | 482.3 | 9.12 |
+| No-model search | 2/12 | 0 | 249 | 0 | 0.469 | 0 | 0.23 |
 
-**Interpretasi.** Dibandingkan Pi maupun Retry, v4 menang 4, seri 8 dan kalah 0. Selisih +33,33 poin persentase, interval bootstrap eksploratif 95% +8,33 sampai +58,33, p eksak dua sisi 0,125. Uji eksak hanya memakai empat pasangan yang berbeda. Jangan mengartikan interval bootstrap pada sampel sekecil ini sebagai kepastian. Keempat tambahan berasal dari pemformatan pada `bearing`, `clip`, `days` dan `overlap`. Enam lainnya lulus sebagai respons utuh. Edit lokal tidak menambah kelulusan dan menghabiskan 112 cek kandidat tambahan dibanding Retry + format. V4 menggunakan waktu dan token per keberhasilan lebih rendah dari Retry sekaligus lebih tinggi dari Pi. Kualitas dan efisiensi belum menang bersamaan terhadap semua kontrol.
+**Interpretation.** Compared with both Pi and Retry, v4 wins 4, ties 8 and loses 0. The difference is +33.33 percentage points, exploratory 95% bootstrap interval +8.33 to +58.33, two-sided exact p 0.125. The exact test uses only the four pairs that differ. Do not treat the bootstrap interval on such a small sample as certainty. All four additions come from formatting on `bearing`, `clip`, `days` and `overlap`. The other six pass as complete responses. Local edits add no passes and consume 112 additional candidate checks compared with Retry + format. V4 uses time and tokens per success that are lower than Retry while also higher than Pi. Quality and efficiency do not yet win together against every control.
 
-**Cara memeriksa dan batas.** Ikuti [langkah 7](LIVE.md) atau jalankan `pixi run node cli.mts explain-transfer data/supplement/nanbeige.jsonl bearing`. Perbandingan ini berlaku pada satu konfigurasi NF4, tanpa alat, pada tugas pendek yang sebelumnya sudah dipelajari peneliti. Tidak ada pengukuran checkpoint INT4 resmi maupun tagihan frontier.
+**How to check and limits.** Follow [step 7](LIVE.md) or run `pixi run node cli.mts explain-transfer data/supplement/nanbeige.jsonl bearing`. This comparison applies to one NF4 configuration without tools, on short tasks that the researcher had already studied. There is no measurement of the official INT4 checkpoint or frontier billing.
 
-## Milestone 10 · Biaya dan waktu pada delapan konfigurasi
+## Milestone 10 · Cost and time on eight configurations
 
-**Apa yang diuji.** Pada 30 Desember 2026 WIB, server Nanbeige4.3-3B NF4 yang baru memproses seluruh pasangan soal dan konfigurasi dalam urutan acak. [Rencana](../data/harness-plan.json) dibekukan sebelum pengukuran dengan hash `064d4c4366c71a8d1391426c917f04c266cc88b78789b2ec4d80720744f58787`. Versi Pi 1.12.0, Claude Code 2.1.358, OpenCode 2.7.0, MiniMax Code 0.8.5 dan DeepSeek Harness 0.4.0-rc.2. Lihat [alasan pembatasan alat dan pemilihan konfigurasi](adr/harness.md). Di sini Claude Code berarti aplikasi CLI yang memakai Nanbeige lokal. Model penyedia tidak dipanggil. Hal yang sama berlaku bagi MiniMax dan DeepSeek.
+**What is tested.** On 30 December 2026 WIB, a fresh Nanbeige4.3-3B NF4 server processes every task and configuration pair in random order. The [plan](../data/harness-plan.json) was frozen before measurement with hash `064d4c4366c71a8d1391426c917f04c266cc88b78789b2ec4d80720744f58787`. Versions: Pi 1.12.0, Claude Code 2.1.358, OpenCode 2.7.0, MiniMax Code 0.8.5 and DeepSeek Harness 0.4.0-rc.2. See [why tools are limited and configurations are chosen](adr/harness.en.md). Here Claude Code means a CLI application that uses local Nanbeige. Provider models are not called. The same applies to MiniMax and DeepSeek.
 
-**Hasil.** Pengukuran pukul 08.22–08.33 WIB mencatat 96 percobaan, 128 panggilan dan 664,031 detik durasi percobaan. [Log](../data/supplement/cli-nanbeige.jsonl) memiliki hash `41c1ed7c28690e5305615b275a10ac6e994ed3e0cf13974e642c2b2e76d1ad83`. Seluruh jadwal selesai. Proses mengembalikan kode 2 karena lima percobaan mengalami galat CLI. Kelima respons terkait mencapai batas 96 token dan biayanya tercatat di `unreturned`. Dua pada Claude Code, dua pada OpenCode dan satu pada DeepSeek Harness. Tidak ada penghapusan atau pengulangan selektif.
+**Results.** Measurements at 08:22–08:33 WIB record 96 trials, 128 calls and 664.031 seconds of trial duration. The [log](../data/supplement/cli-nanbeige.jsonl) has hash `41c1ed7c28690e5305615b275a10ac6e994ed3e0cf13974e642c2b2e76d1ad83`. The whole schedule finished. The process returns code 2 because five trials hit CLI errors. All five related responses reach the 96-token limit and their cost is recorded in `unreturned`. Two on Claude Code, two on OpenCode and one on DeepSeek Harness. There is no deletion or selective repetition.
 
-| Jalur | Lulus | Panggilan | Token | Detik | Detik/lulus | Token/lulus |
+| Path | Passed | Calls | Tokens | Seconds | Seconds/solution | Tokens/solution |
 |---|---:|---:|---:|---:|---:|---:|
-| Pi | 6/12 | 12 | 2631 | 45,011 | 7,50 | 438,5 |
-| Retry | 6/12 | 30 | 7693 | 135,556 | 22,59 | 1282,2 |
-| Retry + format | 10/12 | 19 | 4823 | 89,956 | 9,00 | 482,3 |
-| TEOHE v4 | 10/12 | 19 | 4823 | 89,846 | 8,98 | 482,3 |
-| Claude Code | 7/12 | 12 | 2665 | 54,030 | 7,72 | 380,7 |
-| OpenCode | 4/12 | 12 | 6970 | 94,529 | 23,63 | 1742,5 |
-| MiniMax Code | 5/12 | 12 | 12021 | 86,063 | 17,21 | 2404,2 |
-| DeepSeek Harness | 5/12 | 12 | 3973 | 69,040 | 13,81 | 794,6 |
+| Pi | 6/12 | 12 | 2631 | 45.011 | 7.50 | 438.5 |
+| Retry | 6/12 | 30 | 7693 | 135.556 | 22.59 | 1282.2 |
+| Retry + format | 10/12 | 19 | 4823 | 89.956 | 9.00 | 482.3 |
+| TEOHE v4 | 10/12 | 19 | 4823 | 89.846 | 8.98 | 482.3 |
+| Claude Code | 7/12 | 12 | 2665 | 54.030 | 7.72 | 380.7 |
+| OpenCode | 4/12 | 12 | 6970 | 94.529 | 23.63 | 1742.5 |
+| MiniMax Code | 5/12 | 12 | 12021 | 86.063 | 17.21 | 2404.2 |
+| DeepSeek Harness | 5/12 | 12 | 3973 | 69.040 | 13.81 | 794.6 |
 
-**Interpretasi.** Terhadap Retry, v4 menyelesaikan empat soal tambahan dengan lebih sedikit token dan waktu per keberhasilan. Terhadap Pi, v4 menambah empat kelulusan dengan pemakaian per keberhasilan yang lebih tinggi. Claude Code memiliki pemakaian token per keberhasilan terendah dan Pi waktu terendah. V4 menyamai Retry + format di seluruh soal. V4 gagal pada `admit` dan `promo`. OpenCode berhasil pada `promo`. Tidak ada perbandingan berpasangan v4 pada jadwal ini dengan p eksak dua sisi di bawah 0,05. Ini studi deskriptif berukuran kecil. Peringkat waktu antara v4 dan Retry + format berbalik dibanding studi sebelumnya. Perbedaan 0,110 detik total sangat kecil.
+**Interpretation.** Against Retry, v4 solves four additional tasks with fewer tokens and less time per success. Against Pi, v4 adds four passes with higher usage per success. Claude Code has the lowest token usage per success and Pi the lowest time. V4 matches Retry + format on every task. V4 fails on `admit` and `promo`. OpenCode succeeds on `promo`. No paired comparison of v4 on this schedule has a two-sided exact p below 0.05. This is a small descriptive study. The time ranking between v4 and Retry + format reverses compared with the earlier study. The total difference of 0.110 seconds is very small.
 
-**Analisis tambahan.** [Pemformatan seragam](adr/harness-format.md) atas rekaman jawaban pertama meningkatkan jumlah lulus Pi dari 6 ke 9, Claude Code 7 ke 9, OpenCode 4 ke 6, MiniMax Code 5 ke 7 dan DeepSeek Harness 5 ke 8. Tidak ada perubahan pada skor asli. Interpretasi tambahan ini tidak memuat waktu inferensi baru. Tiga dari empat selisih terhadap Pi sudah bisa dipulihkan dari jawaban pertama. Keuntungan revisi perlu diisolasi pada lebih banyak soal.
+**Additional analysis.** [Uniform formatting](adr/harness-format.md) of recorded first answers raises the number of passes for Pi from 6 to 9, Claude Code 7 to 9, OpenCode 4 to 6, MiniMax Code 5 to 7 and DeepSeek Harness 5 to 8. The original scores do not change. This additional interpretation contains no new inference time. Three of the four differences against Pi can already be recovered from the first answer. The benefit of revision needs to be isolated on more tasks.
 
-**Batas dan reproduksi.** Perbedaan jumlah kesempatan, kebiasaan meneruskan teks setelah batas panjang dan ukuran prompt bawaan adalah faktor eksperimen. Hasil ini tidak mengukur mode penuh dengan alat. Harga API, konsumsi listrik, biaya pelatihan, dan titik impas untuk penggunaan produksi belum tersedia. Lihat [panduan replikasi](LIVE.md) dan [narasi sidang](SIDANG.md). Pada Windows, `pixi run --locked reproduce` meluluskan 100 tes TypeScript dan 8 tes Python, kompilasi tipe, lint, format, audit data dan render. Pemeriksaan ulang Python mencocokkan tabel 60 percobaan Nanbeige awal serta 96 percobaan CLI. Layanan GPU sudah ditutup.
+**Limits and reproduction.** Differences in the number of chances, the habit of continuing text past the length limit and the default prompt size are experimental factors. These results do not measure full mode with tools. API prices, electricity consumption, training cost and break-even points for production use are not yet available. See the [replication guide](LIVE.md) and [defense narrative](SIDANG.md). On Windows, `pixi run --locked reproduce` passes 100 TypeScript tests and 8 Python tests, type compilation, lint, formatting, data audit and rendering. A Python recheck matches the tables of 60 initial Nanbeige trials and 96 CLI trials. The GPU service has been closed.
 
-## Milestone 11 · Mengukur biaya pemeriksaan sebelum inferensi
+## Milestone 11 · Measuring the cost of checks before inference
 
-**Perubahan.** Pada 30 Desember 2026, [rencana v5](../data/fresh-plan.json) dibekukan dengan SHA-256 `57b264ff0d5b023b16dcf77954e872ad95e2ec92e290a650844ff60a5fab33c1`. Enam strategi × 12 keluarga baru × dua model. [Kebijakan](../src/fresh/strategy.mts) menyaring mutasi satu langkah sebelum meminta jawaban. Bila pemindaian lengkap menemukan satu kandidat saja, v5 melewati model. Bila tidak, v5 memanggil Retry + format. V4 mencari perbaikan dari draf setelah model gagal. Seluruh metode memakai [penguji baru](../src/fresh/grade.mts) yang dikunci sebelum eksperimen. Penguji studi sebelumnya tetap.
+**Change.** On 30 December 2026, the [v5 plan](../data/fresh-plan.json) was frozen with SHA-256 `57b264ff0d5b023b16dcf77954e872ad95e2ec92e290a650844ff60a5fab33c1`. Six strategies × 12 new families × two models. The [policy](../src/fresh/strategy.mts) filters one-step mutations before requesting an answer. If the full scan finds only one candidate, v5 skips the model. If not, v5 calls Retry + format. V4 searches for a repair from the draft after the model fails. All methods use a [new evaluator](../src/fresh/grade.mts) locked before the experiment. The evaluator of the earlier study remains.
 
-**Alasan.** Pada uji CLI lama, v4 dan Retry + format mencapai skor yang sama dengan pemakaian token identik. Hanya mengubah urutan bisa memberi kesempatan menghemat panggilan, tetapi v5 juga mengubah sumber kandidat dan kriteria penerimaan. Pembanding utama mengikuti [protokol](adr/fresh.md). Mutasi sederhana diilhami PraPR, pemisahan contoh mengikuti penelitian tentang overfitting perbaikan, pembatasan menggunakan prinsip BATS, pengukuran sumber daya mengikuti HarnessTax dan pelaporan per model mengacu pada Pairing Matters.
+**Reason.** In the earlier CLI test, v4 and Retry + format reach the same score with identical token usage. Changing only the order could offer a chance to save calls, but v5 also changes the candidate source and the acceptance criteria. The main comparator follows the [protocol](adr/fresh.en.md). Simple mutations are inspired by PraPR, example separation follows research on repair overfitting, the limits use BATS principles, resource measurement follows HarnessTax and per-model reporting refers to Pairing Matters.
 
-**Pelaksanaan.** Pengumpulan pukul 08.47.55–09.28.05 WIB termasuk pemuatan dan pemutaran ulang, satu GPU RTX 4060 Laptop. [LFM3](../data/fresh/lfm3.jsonl) memakai 173 panggilan dengan 1.041,145 detik waktu percobaan. [Nanbeige](../data/fresh/nanbeige.jsonl) memakai 154 panggilan dengan 795,434 detik. Semua 144 percobaan lengkap, tanpa galat atau timeout. Pada kedua profil, prompt dan respons pertama di jalur yang memakai model identik pada 12/12 soal masing-masing. [Indeks](../data/fresh/index.json) mengikat kedua log.
+**Execution.** Collection ran at 08:47:55–09:28:05 WIB including loading and replay, on one RTX 4060 Laptop GPU. [LFM3](../data/fresh/lfm3.jsonl) uses 173 calls with 1,041.145 seconds of trial time. [Nanbeige](../data/fresh/nanbeige.jsonl) uses 154 calls with 795.434 seconds. All 144 trials are complete, without errors or timeout. In both profiles, the prompt and first response in the paths that use a model are identical on 12/12 tasks each. The [index](../data/fresh/index.json) binds both logs.
 
-| Model | Strategi | Lulus | Panggilan | Cek | Token | Detik | Detik/lulus | Token/lulus |
+| Model | Strategy | Passed | Calls | Checks | Tokens | Seconds | Seconds/solution | Tokens/solution |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| LFM3 | Pi | 0/12 | 12 | 0 | 3.120 | 74,033 | NA | NA |
-| LFM3 | Retry | 1/12 | 47 | 47 | 15.069 | 274,622 | 274,62 | 15.069,0 |
-| LFM3 | Retry + format | 4/12 | 40 | 68 | 12.794 | 239,579 | 59,89 | 3.198,5 |
-| LFM3 | v4 | 6/12 | 40 | 338 | 12.794 | 248,411 | 41,40 | 2.132,3 |
-| LFM3 | v5 | 4/12 | 34 | 389 | 10.755 | 203,964 | 50,99 | 2.688,8 |
-| LFM3 | Pencarian saja | 1/12 | 0 | 315 | 0 | 0,536 | 0,54 | 0 |
-| Nanbeige | Pi | 1/12 | 12 | 0 | 2.751 | 49,683 | 49,68 | 2.751,0 |
-| Nanbeige | Retry | 1/12 | 45 | 45 | 12.107 | 211,384 | 211,38 | 12.107,0 |
-| Nanbeige | Retry + format | 5/12 | 34 | 50 | 9.369 | 181,410 | 36,28 | 1.873,8 |
-| Nanbeige | v4 | 5/12 | 34 | 329 | 9.369 | 192,819 | 38,56 | 1.873,8 |
-| Nanbeige | v5 | 5/12 | 29 | 370 | 8.102 | 159,616 | 31,92 | 1.620,4 |
-| Nanbeige | Pencarian saja | 1/12 | 0 | 315 | 0 | 0,522 | 0,52 | 0 |
+| LFM3 | Pi | 0/12 | 12 | 0 | 3,120 | 74.033 | NA | NA |
+| LFM3 | Retry | 1/12 | 47 | 47 | 15,069 | 274.622 | 274.62 | 15,069.0 |
+| LFM3 | Retry + format | 4/12 | 40 | 68 | 12,794 | 239.579 | 59.89 | 3,198.5 |
+| LFM3 | v4 | 6/12 | 40 | 338 | 12,794 | 248.411 | 41.40 | 2,132.3 |
+| LFM3 | v5 | 4/12 | 34 | 389 | 10,755 | 203.964 | 50.99 | 2,688.8 |
+| LFM3 | No-model search | 1/12 | 0 | 315 | 0 | 0.536 | 0.54 | 0 |
+| Nanbeige | Pi | 1/12 | 12 | 0 | 2,751 | 49.683 | 49.68 | 2,751.0 |
+| Nanbeige | Retry | 1/12 | 45 | 45 | 12,107 | 211.384 | 211.38 | 12,107.0 |
+| Nanbeige | Retry + format | 5/12 | 34 | 50 | 9,369 | 181.410 | 36.28 | 1,873.8 |
+| Nanbeige | v4 | 5/12 | 34 | 329 | 9,369 | 192.819 | 38.56 | 1,873.8 |
+| Nanbeige | v5 | 5/12 | 29 | 370 | 8,102 | 159.616 | 31.92 | 1,620.4 |
+| Nanbeige | No-model search | 1/12 | 0 | 315 | 0 | 0.522 | 0.52 | 0 |
 
-**Pembacaan.** V5 dan Retry + format memiliki hasil identik pada semua soal. Dibanding kontrol ini, v5 menghemat 14,9% waktu dan 15,9% token per keberhasilan pada LFM3 serta 12,0% dan 13,5% pada Nanbeige. Dibanding Pi dan Retry pada Nanbeige, v5 menang 4, seri 8, kalah 0, p eksak dua sisi 0,125 pada masing-masing pembanding. Pada LFM3, v5 vs Pi memiliki 4 menang, 8 seri, 0 kalah (p 0,125) dan vs Retry 3 menang, 9 seri, 0 kalah (p 0,25). Rasio per keberhasilan Pi di LFM3 tidak terdefinisi. Dibanding v4, v5 kehilangan dua soal di LFM3 dan memakai 23,2% lebih banyak waktu serta 26,1% lebih banyak token per keberhasilan. Kesimpulan bergantung pada pasangan model dan strategi.
+**Reading.** V5 and Retry + format have identical results on all tasks. Compared with this control, v5 saves 14.9% time and 15.9% tokens per success on LFM3 and 12.0% and 13.5% on Nanbeige. Compared with Pi and Retry on Nanbeige, v5 wins 4, ties 8, loses 0, two-sided exact p 0.125 for each comparator. On LFM3, v5 vs Pi has 4 wins, 8 ties, 0 losses (p 0.125) and vs Retry 3 wins, 9 ties, 0 losses (p 0.25). The per-success ratio for Pi on LFM3 is undefined. Compared with v4, v5 loses two tasks on LFM3 and uses 23.2% more time and 26.1% more tokens per success. The conclusion depends on the model and strategy pair.
 
-**Cara membuktikan.** Jalankan `pixi install --locked`, `pixi run --locked reproduce-offline` dan ikuti [bagian 9](LIVE.md). Gunakan `pixi run node cli.mts explain-fresh data/fresh/lfm3.jsonl circuit`. V4 membuang pembulatan dari draf model dan berhasil. V5 melewatkan peluang itu. Pada kedua model, v5 menerima perbaikan lokal di `seat` dan `snap`. Yang kedua lolos publik tetapi gagal privat. Penghematan mencakup penghentian dini pada kasus yang tetap gagal. Tidak semua panggilan yang dihindari menjadi solusi benar.
+**How to prove it.** Run `pixi install --locked`, `pixi run --locked reproduce-offline` and follow [section 9](LIVE.md). Use `pixi run node cli.mts explain-fresh data/fresh/lfm3.jsonl circuit`. V4 removes the rounding from the model draft and succeeds. V5 misses that chance. On both models, v5 accepts local repairs in `seat` and `snap`. The second passes the public checks but fails the private cases. Savings include early stopping on cases that still fail. Not every avoided call becomes a correct solution.
 
-**Terpisah dari skor.** [Masukan tambahan](adr/fresh-challenge.md) tidak menemukan kesalahan pada 16 jawaban lulus di LFM3 dan 18 di Nanbeige, masing-masing diuji dengan 64 masukan lagi. Itu 34 jawaban dari beberapa metode, termasuk duplikat. [Penyaringan log](adr/fresh-budget.md) pada batas 10 detik dan 512 token menemukan 2 keberhasilan v5 di LFM3 dan 5 di Nanbeige. [Simulasi setelah melihat hasil LFM3](adr/fresh-residual.md) yang melanjutkan pencarian jika masih ada anggaran cek memulihkan `quote` dan `circuit` di LFM3 dengan 89 cek tambahan. Pada Nanbeige tidak ada keberhasilan baru meski menambah 73 cek. Durasi sistem gabungan tidak diukur. Hasil sekunder tidak menambah ukuran sampel.
+**Separate from the score.** [Additional inputs](adr/fresh-challenge.en.md) found no errors in 16 passing answers on LFM3 and 18 on Nanbeige, each tested with 64 more inputs. That is 34 answers from several methods, including duplicates. [Log filtering](adr/fresh-budget.en.md) at the 10-second and 512-token limits finds 2 v5 successes on LFM3 and 5 on Nanbeige. [Simulation after seeing LFM3 results](adr/fresh-residual.md) that continues the search if check budget remains recovers `quote` and `circuit` on LFM3 with 89 additional checks. On Nanbeige there are no new successes even after adding 73 checks. The combined system duration is not measured. Secondary results do not add to the sample size.
 
-**Batas.** Satu pengukuran per kombinasi, keluarga soal pendek dan 12 unit berpasangan per model. Belum ada evaluasi frontier, biaya uang, energi atau pembuktian D4. Keberhasilan sistem dengan aturan tetap tidak membuktikan kemampuan mempelajari kebijakan sendiri. Uji berikutnya perlu membekukan kebijakan kelanjutan sebelum menjalankan tugas repositori baru dengan sandbox terpisah dan mengukur durasi aktual.
+**Limits.** One measurement per combination, short task families and 12 paired units per model. There is no frontier evaluation, money cost, energy or D4 proof yet. System success with fixed rules does not prove the ability to learn a policy by itself. The next test needs to freeze a continuation policy before running new repository tasks with a separate sandbox and measuring actual duration.
 
-### Reproduksi dan catatan kestabilan
+### Reproduction and stability notes
 
-Setelah pengukuran, 119 tes TypeScript, 11 tes Python dan audit independen lulus di Windows. Tujuh keluaran analisis identik saat direproduksi dari ZIP sumber dan dua salinan lokal berisi berkas kerja. Satu pemanggilan terpisah `explain-fresh` untuk LFM3 berhenti dengan `Trace mismatch: check`. Pemanggilan berikutnya berhasil. Lima pemutaran ulang lengkap per profil menghasilkan teks demo `snap` yang identik dalam setiap profil. Pemeriksaan tambahan atas 1.157 cek LFM3 dan 1.109 cek Nanbeige cocok dengan log. Penyebab kegagalan tunggal belum diisolasi. Jika terjadi lagi, pertahankan log dan selidiki perbedaan sebelum menarik kesimpulan. Penguji, ambang dan nilai tidak diubah.
+After measurement, 119 TypeScript tests, 11 Python tests and an independent audit pass on Windows. Seven analysis outputs are identical when reproduced from the source ZIP and two local copies containing working files. One separate `explain-fresh` call for LFM3 stopped with `Trace mismatch: check`. The next call succeeded. Five complete replays per profile produce identical `snap` demo text within each profile. Additional checks over 1,157 LFM3 checks and 1,109 Nanbeige checks match the log. The cause of the single failure has not been isolated. If it happens again, keep the log and investigate the difference before drawing conclusions. The evaluator, thresholds and values were not changed.
 
-## Milestone 12 · V6 pada delapan cuplikan dua proyek
+## Milestone 12 · V6 on eight snippets from two projects
 
-**Pertanyaan.** Dapatkah kita mempertahankan semua keberhasilan V4 dan mengurangi waktu serta token per solusi? Tujuh strategi mengerjakan delapan soal yang sama, masing-masing satu kali pada dua profil. [Protokol](adr/v6.md) menetapkan syarat deskriptif sebelum pengukuran. [Katalog](../data/v6/index.json) mencatat sidik rencana, diagnostik dan arsip [LFM3](../data/v6/lfm3.jsonl) serta [Nanbeige](../data/v6/nanbeige.jsonl). Pengambilan data termasuk persiapan perangkat dan replay berlangsung sekitar 10.23–10.59 WIB, satu blok model pada satu waktu. Pekerjaan CPU termasuk pengujian lokal lain berlangsung di mesin yang sama. Waktu berpotensi terpengaruh beban latar.
+**Question.** Can we keep all V4 successes and reduce time and tokens per solution? Seven strategies work on the same eight tasks, each once on two profiles. The [protocol](adr/v6.en.md) sets a descriptive condition before measurement. The [catalog](../data/v6/index.json) records plan digests, diagnostics and the [LFM3](../data/v6/lfm3.jsonl) and [Nanbeige](../data/v6/nanbeige.jsonl) archives. Data collection including device preparation and replay ran around 10:23–10:59 WIB, one model block at a time. CPU work including other local tests ran on the same machine. Time could be affected by background load.
 
-**Pelaksanaan.** Kedua profil menggunakan Pi 1.12.0 tanpa alat. Semua 112 percobaan selesai tanpa galat layanan atau timeout. LFM3-1.7B BF16 menggunakan 129 panggilan dan Nanbeige4.3-3B NF4 104 panggilan. Prompt dan keluaran pertama sama di antara jalur yang memanggil model pada delapan soal untuk tiap profil. Nol panggilan berarti aturan lokal cukup atau jalur dibatasi sejak awal. [Metode](../src/v6/strategy.mts) tidak memilih solusi berdasarkan ID soal atau identitas model. Profil, operator, tata bahasa dan plafon pencarian ditentukan eksplisit.
+**Execution.** Both profiles use Pi 1.12.0 without tools. All 112 trials finished without service errors or timeout. LFM3-1.7B BF16 uses 129 calls and Nanbeige4.3-3B NF4 104 calls. The prompt and first output are the same across the paths that call a model on the eight tasks for each profile. Zero calls means local rules are enough or the path is limited from the start. The [method](../src/v6/strategy.mts) does not choose solutions based on task ID or model identity. Profile, operators, grammar and search ceiling are set explicitly.
 
-| Model | Jalur | Lulus | Panggilan | Cek baru | Hit cache | Token | Detik tugas | Detik/lulus | Token/lulus |
+| Model | Path | Passed | Calls | New checks | Cache hits | Tokens | Task seconds | Seconds/solution | Tokens/solution |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| LFM3 | Pi | 0 | 8 | 0 | 0 | 2.134 | 61,730 | NA | NA |
-| LFM3 | Retry | 1 | 30 | 25 | 5 | 9.975 | 227,172 | 227,17 | 9.975,0 |
-| LFM3 | Retry + format | 3 | 28 | 35 | 9 | 9.191 | 202,328 | 67,44 | 3.063,7 |
-| LFM3 | V4 | 6 | 28 | 171 | 9 | 9.191 | 222,895 | 37,15 | 1.531,8 |
-| LFM3 | V5 | 4 | 24 | 175 | 7 | 8.115 | 191,524 | 47,88 | 2.028,8 |
-| LFM3 | V6 lokal | 5 | 0 | 175 | 0 | 0 | 0,487 | 0,17 | 0 |
-| LFM3 | V6 | 7 | 11 | 198 | 0 | 3.377 | 100,117 | 14,35 | 482,4 |
-| Nanbeige | Pi | 1 | 8 | 0 | 0 | 1.881 | 37,961 | 37,96 | 1.881,0 |
-| Nanbeige | Retry | 1 | 29 | 15 | 14 | 7.670 | 126,831 | 126,83 | 7.670,0 |
-| Nanbeige | Retry + format | 4 | 20 | 18 | 18 | 5.443 | 111,089 | 27,77 | 1.360,8 |
-| Nanbeige | V4 | 6 | 20 | 121 | 18 | 5.443 | 107,902 | 17,98 | 907,2 |
-| Nanbeige | V5 | 4 | 19 | 159 | 18 | 5.216 | 102,094 | 25,52 | 1.304,0 |
-| Nanbeige | V6 lokal | 5 | 0 | 175 | 0 | 0 | 0,459 | 0,17 | 0 |
-| Nanbeige | V6 | 8 | 8 | 153 | 3 | 2.022 | 39,863 | 5,03 | 252,8 |
+| LFM3 | Pi | 0 | 8 | 0 | 0 | 2,134 | 61.730 | NA | NA |
+| LFM3 | Retry | 1 | 30 | 25 | 5 | 9,975 | 227.172 | 227.17 | 9,975.0 |
+| LFM3 | Retry + format | 3 | 28 | 35 | 9 | 9,191 | 202.328 | 67.44 | 3,063.7 |
+| LFM3 | V4 | 6 | 28 | 171 | 9 | 9,191 | 222.895 | 37.15 | 1,531.8 |
+| LFM3 | V5 | 4 | 24 | 175 | 7 | 8,115 | 191.524 | 47.88 | 2,028.8 |
+| LFM3 | V6 local | 5 | 0 | 175 | 0 | 0 | 0.487 | 0.17 | 0 |
+| LFM3 | V6 | 7 | 11 | 198 | 0 | 3,377 | 100.117 | 14.35 | 482.4 |
+| Nanbeige | Pi | 1 | 8 | 0 | 0 | 1,881 | 37.961 | 37.96 | 1,881.0 |
+| Nanbeige | Retry | 1 | 29 | 15 | 14 | 7,670 | 126.831 | 126.83 | 7,670.0 |
+| Nanbeige | Retry + format | 4 | 20 | 18 | 18 | 5,443 | 111.089 | 27.77 | 1,360.8 |
+| Nanbeige | V4 | 6 | 20 | 121 | 18 | 5,443 | 107.902 | 17.98 | 907.2 |
+| Nanbeige | V5 | 4 | 19 | 159 | 18 | 5,216 | 102.094 | 25.52 | 1,304.0 |
+| Nanbeige | V6 local | 5 | 0 | 175 | 0 | 0 | 0.459 | 0.17 | 0 |
+| Nanbeige | V6 | 8 | 8 | 153 | 3 | 2,022 | 39.863 | 5.03 | 252.8 |
 
-**Pembacaan biaya.** Jumlah detik tugas mencakup kegagalan dan pemeriksaan akhir. Untuk setiap varian V6 tambahkan 0,350 detik pada LFM3 atau 0,402 detik pada Nanbeige sebelum membagi jumlah lulus. Contohnya (100,117 + 0,350) / 7 = 14,35 detik untuk LFM3. Perkiraan titik impas terhadap V4 adalah satu tugas untuk kedua profil jika beban serupa. Pengiriman dalam 10 detik dan 512 token tanpa kalibrasi meningkat dari 0 menjadi 5 pada LFM3 dan dari 4 menjadi 6 pada Nanbeige. Tidak ada pengukuran tagihan atau energi. Waktu memuat model dan diagnostik luring berada di luar durasi tugas.
+**Reading the cost.** Task seconds include failures and final verification. For each V6 variant add 0.350 seconds on LFM3 or 0.402 seconds on Nanbeige before dividing by the number of passes. For example (100.117 + 0.350) / 7 = 14.35 seconds for LFM3. The estimated break-even against V4 is one task for both profiles if the load is similar. Delivery within 10 seconds and 512 tokens without calibration rises from 0 to 5 on LFM3 and from 4 to 6 on Nanbeige. There is no billing or energy measurement. Model loading time and offline diagnostics are outside task duration.
 
-**Kualitas dan batas statistik.** LFM3 menambah `py-lis` dan Nanbeige menambah `py-lis` serta `js-progress` dibandingkan V4. Tidak ada regresi per soal. McNemar eksak dua sisi untuk perbandingan utama menghasilkan p = 1,00 dan 0,50. Terhadap Retry terdapat enam dan tujuh kemenangan tanpa kekalahan, p = 0,03125 dan 0,015625. Semua uji eksploratif tanpa koreksi multipel. Tidak ada interval bootstrap untuk delapan soal. Perbandingan dengan Pi pada LFM3 tidak memiliki rasio biaya acuan karena nol solusi. Pada Nanbeige V6 memakai waktu total lebih lama dan lebih banyak token daripada Pi satu panggilan, dengan delapan solusi dibanding satu. Pembedaan biaya total dan biaya per solusi penting saat mempertahankan temuan.
+**Quality and statistical limits.** LFM3 adds `py-lis` and Nanbeige adds `py-lis` and `js-progress` compared with V4. There is no per-task regression. The two-sided exact McNemar test for the main comparison gives p = 1.00 and 0.50. Against Retry there are six and seven wins without losses, p = 0.03125 and 0.015625. All tests are exploratory without multiple correction. There is no bootstrap interval for eight tasks. The comparison with Pi on LFM3 has no reference cost ratio because there are zero solutions. On Nanbeige V6 uses longer total time and more tokens than single-call Pi, with eight solutions compared with one. Distinguishing total cost and cost per solution matters when defending the findings.
 
-**Kontribusi mekanisme.** V6 menyelesaikan `js-fit`, `js-progress` dan `py-search` tanpa panggilan di kedua blok. Pencarian lokal hingga 56 kandidat juga meluluskan `py-lis` pada percobaan ke-17 dan `py-pack` ke-37. Di luar lima soal itu V6 meluluskan `js-center` dan `js-wrap` pada kedua model serta `py-root` pada Nanbeige. Belum ada ablasi terpisah untuk mengurai efek masing-masing operator. V6 melakukan lebih banyak cek baru daripada V4 di kedua blok. Tidak ada kandidat yang tersaring oleh kelompok kedua setelah cocok pada kelompok pertama, dan tidak terjadi penghentian akibat pengulangan identik di jalur V6. Tes regresi menguji kedua mekanisme tetapi manfaat live masing-masing belum teramati.
+**Mechanism contribution.** V6 solves `js-fit`, `js-progress` and `py-search` without calls in both blocks. Local search up to 56 candidates also passes `py-lis` at trial 17 and `py-pack` at 37. Beyond those five tasks V6 passes `js-center` and `js-wrap` on both models and `py-root` on Nanbeige. There is no separate ablation to disentangle the effect of each operator. V6 performs more new checks than V4 in both blocks. No candidate is filtered out by the second group after matching the first group, and no stop due to identical repetition occurs in the V6 path. Regression tests cover both mechanisms, but the live benefit of each has not been observed yet.
 
-**Evaluasi kebijakan.** [Pemilihan](../src/v6/evolve.mts) menguji empat urutan operator pada soal lama dengan contoh publik. Usulan mendahulukan pembungkus dibanding mutasi. Keduanya lulus tiga dari empat soal, usulan mengurangi cek dari 36 ke 35. Saat validasi, kedua urutan lulus satu soal namun kebutuhan cek naik dari satu menjadi dua. Rollback mempertahankan induk. Hasil V6 tidak membuktikan pembelajaran kebijakan otomatis mengalahkan aturan induk. Dasar ilmiah dan kompromi dibahas di [peta riset](RISET.md).
+**Policy evaluation.** The [selection](../src/v6/evolve.mts) tests four operator orders on old tasks with public examples. The proposal prioritizes a wrapper over mutation. Both pass three of four tasks; the proposal reduces checks from 36 to 35. In validation, both orders pass one task but the check requirement rises from one to two. Rollback keeps the parent. The V6 results do not prove that automatic policy learning beats the parent rule. The scientific basis and trade-offs are discussed in the [research map](RISET.md).
 
-**Kegagalan dan cakupan.** Pada LFM3, empat permintaan untuk `py-root` menghabiskan 40,830 detik dan 1.274 token. Draf ketiga membagi residual dengan y. Contoh x = 16, y = 8 memerlukan 48 tetapi hasilnya 6. Tidak ada perbaikan lolos dan sistem kembali ke respons pertama yang melanggar format. [Pemeriksaan terpisah](adr/v6-integration.md) memberikan putusan sama dengan penilaian utama pada semua 112 jawaban. Hanya ekspresi numerik tertentu yang dipasang ke fungsi asal. Uji ini tidak mencakup pencarian lokasi bug maupun tes proyek lengkap. Tugas dan model ini belum menunjukkan performa pada model frontier atau keunggulan terhadap CLI eksternal.
+**Failures and coverage.** On LFM3, four requests for `py-root` use 40.830 seconds and 1,274 tokens. The third draft divides the residual by y. The example x = 16, y = 8 needs 48 but the result is 6. No repair passes and the system returns to the first response that violates the format. A [separate check](adr/v6-integration.en.md) gives the same verdict as the main grading on all 112 answers. Only certain numeric expressions are placed into the original function. This test does not cover bug localization search or full project tests. These tasks and models do not yet show performance on frontier models or an advantage over external CLIs.
 
-**Reproduksi.** Ikuti [bagian 10](LIVE.md). Pemanggilan penuh pertama berhenti pada proses tes lama `fresh-policy.test.mts` tanpa rincian penyebab. Keenam kasusnya lulus saat dijalankan sendiri. Setelah jumlah proses tes Node paralel dibatasi dua, `pixi run --locked reproduce` lulus di Windows dengan 147 tes Node, 23 tes Python, empat audit, laporan dan slide. Penyebab kegagalan awal belum diisolasi. Tidak ada perubahan penguji, anggaran, log, atau nilai untuk mengatasinya. Pengujian lokal tidak memastikan status CI jarak jauh.
+**Reproduction.** Follow [section 10](LIVE.md). The first full invocation stopped at the old test process `fresh-policy.test.mts` without details of the cause. All six of its cases pass when run alone. After the number of parallel Node test processes was limited to two, `pixi run --locked reproduce` passes on Windows with 147 Node tests, 23 Python tests, four audits, reports and slides. The cause of the initial failure has not been isolated. No evaluator, budget, log or value was changed to address it. Local tests do not ensure the status of remote CI.
 
-## Verifikasi tambahan · Pemisahan arsip dan inferensi
+## Additional verification · Separating archives from inference
 
-- **Analisis.** [Manifest](../metadata/raw-sha256.json) mencatat revisi dan hash 26 log beserta berkas pendamping. `pixi run capstone` menghitung ulang tabel dan grafik dari ringkasan yang diaudit. Sumber laporan utama ada di [capstone.qmd](../reports/capstone.qmd).
-- **Prompt V6.** `pixi run prompt-audit` memeriksa 129 panggilan LFM3 dan 104 panggilan Nanbeige dalam arsip, meliputi semua metode yang memanggil model. Pesan sistem beserta metadata Pi memuat 58 dan 66 token jika dihitung sendiri. Permintaan yang tercatat hanya memuat satu pesan sistem dan satu pesan pengguna, tanpa alat atau pembacaan cache eksternal. Pengukuran ini terbatas pada dua model dan protokol tersebut. Lihat [LIVE](LIVE.md) untuk menghitung ulang dengan tokenizer lokal.
-- **Inferensi.** Demo CPU memakai [dua soal](../data/cpu-study.json) dan Qwen. Replikasi GPU memakai [rencana utama](../data/v6/plan.json). Keduanya menyimpan log terpisah. Satu demo CPU tidak membuktikan bahwa skor dua model GPU dapat diulang.
-- **Bukti yang perlu dibedakan.** Catat commit, platform, kode keluar dan ID log untuk setiap eksekusi. Periksa sendiri riwayat CI pada revisi rilis dan laporan rekan yang mengikuti README. Hasil pengujian versi lama hanya berlaku untuk revisi yang diuji.
+- **Analysis.** The [manifest](../metadata/raw-sha256.json) records the revision and hashes of 26 logs together with companion files. `pixi run capstone` recomputes tables and charts from the audited summary. The main report source is in [capstone.qmd](../reports/capstone.qmd).
+- **V6 prompts.** `pixi run prompt-audit` checks 129 LFM3 calls and 104 Nanbeige calls in the archives, covering all methods that call a model. The system message with Pi metadata contains 58 and 66 tokens if counted on its own. Recorded requests contain only one system message and one user message, without tools or external cache reads. This measurement is limited to the two models and that protocol. See [LIVE](LIVE.md) to recount with the local tokenizer.
+- **Inference.** The CPU demo uses [two tasks](../data/cpu-study.json) and Qwen. GPU replication uses the [main plan](../data/v6/plan.json). Both store logs separately. One CPU demo does not prove that the scores of the two GPU models can be repeated.
+- **Evidence that needs to be distinguished.** Record the commit, platform, exit code and log ID for each run. Check the CI history on the release revision and the peer report that follows the README yourself. Test results from older versions apply only to the revision tested.
 
-## Prioritas berikutnya
+## Next priorities
 
-Uji jatah pencarian awal adaptif terhadap kontrol lokal dan V6 pada tugas baru. Bekukan desain sebelum membuka skor. Periksa kemungkinan memotong panggilan tanpa mengorbankan perbaikan draf dan ukur kembali latensi pada perangkat yang diisolasi.
+Test an adaptive initial search quota against the local control and V6 on new tasks. Freeze the design before opening scores. Examine the possibility of cutting calls without sacrificing draft repairs and measure latency again on an isolated device.
 
-1. Perluas kontrol sebanding ke seluruh strategi dan keluarga baru. Bekukan desain, analisis D4 dan batas keputusan sebelum menyentuh set akhir. Pertahankan semua kegagalan.
-2. Validasi jalur Nanbeige INT4 dan perbandingan backend di mesin yang mendukungnya. Uji antrean interaktif dengan variasi panjang prompt. Anggaran frontier tetap terkunci.
-3. Tambah keluarga repositori nyata, sandbox kode umum, subset SWE-bench Lite yang ditentukan sebelum pengukuran, ablasi penuh, dan penilaian independen. Belum ada dasar menyimpulkan kemenangan ilmiah.
-4. Lengkapi kontribusi pribadi, peninjauan dosen dan penjelasan kegagalan sebelum pengumpulan. Rilis eksternal hanya atas izin pemilik.
+1. Extend matched controls to every strategy and new family. Freeze the design, D4 analysis and decision limits before touching the final set. Keep all failures.
+2. Validate the Nanbeige INT4 path and the backend comparison on a machine that supports them. Test interactive queues with prompt length variation. The frontier budget stays locked.
+3. Add real repository families, a general code sandbox, a SWE-bench Lite subset defined before measurement, full ablations and independent grading. There is no basis yet to conclude a scientific win.
+4. Complete personal contributions, supervisor review and failure explanations before submission. External release only with the owner's permission.

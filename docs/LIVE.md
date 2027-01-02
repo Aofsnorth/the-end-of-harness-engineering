@@ -1,43 +1,45 @@
-# Reproduksi dan inferensi lokal
+# Local reproduction and inference
 
-Dari akar clone bersih, gunakan Git dan Pixi 0.87.0. Jalankan `pixi install --locked` lalu pilih perintah sesuai tujuan. Instalasi awal membutuhkan jaringan. Siapkan satu salinan kerja per proses agar `npm ci` tidak mengganti dependensi proses lain.
+English · [Bahasa Indonesia](LIVE.id.md)
 
-| Perintah | Pekerjaan | Bukti yang diperiksa |
+From the root of a clean clone, use Git and Pixi 0.87.0. Run `pixi install --locked`, then choose the command that matches your goal. The first installation requires network access. Prepare one working copy per process so that `npm ci` does not replace the dependencies of another process.
+
+| Command | Work it runs | Evidence checked |
 | --- | --- | --- |
-| `pixi run reproduce` | Analisis arsip dan kedua eksperimen Qwen di CPU | Laporan arsip, CPU V6 dan CPU V7 |
-| `pixi run v7-smoke` | Jalankan [pilot V7](V7.md) di CPU termasuk validasi dan audit | `reports/v7.html` dan `logs/v7-…-report/summary.json` |
-| `pixi run v7-live --config data/v7/pilot.json` | Pilot V7 di LFM3 lalu Nanbeige | Satu `logs/v7-…-report/v7.html` per model |
-| `pixi run reproduce-offline` | Pulihkan [arsip](adr/archived-inputs.md), putar ulang evaluasi dan hitung ulang angka tanpa inferensi | `reports/capstone.html` dan `data/derived/summary.json` |
-| `pixi run reproduce-cpu` | Jalankan Qwen2.5-Coder-0.5B-Instruct secara lokal pada dua soal V6 | `logs/cpu-…-report/cpu.html`, `summary.json` dalam folder yang sama dan log JSONL sesuai ID |
-| `pixi run reproduce-full` | Analisis arsip dan ulangi pengukuran V6 pada LFM3-1.7B serta Nanbeige4.3-3B | `logs/<id>-report/replication.html`, `comparison.json` dan dua log GPU |
+| `pixi run reproduce` | Archive analysis and both Qwen experiments on CPU | Archive reports, CPU V6 and CPU V7 |
+| `pixi run v7-smoke` | Run the [V7 pilot](V7.md) on CPU including validation and audit | `reports/v7.html` and `logs/v7-…-report/summary.json` |
+| `pixi run v7-live --config data/v7/pilot.json` | V7 pilot on LFM3 then Nanbeige | One `logs/v7-…-report/v7.html` per model |
+| `pixi run reproduce-offline` | Restore the [archive](adr/archived-inputs.md), replay evaluations and recompute numbers without inference | `reports/capstone.html` and `data/derived/summary.json` |
+| `pixi run reproduce-cpu` | Run Qwen2.5-Coder-0.5B-Instruct locally on two V6 tasks | `logs/cpu-…-report/cpu.html`, `summary.json` in the same folder and a JSONL log matching the ID |
+| `pixi run reproduce-full` | Archive analysis and repeat the V6 measurements on LFM3-1.7B and Nanbeige4.3-3B | `logs/<id>-report/replication.html`, `comparison.json` and two GPU logs |
 
-**Demo CPU.** Baca [profil, lisensi, dan kebutuhan CPU](../live/cpu/README.md). Pixi memasang uv, lalu peluncur memakai `live/cpu/uv.lock` untuk lingkungan terpisah. Bobot sekitar 988 MB diambil sekali dan diverifikasi setiap pemakaian. [Jadwal](../data/cpu-study.json) mencakup `js-center` dan `py-search` masing-masing dengan tujuh strategi. Program menilai jawaban, memutar ulang log dan memeriksa jumlah panggilan, waktu serta token. Untuk memeriksa lagi tanpa inferensi, ganti `ID-CPU` dengan ID lengkap yang dicetak, termasuk awalan `cpu-`, dalam `pixi run --locked node scripts/cpu-study.mts ID-CPU audit`. Hasil CPU menguji jalur inferensi. Penelitian utama memakai dua model GPU dan delapan soal, termasuk kedua soal demo.
+**CPU demo.** Read the [profile, license and CPU requirements](../live/cpu/README.md). Pixi installs uv, then the launcher uses `live/cpu/uv.lock` for a separate environment. The weights, about 988 MB, are fetched once and verified on every use. The [schedule](../data/cpu-study.json) covers `js-center` and `py-search`, each with seven strategies. The program grades answers, replays logs and checks the number of calls, time and tokens. To check again without inference, replace `ID-CPU` with the full printed ID, including the `cpu-` prefix, in `pixi run --locked node scripts/cpu-study.mts ID-CPU audit`. The CPU results test the inference path. The main study uses two GPU models and eight tasks, including both demo tasks.
 
-**Replikasi GPU.** Gunakan Windows x64 dengan driver NVIDIA yang mendukung CUDA 12.8 dan `nvidia-smi`. Pengukuran awal memakai Windows 11 Pro 10.0.28000 dan RTX 4060 Laptop 8 GiB. Sediakan ruang untuk dua lingkungan CUDA, cache paket dan bobot sekitar 3,46 GB serta 8,34 GB. Baca [lisensi LFM](https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f72dfe953f534820b0cbbbff63b003fd2d43ced5/LICENSE) dan [ketentuan pemuatan Nanbeige](adr/nanbeige.md) terlebih dahulu. Dua modul Python Nanbeige yang hash-nya dikunci berjalan dengan hak proses pengguna.
+**GPU replication.** Use Windows x64 with an NVIDIA driver that supports CUDA 12.8 and `nvidia-smi`. The initial measurement used Windows 11 Pro 10.0.28000 and an RTX 4060 Laptop 8 GiB. Prepare space for two CUDA environments, package caches and weights of about 3.46 GB and 8.34 GB. Read the [LFM license](https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f72dfe953f534820b0cbbbff63b003fd2d43ced5/LICENSE) and the [Nanbeige loading terms](adr/nanbeige.en.md) first. Two hash-pinned Nanbeige Python modules run with the user process's privileges.
 
 ```powershell
 pixi run --locked reproduce-full --check-only
 pixi run --locked reproduce-full --run-id ulang-v6-01
 ```
 
-Pemeriksaan pertama mendata prasyarat setelah analisis arsip. Status berkas tersedia belum membuktikan bobot bisa dimuat. Perintah kedua memeriksa Pi, SoL-Pi, pustaka dan checkpoint, lalu menjalankan 56 percobaan per model secara berurutan. Tanpa `--run-id`, program membuat ID dari waktu UTC. Gunakan ID baru setiap kali. Opsi `--skip-install` mengharuskan lingkungan inferensi sudah tersedia. Opsi `--skip-fetch` mewajibkan checkpoint sudah tersedia dan tetap memeriksa hash.
+The first check lists prerequisites after archive analysis. Available file status does not yet prove that the weights can be loaded. The second command checks Pi, SoL-Pi, libraries and checkpoints, then runs 56 trials per model in sequence. Without `--run-id`, the program creates an ID from UTC time. Use a new ID every time. The `--skip-install` option requires the inference environment to already be available. The `--skip-fetch` option requires the checkpoints to already be available and still checks hashes.
 
-Pertahankan kedua log `logs/ulang-v6-01-{lfm3,nanbeige}.jsonl` beserta masing-masing `.sha256`. Jalankan `pixi run --locked reproduce-full --audit-run ulang-v6-01` untuk mengaudit ulang pasangan itu tanpa GPU ke `logs/ulang-v6-01-checked-report/`. Program menolak penimpaan. Periksa kecocokan identitas dan pasangan kelulusan serta galat. Kode keluar 0 dapat menyertai selisih skor. Kode 2 pada perbandingan menunjukkan galat eksekusi dan 3 menunjukkan identitas berbeda. Jika replay berhenti atau checksum gagal, simpan bukti dan telusuri penyebabnya sebelum mengutip hasil.
+Keep both logs `logs/ulang-v6-01-{lfm3,nanbeige}.jsonl` together with their respective `.sha256` files. Run `pixi run --locked reproduce-full --audit-run ulang-v6-01` to re-audit that pair without a GPU into `logs/ulang-v6-01-checked-report/`. The program refuses overwrites. Check that identities match and that pass and error pairs match. Exit code 0 can accompany a score difference. Code 2 in the comparison indicates an execution error and 3 indicates different identities. If replay stops or a checksum fails, keep the evidence and trace the cause before citing the results.
 
-**Audit prompt tanpa inferensi.** `pixi run --locked prompt-audit` memeriksa model, urutan pesan, alat dan pembacaan cache yang tercatat. Untuk menghitung token kembali dengan tokenizer asli sesudah menyiapkan lingkungan GPU, jalankan dua perintah berikut.
+**Prompt audit without inference.** `pixi run --locked prompt-audit` checks the model, message order, tools and recorded cache reads. To recompute tokens with the original tokenizer after preparing the GPU environments, run the following two commands.
 
 ```powershell
 .local/infer/Scripts/python.exe scripts/audit_prompts.py --tokenize lfm3
 .local/nan-infer/Scripts/python.exe scripts/audit_prompts.py --tokenize nanbeige
 ```
 
-Nilai `instructionOnly` mengukur instruksi awal. `systemTokens` mencakup metadata tambahan Pi, dihitung terpisah dari percakapan. `input` sudah mencakup seluruh prompt setelah template. Jangan menjumlahkan ketiganya.
+The `instructionOnly` value measures the initial instruction. `systemTokens` covers Pi's additional metadata, counted separately from the conversation. `input` already covers the entire prompt after the template. Do not add the three together.
 
-Bagian 1 sampai 10 menjelaskan langkah manual di Windows untuk menelusuri atau mengulang studi tertentu. Lewati pemasangan manual apabila peluncur otomatis sudah menyiapkan lingkungan yang cocok.
+Sections 1 through 10 explain the manual steps on Windows for tracing or repeating a particular study. Skip the manual installation if the automatic launcher has already prepared a suitable environment.
 
-## 1. Siapkan data dan perangkat lunak
+## 1. Prepare data and software
 
-Mulai dari akar proyek. Periksa [LFM Open License 1.0](https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f72dfe953f534820b0cbbbff63b003fd2d43ced5/LICENSE) sebelum mengambil bobot.
+Start from the project root. Check the [LFM Open License 1.0](https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f72dfe953f534820b0cbbbff63b003fd2d43ced5/LICENSE) before fetching the weights.
 
 ```powershell
 pixi install --locked
@@ -50,13 +52,13 @@ git clone https://github.com/NVlabs/SoL-Pi.git .local/sol
 git -C .local/sol checkout --detach 9f549646f846df9a8c51980eaf0a399c31bc58d2
 ```
 
-Python inferensi dan Python analisis adalah dua lingkungan terpisah. File `requirements-win.txt` mengunci versi hasil instalasi lokal. Skrip `checkpoint.py` tidak mengambil modul Python dari kartu model. Ia memeriksa SHA-256 konfigurasi, template, lisensi, tokenizer dan bobot. Bila ada berkas yang sudah ada tetapi rusak, simpan salinannya di luar direktori revisi lalu panggil ulang pengunduh. Pembacaan model memverifikasi ulang seluruh berkas.
+Inference Python and analysis Python are two separate environments. The file `requirements-win.txt` pins the versions from the local installation. The `checkpoint.py` script does not fetch Python modules from the model card. It checks the SHA-256 of the configuration, template, license, tokenizer and weights. If a file already exists but is corrupt, keep a copy outside the revision directory then call the downloader again. Model loading re-verifies all files.
 
-Gunakan checkout SoL-Pi tanpa `node_modules`. Pi memasok SDK saat ekstensi dimuat. Uji SDK alternatif berjalan di [direktori khusus](adr/sol-components.md). Untuk konfigurasi asli installer Pi, jalur standar masih dikenali. Perintah berikut memilih Pi lokal secara eksplisit tanpa mengubah Pi global.
+Use the SoL-Pi checkout without `node_modules`. Pi supplies the SDK when the extension is loaded. The alternative SDK test runs in a [separate directory](adr/sol-components.md). For the original Pi installer configuration, the standard path is still recognized. The following commands select the local Pi explicitly without changing the global Pi.
 
-## 2. Menjalankan model
+## 2. Running a model
 
-Setelah instalasi, cara ringkas berikut memuat server sementara dengan port loopback otomatis, memeriksa XML lalu menutup server setelah satu studi. Jalankan perintah kedua setelah perintah pertama selesai, agar hanya ada satu model di GPU. Gunakan ID baru pada setiap pengulangan.
+After installation, the following short path loads a temporary server with an automatic loopback port, checks XML then closes the server after one study. Run the second command after the first command finishes, so that only one model is on the GPU. Use a new ID for each repetition.
 
 ```powershell
 .local/infer/Scripts/python.exe -u live/session.py paired-01 2 retryPlain,shadowPlain,templatePlain stock,sheets,cycle
@@ -65,17 +67,17 @@ pixi run node cli.mts audit logs/paired-01.jsonl
 pixi run node cli.mts batch logs/gpu-01.jsonl
 ```
 
-Baca [kontrol revisi](adr/matched.md) dan [pengukuran batch statis](adr/batch.md). Keduanya menghasilkan data yang berbeda. Nama arsip referensi adalah `matched-lfm3` dan `batch-lfm3`.
+Read [revision control](adr/matched.md) and [static batch measurement](adr/batch.md). They produce different data. The reference archive names are `matched-lfm3` and `batch-lfm3`.
 
-### Server untuk beberapa studi
+### Server for multiple studies
 
 ```powershell
 .local/infer/Scripts/python.exe -u live/serve.py --port 31804
 ```
 
-Tunggu JSON yang mencantumkan `model`, `revision`, dan `probe`. Proses dapat membuka port sebelum selesai membaca bobot. Server hanya melayani `127.0.0.1`, dengan `GET /v1/meta` dan `POST /v1/infer`. Proxy Node menerjemahkan format chat Pi. Model menghasilkan teks XML pada probe, tidak ada fungsi yang dieksekusi. Jangan mengekspos port ini ke jaringan. Hentikan server dengan Ctrl+C setelah selesai.
+Wait for the JSON that lists `model`, `revision`, and `probe`. The process may open the port before it finishes reading the weights. The server only serves `127.0.0.1`, with `GET /v1/meta` and `POST /v1/infer`. The Node proxy translates Pi's chat format. The model produces XML text on the probe; no function is executed. Do not expose this port to the network. Stop the server with Ctrl+C when done.
 
-## 3. Terminal percobaan
+## 3. Trial terminal
 
 ```powershell
 $env:TEOHE_PI_JS=(Resolve-Path live/pi/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js).Path
@@ -87,9 +89,9 @@ pixi run live demo-01 2 pi,sol,teohe,retry,edit stock 31804
 pixi run node cli.mts audit logs/demo-01.jsonl
 ```
 
-`smoke` dan `integration` memakai balasan buatan. `live` mengharuskan metadata mesin lokal yang diizinkan. Jangan gunakan nama hasil yang sama. Semuanya menulis ke `logs/` dan menolak overwrite. Waktu dan teks baru dapat berbeda. Jalur legacy `pilot` hanya menerima identitas fixture dan tidak diterima analisis studi.
+`smoke` and `integration` use synthetic replies. `live` requires metadata from an allowed local machine. Do not reuse the same result name. They all write to `logs/` and refuse overwrite. New times and text may differ. The legacy `pilot` path only accepts fixture identities and is not accepted by the study analysis.
 
-Argumen setelah live adalah nama, jumlah pengulangan, daftar strategi, daftar tugas dan port. Berikut contoh percobaan terpisah.
+The arguments after live are the name, the number of repetitions, the list of strategies, the list of tasks and the port. Here are examples of separate trials.
 
 ```powershell
 pixi run live matrix-01 3 pi,sol,teohe,retry stock,sheets,cycle
@@ -101,22 +103,22 @@ pixi run live search-01 1 sol,metaHarness,pareto stock
 pixi run node cli.mts quix live demo-port
 ```
 
-Daftar strategi ada di `src/strategies.mts`. Akhiran Plain menghilangkan ekstensi pada eksperimen terpisah. Mode utama adalah interaksi teks dengan model tetap. Ejaan `sol` berarti satu fitur dari versi yang dikunci. Tidak ada profiling produksi, backend kedua atau layanan frontier. Lihat [pembelajaran](learning.md) untuk B3, B4, RL dan pemilihan tim.
+The strategy list is in `src/strategies.mts`. The Plain suffix removes extensions in a separate experiment. The main mode is text interaction with a fixed model. The spelling `sol` means one feature from the pinned version. There is no production profiling, second backend or frontier service. See [learning](learning.md) for B3, B4, RL and team selection.
 
-## 4. Penelusuran
+## 4. Tracing
 
-Setiap arsip mencatat identitas mesin, urutan, checksum kode, anggaran, prompt yang diterima, respons model, biaya dan keputusan. Hanya nama berkas relatif yang boleh masuk katalog. Setelah meninjau seluruh log, masukkan satu eksperimen utuh yang aman menggunakan perintah berikut pada salinan penelitian yang sesuai.
+Every archive records machine identity, order, code checksum, budget, the prompt received, model responses, cost and decisions. Only relative file names may enter the catalog. After reviewing the entire log, add one complete experiment that is safe using the following command on the appropriate research copy.
 
 ```powershell
 pixi run node scripts/archive.mts demo-01 pilot "Demo stok" "Pengembangan terpisah dari hasil utama."
 pixi run --locked reproduce-offline
 ```
 
-Perintah tersebut menambahkan data ke katalog lokal. Jangan menjalankannya bila hanya ingin melihat skor demo. Tipe katalog mencakup `pilot`, `quix`, `learn`, `batch`, satu `confirmation` utama dan dua arsip `transfer` utama. Analisis tidak memperbarui arsip. Eksperimen baru yang gagal tidak boleh dibuang berdasarkan hasilnya. Jangan menyertakan log mentah di luar katalog, profil mesin pribadi, kredensial atau bobot ke Git.
+That command adds data to the local catalog. Do not run it if you only want to view demo scores. Catalog types include `pilot`, `quix`, `learn`, `batch`, one main `confirmation` and two main `transfer` archives. Analysis does not update archives. New experiments that fail must not be discarded based on their results. Do not include raw logs outside the catalog, personal machine profiles, credentials or weights in Git.
 
-## 5. Mengulang perbandingan TEOHE dengan Pi
+## 5. Repeating the TEOHE comparison with Pi
 
-Gunakan sumber lengkap dan ikuti instalasi bagian pertama untuk inferensi. Uji pengembangan memakai tiga soal lama. Uji konfirmasi memakai jadwal tetap dari `data/confirmation-plan.json`. Jalankan berurutan di direktori utama agar model tidak dimuat ganda.
+Use the complete source and follow the first section's installation for inference. The development test uses three old tasks. The confirmation test uses a fixed schedule from `data/confirmation-plan.json`. Run in sequence in the main directory so that the model is not loaded twice.
 
 ```powershell
 .local/infer/Scripts/python.exe -u live/session.py dev-v2-01 1 pi,retry4Plain,teohe2Plain stock,sheets,cycle
@@ -125,22 +127,22 @@ Gunakan sumber lengkap dan ikuti instalasi bagian pertama untuk inferensi. Uji p
 pixi run node cli.mts confirm audit logs/replikasi-01.jsonl
 ```
 
-Untuk memeriksa rekaman asli tanpa inferensi, gunakan `pixi run node cli.mts confirm audit data/raw/confirm-lfm3.jsonl`. Proses ini memeriksa urutan dan semua giliran, lalu mengulang penilaian privat. Kesamaan waktu hanya dapat diperiksa sebagai bagian dari rekaman.
+To check the original record without inference, use `pixi run node cli.mts confirm audit data/raw/confirm-lfm3.jsonl`. This process checks the order and all turns, then repeats the private grading. Timing equality can only be checked as part of the record.
 
-Perintah `confirm freeze` dipakai satu kali saat menyusun protokol. Ia menolak menimpa rencana yang sudah ada. Replikasi memakai rencana tersebut secara langsung. Jika set ini digunakan untuk memperbaiki metode, siapkan keluarga lain untuk konfirmasi berikutnya. Simpan seluruh replikasi secara terpisah agar hasil utama tetap dapat diaudit.
+The `confirm freeze` command is used once when drafting the protocol. It refuses to overwrite an existing plan. Replication uses that plan directly. If this set is used to improve the method, prepare another family for the next confirmation. Keep all replications separate so that the main results remain auditable.
 
-## 6. Menjalankan TEOHE v4 dan Retry pada dua model
+## 6. Running TEOHE v4 and Retry on two models
 
-Untuk membaca skor tanpa GPU, gunakan dua perintah audit ini setelah `pixi run --locked reproduce-offline`.
+To read the scores without a GPU, use these two audit commands after `pixi run --locked reproduce-offline`.
 
 ```powershell
 pixi run node cli.mts transfer audit data/raw/transfer-lfm3.jsonl
 pixi run node cli.mts transfer audit data/raw/transfer-qwen-coder.jsonl
 ```
 
-Reproduksi mencakup [pemeriksaan kedua](../scripts/audit_transfer.py) dengan Python. Ia membaca ulang 96 percobaan dari JSONL dan mencocokkan baris CSV, penggunaan token, jumlah pemeriksaan publik, selisih skor dan nilai p eksak dengan keluaran analisis TypeScript. Jalankan `pixi run python scripts/audit_transfer.py` untuk memeriksa tabel yang sudah ada tanpa menimpanya. Pemeriksaan tersebut tidak menghasilkan respons baru.
+Reproduction includes a [second check](../scripts/audit_transfer.py) in Python. It reads the 96 trials from JSONL again and matches CSV rows, token usage, the number of public checks, score differences and exact p-values against the TypeScript analysis output. Run `pixi run python scripts/audit_transfer.py` to check the existing tables without overwriting them. That check does not produce new responses.
 
-Untuk menghasilkan jawaban baru, ikuti instalasi bagian 1. Sediakan juga ruang untuk bobot [Qwen Coder](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct) dan periksa lisensinya. Checkout SoL diperlukan untuk identifikasi versi di manifes. Jalur transfer menjalankan Pi tanpa ekstensi. Gunakan ID baru dan tunggu sampai setiap proses selesai. Periksa status keluar setiap perintah. Kode 2 dari studi yang selesai dapat menandakan kegagalan layanan dalam data.
+To generate new answers, follow the installation in section 1. Also prepare space for the [Qwen Coder](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct) weights and check their license. The SoL checkout is needed for version identification in the manifest. The transfer path runs Pi without extensions. Use a new ID and wait until each process finishes. Check the exit status of every command. Code 2 from a completed study can indicate a service failure in the data.
 
 ```powershell
 .local/infer/Scripts/python.exe live/fetch_profile.py data/profiles/lfm3.json
@@ -151,13 +153,13 @@ pixi run node cli.mts transfer audit logs/replikasi-lfm3-01.jsonl
 pixi run node cli.mts transfer audit logs/replikasi-qwen-01.jsonl
 ```
 
-Berkas yang diunduh harus cocok dengan profil. Bila unduhan terputus, periksa dan pindahkan berkas `.partial` dari direktori revisi sebelum mengulang. Pengunduh menolak menimpa berkas sementara. Model dimuat dari `.local/models/<revision>/`. Jangan jalankan ulang `transfer freeze`. Jadwal 48 percobaan per model sudah tetap di [rencana](../data/transfer-plan.json).
+Downloaded files must match the profile. If a download is interrupted, check and move the `.partial` files out of the revision directory before retrying. The downloader refuses to overwrite temporary files. The model is loaded from `.local/models/<revision>/`. Do not rerun `transfer freeze`. The schedule of 48 trials per model is already fixed in the [plan](../data/transfer-plan.json).
 
-Untuk model lain, gunakan kunci baru seperti `uji-01` dan buat `data/profiles/uji-01.json` mengikuti [kontrak adapter](adr/portable.md). Cantumkan identitas repositori yang dipercaya, revisi model dan tokenizer yang sama serta SHA-256 setiap berkas. Jalankan pengunduh dan `live/transfer.py` dengan kunci itu. Pengukuran tambahan berstatus eksploratif. Pertahankan kedua profil utama dan katalog referensi.
+For another model, use a new key such as `uji-01` and create `data/profiles/uji-01.json` following the [adapter contract](adr/portable.md). List the trusted repository identity, the same model and tokenizer revision, and the SHA-256 of every file. Run the downloader and `live/transfer.py` with that key. Additional measurements are exploratory. Keep both main profiles and the reference catalog.
 
-## 7. Menguji Nanbeige4.3-3B melawan Pi dan Retry
+## 7. Testing Nanbeige4.3-3B against Pi and Retry
 
-Untuk membaca hasil asli tanpa GPU, jalankan `pixi run --locked reproduce-offline` lalu gunakan perintah berikut sesuai keperluan.
+To read the original results without a GPU, run `pixi run --locked reproduce-offline` then use the following commands as needed.
 
 ```powershell
 pixi run node cli.mts one-shot audit data/supplement/nanbeige-pi.jsonl
@@ -165,7 +167,7 @@ pixi run node cli.mts transfer audit data/supplement/nanbeige.jsonl
 pixi run node cli.mts explain-transfer data/supplement/nanbeige.jsonl matrix
 ```
 
-Untuk inferensi baru, siapkan Pixi, npm lokal untuk Pi dan checkout SoL seperti bagian 1. Langkah yang memasang lingkungan LFM3 dan mengunduh bobotnya dapat dilewati bila hanya menguji Nanbeige. Pelajari [keputusan pemuatan dan konsekuensi keamanan](adr/nanbeige.md) dan [model penerbit](https://huggingface.co/Nanbeige/Nanbeige4.3-3B). Sediakan ruang untuk lingkungan kedua, cache paket dan bobot berukuran 8,34 GB. Skrip berikut menggunakan Python 3.12.15 dalam lingkungan terpisah.
+For new inference, prepare Pixi, local npm for Pi and the SoL checkout as in section 1. Steps that install the LFM3 environment and download its weights can be skipped if you are only testing Nanbeige. Study the [loading decision and security consequences](adr/nanbeige.en.md) and the [publisher model](https://huggingface.co/Nanbeige/Nanbeige4.3-3B). Prepare space for the second environment, package cache and weights of 8.34 GB. The following scripts use Python 3.12.15 in a separate environment.
 
 ```powershell
 pixi run --locked uv venv .local/nan-infer --python 3.12.15
@@ -178,17 +180,17 @@ pixi run node cli.mts transfer audit logs/replikasi-nan-01.jsonl
 pixi run node --input-type=module -e "import {supplementalStudy} from './src/supplement/compare.mts'; import {supplementReport} from './src/supplement/report.mts'; console.log(supplementReport(await supplementalStudy('logs/replikasi-nan-01')).text)"
 ```
 
-Pemeriksaan awal menghitung hash berkas lokal sehingga GPU bisa tampak diam selama beberapa menit. Pengunduh hanya mengambil berkas pada revisi dan hash yang tercantum dalam profil. Jika unduhan terputus, periksa berkas `.partial` lalu pindahkan keluar dari direktori revisi sebelum mengulang. Dua modul Python resmi dipertahankan di direktori bobot lokal dan dijalankan dengan hak proses pengguna. Jangan mengganti isi profil dengan kode dari sumber yang tidak dipercaya.
+The initial check computes hashes of local files, so the GPU may appear idle for several minutes. The downloader only fetches files at the revision and hashes listed in the profile. If a download is interrupted, check the `.partial` files then move them out of the revision directory before retrying. Two official Python modules are kept in the local weight directory and run with the user process's privileges. Do not replace the profile contents with code from untrusted sources.
 
-Gunakan ID baru setiap kali mengulang. Perintah `live/nanbeige.py` meluncurkan server loopback lalu menjalankan kedua blok secara berurutan. Kode keluar 2 menandai galat percobaan yang tetap direkam. Periksa log jika proses gagal sebelum kedua checksum ditulis. Status OK pada konsol menandakan percobaan berlangsung tanpa galat infrastruktur. Kelulusan soal ditentukan dari `result.pass`. Replikasi tambahan tetap di `logs/`.
+Use a new ID every time you repeat. The `live/nanbeige.py` command launches a loopback server then runs both blocks in sequence. Exit code 2 marks a trial error that is still recorded. Check the log if the process fails before both checksums are written. An OK status in the console means the trial ran without infrastructure errors. Task pass is determined by `result.pass`. Additional replications stay in `logs/`.
 
-## 8. Membandingkan delapan konfigurasi CLI
+## 8. Comparing eight CLI configurations
 
-**Replay arsip.** Dari salinan sumber setelah reproduksi, jalankan `pixi run node cli.mts harness audit data/supplement/cli-nanbeige.jsonl`. Program memeriksa ulang jadwal, versi, penguji dan semua keputusan lalu menghitung ulang perbandingan dari log. Tidak dibutuhkan instalasi CLI eksternal untuk replay.
+**Archive replay.** From a source copy after reproduction, run `pixi run node cli.mts harness audit data/supplement/cli-nanbeige.jsonl`. The program re-checks the schedule, versions, graders and all decisions then recomputes the comparison from the logs. No external CLI installation is needed for replay.
 
-**Inferensi baru.** Siapkan Nanbeige dan Pi sesuai bagian 7. Gunakan Windows x64. Selain Pi, pengukuran ini memakai Claude Code 2.1.358, OpenCode 2.7.0, MiniMax Code 0.8.5 dan DeepSeek Harness 0.4.0-rc.2. Pastikan dua executable pertama tersedia dengan versi yang cocok. Bila lokasinya berbeda, tentukan jalur absolut di variabel lingkungan `TEOHE_CLAUDE_EXE` dan `TEOHE_OPENCODE_EXE` untuk sesi PowerShell itu saja. SHA-256 yang tercatat saat pengujian adalah `3aa9da6362ba934b2fd096415918aab8281aa8c9d0fd03341477de9fbfaf5454` untuk claude.exe dan `c5b30f63511b44e04f3d1c4a5474ee03133e2549047032f932d9e7cb4f121522` untuk opencode.exe. Periksa berkas sebelum menjalankannya. Distribusi biner kedua CLI tidak termasuk paket tugas.
+**New inference.** Prepare Nanbeige and Pi as in section 7. Use Windows x64. Besides Pi, this measurement uses Claude Code 2.1.358, OpenCode 2.7.0, MiniMax Code 0.8.5 and DeepSeek Harness 0.4.0-rc.2. Make sure the first two executables are available with matching versions. If their locations differ, set the absolute paths in the `TEOHE_CLAUDE_EXE` and `TEOHE_OPENCODE_EXE` environment variables for that PowerShell session only. The SHA-256 recorded during testing is `3aa9da6362ba934b2fd096415918aab8281aa8c9d0fd03341477de9fbfaf5454` for claude.exe and `c5b30f63511b44e04f3d1c4a5474ee03133e2549047032f932d9e7cb4f121522` for opencode.exe. Check the files before running them. The binary distributions of both CLIs are not included in the task package.
 
-Pasang dua CLI lain ke folder privat dari lock yang disertakan. Pilih direktori proyek bersih yang belum memiliki instalasi DSH. Penginstal MiniMax memeriksa modul [better-sqlite3](https://github.com/WiseLibs/better-sqlite3/releases/tag/v12.11.1) sebelum menggunakannya.
+Install the other two CLIs into a private folder from the included lock. Choose a clean project directory that has no DSH installation yet. The MiniMax installer checks the [better-sqlite3](https://github.com/WiseLibs/better-sqlite3/releases/tag/v12.11.1) module before using it.
 
 ```powershell
 pixi run --locked python scripts/setup-minimax.py
@@ -200,15 +202,15 @@ pixi run --locked npm ci --prefix .local/harness-deepseek --ignore-scripts --inc
 pixi run --locked node scripts/check-client.mts claude opencode minimax deepseek
 ```
 
-Perintah terakhir hanya menguji protokol dengan respons buatan. Seluruh CLI diarahkan ke alamat loopback dan direktori sementara, tanpa kredensial layanan pengguna. Pengukuran menggunakan konfigurasi terisolasi. [Keputusan teknis dan batas](adr/harness.md) menjelaskan penanganan instruksi tambahan tiap CLI. Durasi saat mengunduh atau memuat model dikecualikan dari waktu percobaan.
+The last command only tests the protocol with synthetic responses. All CLIs are directed to the loopback address and a temporary directory, without user service credentials. The measurement uses isolated configurations. [Technical decisions and limits](adr/harness.en.md) explain how each CLI's additional instructions are handled. Time spent downloading or loading the model is excluded from the trial time.
 
-Jalankan server di terminal pertama dari akar proyek. Nama sesi harus baru. Server membuat berkas port setelah verifikasi bobot, pemuatan dan uji awal.
+Run the server in the first terminal from the project root. The session name must be new. The server creates a port file after weight verification, loading and an initial test.
 
 ```powershell
 .local/nan-infer/Scripts/python.exe -u live/harness_server.py uji-server-01
 ```
 
-Pada terminal kedua dari akar proyek, tunggu nomor port muncul di terminal pertama, kemudian jalankan perintah berikut. Ganti ID setiap replikasi. Jangan menimpa rencana eksperimen.
+In the second terminal from the project root, wait for the port number to appear in the first terminal, then run the following commands. Change the ID for each replication. Do not overwrite the experiment plan.
 
 ```powershell
 $portNumber = Get-Content -LiteralPath .local/uji-server-01/port -ErrorAction Stop
@@ -220,11 +222,11 @@ try {
 }
 ```
 
-Uji langsung memerlukan executable dan paket sesuai versi di rencana. Seluruh 96 percobaan diacak bersama. Apabila CLI meminta kelanjutan setelah batas token, permintaan kedua ditolak. Jika CLI gagal mengembalikan teks, respons pertama yang sudah terukur disimpan dalam `unreturned` untuk perhitungan biaya. Ulangi analisis arsip dengan `pixi run python scripts/audit_harness.py`. Perintah itu mencocokkan CSV dan JSON asli dengan log, terpisah dari log replikasi.
+The live test requires executables and packages matching the versions in the plan. All 96 trials are shuffled together. If a CLI asks to continue after the token limit, the second request is refused. If a CLI fails to return text, the first measured response is stored in `unreturned` for cost calculation. Repeat the archive analysis with `pixi run python scripts/audit_harness.py`. That command matches the original CSV and JSON against the logs, separately from the replication logs.
 
-## 9. Perbaikan lokal sebelum inferensi pada 12 soal baru
+## 9. Local repair before inference on 12 new tasks
 
-**Analisis tanpa GPU.** Setelah `pixi install --locked` dan `pixi run --locked reproduce-offline`, gunakan salah satu perintah berikut. Keluaran audit memuat semua pasangan hasil, termasuk soal yang lulus tes publik tetapi gagal pada penilaian akhir. Perintah penjelasan memeriksa checksum dan memutar ulang seluruh log sebelum menampilkan satu soal.
+**Analysis without a GPU.** After `pixi install --locked` and `pixi run --locked reproduce-offline`, use one of the following commands. Audit output lists all result pairs, including tasks that pass the public tests but fail the final grading. The explain command checks checksums and replays the entire log before displaying one task.
 
 ```powershell
 pixi run --locked node cli.mts fresh audit data/fresh/lfm3.jsonl
@@ -233,9 +235,9 @@ pixi run --locked node cli.mts explain-fresh data/fresh/nanbeige.jsonl seat
 pixi run --locked python scripts/audit_fresh.py
 ```
 
-Nama soal lain tersedia di [rencana](../data/fresh-plan.json). Gunakan satu nama yang sama untuk membandingkan jalur pengambilan keputusan dua model. Hasil angka demo memakai rekaman asli. Tes dengan respons buatan hanya menguji kontrak perangkat lunak.
+Other task names are available in the [plan](../data/fresh-plan.json). Use the same task name to compare the decision paths of the two models. The demo numbers use the original records. Tests with synthetic responses only check the software contract.
 
-**Pengukuran ulang dengan GPU.** Ikuti bagian 1 untuk menyiapkan Pi dan checkout SoL. Siapkan lingkungan LFM3 dan berkas profil LFM3 seperti bagian 6. Lalu siapkan lingkungan Nanbeige beserta verifikasi checkpoint seperti bagian 7. Tidak dibutuhkan Qwen atau empat CLI eksternal. Gunakan nama baru untuk setiap replikasi. Tunggu proses pertama berakhir sebelum proses berikutnya agar hanya satu model aktif. Jalankan dari akar proyek.
+**Re-measurement with a GPU.** Follow section 1 to prepare Pi and the SoL checkout. Prepare the LFM3 environment and LFM3 profile file as in section 6. Then prepare the Nanbeige environment together with checkpoint verification as in section 7. No Qwen or four external CLIs are needed. Use a new name for each replication. Wait for the first process to finish before the next so that only one model is active. Run from the project root.
 
 ```powershell
 .local/infer/Scripts/python.exe -u live/fresh.py lfm3 ulang-v5-lfm3-01
@@ -244,13 +246,13 @@ pixi run --locked node cli.mts fresh audit logs/ulang-v5-lfm3-01.jsonl
 pixi run --locked node cli.mts fresh audit logs/ulang-v5-nanbeige-01.jsonl
 ```
 
-Bobot diverifikasi sebelum pemuatan. Setelah probe lokal, skrip memeriksa rencana beku dan menjalankan 72 kombinasi per model. Baris OK hanya menyatakan eksekusi tanpa galat. Jika ada kegagalan layanan, proses yang menyelesaikan jadwal tetap menulis semua baris, mengaudit dan mengembalikan kode 2. Jika tidak ada checksum, jangan melaporkan arsip parsial sebagai hasil lengkap. Pertahankan berkas percobaan yang gagal. Tidak perlu menjalankan `fresh freeze` pada paket yang sudah memuat rencana.
+The weights are verified before loading. After a local probe, the script checks the frozen plan and runs 72 combinations per model. OK lines only state that execution ran without errors. If there is a service failure, the process completing the schedule still writes all rows, audits and returns code 2. If there is no checksum, do not report a partial archive as a complete result. Keep failed trial files. There is no need to run `fresh freeze` on a package that already contains the plan.
 
-Replikasi tetap berada di `logs/`. Pembuatan arsip referensi pertama menggunakan `pixi run --locked node scripts/archive-fresh.mts fresh-v5-lfm3-01 fresh-v5-nanbeige-01` sesudah kedua pengukuran lengkap. Perintah tersebut menolak menimpa data yang sudah diterbitkan dalam paket lokal. [Protokol utama](adr/fresh.md) menetapkan pembandingan berpasangan. [Grafik tambahan](adr/fresh-budget.md) menyaring waktu dan token jawaban akhir tanpa menghasilkan jawaban baru.
+Replications stay in `logs/`. Creating the first reference archive uses `pixi run --locked node scripts/archive-fresh.mts fresh-v5-lfm3-01 fresh-v5-nanbeige-01` after both measurements are complete. That command refuses to overwrite data already published in the local package. The [main protocol](adr/fresh.en.md) sets out paired comparison. [Additional charts](adr/fresh-budget.en.md) filter time and tokens of final answers without producing new answers.
 
-## 10. V6 pada cuplikan Phaser dan QuixBugs
+## 10. V6 on Phaser and QuixBugs snippets
 
-**Reproduksi luring.** Dari salinan bersih pasang lingkungan dengan `pixi install --locked` lalu jalankan `pixi run --locked reproduce-offline`. Unduhan diperlukan jika paket atau arsip yang dibutuhkan tidak tersedia secara lokal. Rangkaian ini memeriksa pengunci sumber, memainkan kembali keputusan dan penilaian, menguji fungsi secara terpisah, menyusun laporan beserta presentasi, lalu menghitung ulang biaya dan pasangan hasil dengan Python. Reproduksi log tidak menaksir ulang waktu GPU. Langkah khusus setelah instalasi dan reproduksi dapat dijalankan sebagai berikut.
+**Offline reproduction.** From a clean copy, install the environment with `pixi install --locked` then run `pixi run --locked reproduce-offline`. Downloads are needed if the required packages or archives are not available locally. This pipeline checks the source lock, replays decisions and grading, tests functions separately, builds reports and slides, then recomputes costs and result pairs in Python. Log reproduction does not re-estimate GPU time. The specific steps after installation and reproduction can be run as follows.
 
 ```powershell
 pixi run --locked node cli.mts v6 audit data/v6/lfm3.jsonl
@@ -260,9 +262,9 @@ pixi run --locked node cli.mts explain-v6 data/v6/nanbeige.jsonl js-center
 pixi run --locked python scripts/audit_v6.py
 ```
 
-Gunakan ID lain dari [rencana](../data/v6/plan.json) untuk memeriksa kegagalan. Setiap baris log adalah satu pasangan tugas dan strategi setelah baris metadata. Periksa `events` untuk melihat permintaan, jawaban, tes publik, cache dan keputusan akhir. `result` memisahkan kelulusan pengembangan, penilaian akhir, waktu dan penggunaan model. Dua entri `v6-*` dalam `data/derived/summary.json` menyimpan hasil [pemeriksaan fungsi](adr/v6-integration.md) di `integration.results`. Checksum mendeteksi perubahan terhadap arsip, tanpa menjamin identitas pembuat log.
+Use another ID from the [plan](../data/v6/plan.json) to check failures. Each log line is one task and strategy pair after the metadata line. Check `events` to see the request, answers, public tests, cache and final decision. `result` separates development pass, final grading, time and model usage. The two `v6-*` entries in `data/derived/summary.json` store the [function check](adr/v6-integration.en.md) results in `integration.results`. Checksums detect changes to the archive, without guaranteeing the identity of the log author.
 
-**Inferensi baru.** Siapkan Pi lokal dan SoL sesuai bagian 1, LFM3 sesuai bagian 6, Nanbeige sesuai bagian 7. Matikan pekerjaan GPU lain dan hindari instalasi ulang dependensi selama pengukuran. Pakai satu nama baru per percobaan di akar repo. Jalankan satu blok sampai selesai sebelum memulai blok berikutnya.
+**New inference.** Prepare local Pi and SoL as in section 1, LFM3 as in section 6, Nanbeige as in section 7. Turn off other GPU work and avoid reinstalling dependencies during measurement. Use one new name per trial in the repo root. Run one block to completion before starting the next block.
 
 ```powershell
 .local/infer/Scripts/python.exe -u live/v6.py lfm3 ulang-v6-lfm3-01
@@ -271,6 +273,6 @@ pixi run --locked node cli.mts v6 audit logs/ulang-v6-lfm3-01.jsonl
 pixi run --locked node cli.mts v6 audit logs/ulang-v6-nanbeige-01.jsonl
 ```
 
-Satu blok berisi 56 percobaan. Pesan OK menyatakan tidak ada galat eksekusi. Lihat `pass` untuk kelulusan. Kode keluar 2 mencatat satu atau lebih galat percobaan setelah replay. Pertahankan seluruh percobaan, termasuk yang gagal. Arsip tanpa checksum belum lengkap. Arsip pertama dibuat dengan `pixi run --locked node scripts/archive-v6.mts v6-lfm3-01 v6-nanbeige-01`. Perintah ini menolak penimpaan, profil di luar rencana dan checksum yang berbeda. Jangan membekukan ulang rencana atau mengarsipkan replikasi sebagai acuan.
+One block contains 56 trials. OK messages state that there are no execution errors. See `pass` for pass status. Exit code 2 records one or more trial errors after replay. Keep all trials, including failed ones. An archive without checksums is not complete. The first archive is created with `pixi run --locked node scripts/archive-v6.mts v6-lfm3-01 v6-nanbeige-01`. This command refuses overwrites, profiles outside the plan and differing checksums. Do not re-freeze the plan or archive replications as reference.
 
-**Model tambahan.** Profil Transformers lokal yang kompatibel dengan [adapter](adr/portable.md) dan batas di bagian 6 dapat diuji terpisah. Sebagai contoh, sesudah menyiapkan checkpoint dan lingkungan Qwen, jalankan `.local/infer/Scripts/python.exe -u live/v6.py qwen-coder ekstensi-qwen-01` lalu `pixi run --locked node cli.mts v6 audit logs/ekstensi-qwen-01.jsonl`. Label `extension` menjaga agar hasil ini tidak bercampur dengan dua profil utama. Model lain memerlukan profil yang mencatat versi, template, hash, tokenizer dan aturan inferensi. Format bobot, API jarak jauh dan penggunaan alat yang belum didukung memerlukan adapter serta validasi baru.
+**Additional models.** A local Transformers profile compatible with the [adapter](adr/portable.md) and the limits in section 6 can be tested separately. For example, after preparing the Qwen checkpoint and environment, run `.local/infer/Scripts/python.exe -u live/v6.py qwen-coder ekstensi-qwen-01` then `pixi run --locked node cli.mts v6 audit logs/ekstensi-qwen-01.jsonl`. The `extension` label keeps these results from mixing with the two main profiles. Other models require a profile that records the version, template, hashes, tokenizer and inference rules. Weight formats, remote APIs and tool use that are not yet supported require a new adapter and validation.

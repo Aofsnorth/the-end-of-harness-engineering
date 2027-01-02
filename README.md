@@ -17,10 +17,10 @@ Can an agent repair its own way of working at a reasonable cost? This project co
 ## How to reproduce the main results
 
 1. **What is tested?** Does choosing the local check budget separately for each profile save time and tokens per solution? V7 tests six strategies on two tasks on CPU. The V6 archive contains seven strategies on eight tasks for LFM3 and Nanbeige.
-2. **How does it relate to publication?** This is an unpublished capstone. See the [mapping of 13 V7 papers](docs/adr/v7-evidence.md), the [V6 protocol](docs/adr/v6.md) and the [research foundation](docs/RISET.md).
+2. **How does it relate to publication?** This is an unpublished capstone. See the [mapping of 13 V7 papers](docs/adr/v7-evidence.md), the [V6 protocol](docs/adr/v6.en.md) and the [research foundation](docs/RISET.md).
 3. **What is in the repository?** `src/` holds the controller and evaluator, `data/` holds plans and tasks, `metadata/` records data origin, `scripts/` runs audits, `tests/` checks regressions. The Quarto sources are in `reports/capstone.qmd` and `reports/v7.qmd`.
 
-**Report language.** All generated reports (V9, V8 GPU, V8, Dory, V7, capstone, CPU demo and full replication) use English as the default (`lang: en`). Add `--lang id` to the report or reproduction script for the Indonesian version. Indonesian templates are stored as `reports/*.id.qmd`, while the default `reports/*.qmd` templates are English. Documents in `docs/` remain in Indonesian.
+**Report language.** All generated reports (V9, V8 GPU, V8, Dory, V7, capstone, CPU demo and full replication) use English as the default (`lang: en`). Add `--lang id` to the report or reproduction script for the Indonesian version. Indonesian templates are stored as `reports/*.id.qmd`, while the default `reports/*.qmd` templates are English. Documents in `docs/` use English by default with Indonesian copies as `docs/**/*.id.md`. Checksum-locked protocol records keep their original Indonesian file and have English translations as `docs/**/*.en.md`.
 4. **What hardware and software are required?** Git, Pixi 0.87.0, Windows x64 or Linux x86_64 (glibc ≥ 2.28 for the CPU demo). The standard commands use CPU and download Qwen weights of about 1 GB, outside the package size. Prepare internet access for the first installation. No API key or global Pi is required. GPU replication requires Windows x64 and an NVIDIA GPU supporting the CUDA 12.8 runtime. See the [environment](docs/toolchain.md) and [inference](docs/LIVE.md).
 5. **How to run it?** Clone the evaluated revision into an empty folder. The following Git commands apply once that revision is available on the main branch. Match the SHA with the collection revision. For the source ZIP, verify the checksum and start from the Pixi step inside the `TEOHE` folder.
 
@@ -74,9 +74,9 @@ The policy does not select answers based on model name, task ID or answer table.
 
 Cost includes all failures and one calibration per V6 variant. NA means there is no solution. The [V6 strategy](src/v6/strategy.mts) searches for small changes in the initial code, then alternates between the worker draft and the initial code. Three tasks finish before the first request. On `py-lis`, local rules find the answer at candidate 17, so the initial budget of 16 still triggers a call that could actually be avoided. The proposed operator order was rejected in validation. The benefit of order learning has not been proven.
 
-The 112 trials use two local models through Pi without tools. Seven strategies receive the same limits. Each task tests one JavaScript expression with the location given, including when the source is Python. [Additional checks](docs/adr/v6-integration.md) test the final answer inside the original function and give the same verdict. The exact McNemar test of V6 against V4 gives p = 1.00 and 0.50. This sample does not yet support general conclusions about other models, full repository tasks or external harnesses. Additional compatible Transformers profiles receive the `extension` label.
+The 112 trials use two local models through Pi without tools. Seven strategies receive the same limits. Each task tests one JavaScript expression with the location given, including when the source is Python. [Additional checks](docs/adr/v6-integration.en.md) test the final answer inside the original function and give the same verdict. The exact McNemar test of V6 against V4 gives p = 1.00 and 0.50. This sample does not yet support general conclusions about other models, full repository tasks or external harnesses. Additional compatible Transformers profiles receive the `extension` label.
 
-See the [prompt audit and replication](docs/adr/verified-reproduction.md), [protocol](docs/adr/v6.md), [catalog and hashes](data/v6/index.json), [failure analysis](docs/STATUS.md), [demonstration guide](docs/SIDANG.md) and [how to repeat inference](docs/LIVE.md). After reproduction, trace the two examples below.
+See the [prompt audit and replication](docs/adr/verified-reproduction.md), [protocol](docs/adr/v6.en.md), [catalog and hashes](data/v6/index.json), [failure analysis](docs/STATUS.md), [demonstration guide](docs/SIDANG.md) and [how to repeat inference](docs/LIVE.md). After reproduction, trace the two examples below.
 
 ```sh
 pixi run --locked node cli.mts explain-v6 data/v6/nanbeige.jsonl py-lis
@@ -102,7 +102,7 @@ pixi run --locked node cli.mts explain-v6 data/v6/lfm3.jsonl py-root
 
 The no-model search control passes 1/12 in each block. NA means the ratio is undefined because there are zero successes. Time and tokens per success include all failed attempts. No billing or electricity measurements. V5 saves calls by checking the initial code before calling the model. In both blocks, one no-model decision is correct and one is wrong. The success-rate difference vs Pi has a two-sided exact p of 0.125 on both models. This sample does not yet prove general superiority.
 
-Run `pixi run --locked node cli.mts explain-fresh data/fresh/lfm3.jsonl snap` to view one failure. The [protocol](docs/adr/fresh.md), [measurement steps](docs/LIVE.md), [milestone 11 recap](docs/STATUS.md) and [defense materials](docs/SIDANG.md) explain the evidence and its limits. The comparison of eight CLIs and strategies below uses the earlier task family. Compare methods on the same set.
+Run `pixi run --locked node cli.mts explain-fresh data/fresh/lfm3.jsonl snap` to view one failure. The [protocol](docs/adr/fresh.en.md), [measurement steps](docs/LIVE.md), [milestone 11 recap](docs/STATUS.md) and [defense materials](docs/SIDANG.md) explain the evidence and its limits. The comparison of eight CLIs and strategies below uses the earlier task family. Compare methods on the same set.
 
 ## Results on eight configurations
 
@@ -121,11 +121,11 @@ Run `pixi run --locked node cli.mts explain-fresh data/fresh/lfm3.jsonl snap` to
 
 Pi and the four external CLIs get one call per task. The three Pi-based strategies can make up to four calls. All cost, including failed attempts, is divided by the number of passes. Model loading time is excluded. No rates or energy consumption are measured. All five errors occur at the 96-token limit. This is a text-mode test on short tasks. The ranking does not predict performance in full agent mode or frontier models.
 
-Run `pixi run node cli.mts harness audit data/supplement/cli-nanbeige.jsonl` to audit that study. See the [protocol](docs/adr/harness.md), [format analysis](docs/adr/harness-format.md), [new measurements](docs/LIVE.md) and [interpretation](docs/STATUS.md). The report provides selectable time and token charts.
+Run `pixi run node cli.mts harness audit data/supplement/cli-nanbeige.jsonl` to audit that study. See the [protocol](docs/adr/harness.en.md), [format analysis](docs/adr/harness-format.md), [new measurements](docs/LIVE.md) and [interpretation](docs/STATUS.md). The report provides selectable time and token charts.
 
 ## Nanbeige4.3-3B with direct Pi measurement
 
-In the two-block measurement using Nanbeige NF4, v4 passes 10/12, Pi 6/12 and Retry 6/12. Retry + format also passes 10/12. All additional passes come from formatting. V4 requires 9.12 seconds and 482.3 tokens per success, compared with Pi 8.05 seconds and 438.5 tokens and Retry 22.15 seconds and 1282.2 tokens. These results are specific to 12 JavaScript expression tasks. See the [design and full repetition notes](docs/adr/nanbeige.md).
+In the two-block measurement using Nanbeige NF4, v4 passes 10/12, Pi 6/12 and Retry 6/12. Retry + format also passes 10/12. All additional passes come from formatting. V4 requires 9.12 seconds and 482.3 tokens per success, compared with Pi 8.05 seconds and 438.5 tokens and Retry 22.15 seconds and 1282.2 tokens. These results are specific to 12 JavaScript expression tasks. See the [design and full repetition notes](docs/adr/nanbeige.en.md).
 
 ## Transfer test results on two local models
 
@@ -140,7 +140,7 @@ In the two-block measurement using Nanbeige NF4, v4 passes 10/12, Pi 6/12 and Re
 
 Retry requests one answer and up to three revisions based on public test results. V4 can also extract the first expression from text that fails formatting. If all attempts fail, the program tests small changes to the draft and initial code. Weights and strategy rules remain fixed during the experiment. V4 uses 172 public checks on LFM3 and 416 on Qwen. Retry uses 30 and 48. The maximum limits are the same; the actual work differs.
 
-On LFM3, formatting alone matches v4. On Qwen, no-model search solves the same two tasks as v4. The difference against Retry still has a 95% bootstrap interval that includes zero. There is not yet a basis to conclude general superiority, benefits of automatic evolution or support for all models. Read the [detailed results](docs/STATUS.md), [adapter limits](docs/adr/portable.md) and [experiment design](docs/adr/transfer.md).
+On LFM3, formatting alone matches v4. On Qwen, no-model search solves the same two tasks as v4. The difference against Retry still has a 95% bootstrap interval that includes zero. There is not yet a basis to conclude general superiority, benefits of automatic evolution or support for all models. Read the [detailed results](docs/STATUS.md), [adapter limits](docs/adr/portable.md) and [experiment design](docs/adr/transfer.en.md).
 
 To show the origin of the additional successes during the defense, run the two examples below after reproduction.
 
@@ -161,7 +161,7 @@ pixi run node cli.mts explain-transfer data/raw/transfer-qwen-coder.jsonl matrix
 
 Pi here uses one call without tools. The LFM3-1.7B BF16 model and initial prompt are the same across all paths. TEOHE exceeds Pi in the number of tasks passed in the sample, with more time and tokens per success. One win, eleven ties and no losses do not yet prove general superiority. Ten ties occur because both methods fail.
 
-After installation, run `pixi run node cli.mts compare data/raw/confirm-lfm3.jsonl` to repeat the check and display each pair. Read the [protocol](docs/adr/confirmation.md) and [task limitations](docs/adr/confirmation-tasks.md). v3 is a strategy name in release 0.2.0. The model weights remain the same.
+After installation, run `pixi run node cli.mts compare data/raw/confirm-lfm3.jsonl` to repeat the check and display each pair. Read the [protocol](docs/adr/confirmation.en.md) and [task limitations](docs/adr/confirmation-tasks.md). v3 is a strategy name in release 0.2.0. The model weights remain the same.
 
 ## Pilot findings
 
@@ -212,7 +212,7 @@ Only adaptive strategies pass through the change step. The worker receives the d
 | [Strategies](src/strategies.mts), [evolution](src/evolution/), [teams](src/teams/) | Definitions of baselines, cost and learning mechanisms |
 | [Controller](src/controller.mts) and [evaluator](src/evaluator.mts) | Reservation, replay, public and private tests |
 | [Adaptive strategies](src/adaptive.mts), [confirmation](src/confirmation/) and [locked plan](data/confirmation-plan.json) | Pi, conditional revision, TEOHE v3, cost and paired comparison |
-| [Transfer](src/transfer/), [adapter](docs/adr/portable.md) and [v4 protocol](docs/adr/transfer.md) | Comparison with Retry, formatting and no-model search on two profiles |
+| [Transfer](src/transfer/), [adapter](docs/adr/portable.md) and [v4 protocol](docs/adr/transfer.en.md) | Comparison with Retry, formatting and no-model search on two profiles |
 | [Catalog](data/index.json), [raw data manifest](metadata/raw-sha256.json) | Selection of complete trials and checksums. New results in `logs/` are not automatically included |
 | `data/derived/` | Summaries, main trial CSVs, Quarto materials and result hashes |
 | [Learning](docs/learning.md) and [defense practice](docs/SIDANG.md) | B3, B4, C3 and questions to explain yourself |
@@ -220,7 +220,7 @@ Only adaptive strategies pass through the change step. The worker receives the d
 
 ## Validation
 
-The `TEOHE-0.2.0-v7-submission.zip` package contains reproduction materials, analysis output, reports and presentation. After extraction, open `TEOHE/reports/v7.html` and `TEOHE/reports/capstone.html`. The `TEOHE-0.2.0-v7-source.zip` package contains only reproduction materials. Both exclude weights and new logs. See [how to build and verify packages](docs/V7.md#paket).
+The `TEOHE-0.2.0-v7-submission.zip` package contains reproduction materials, analysis output, reports and presentation. After extraction, open `TEOHE/reports/v7.html` and `TEOHE/reports/capstone.html`. The `TEOHE-0.2.0-v7-source.zip` package contains only reproduction materials. Both exclude weights and new logs. See [how to build and verify packages](docs/V7.md#package).
 
 `pixi run check` runs strict type checks, formatting, lint and tests. `pixi run demo` is a simulation. `pixi run smoke` and `pixi run integration` require Pi and extensions, but use synthetic HTTP. See the [test of four SoL-Pi mechanisms](docs/adr/sol-components.md) and [unofficial QuixBugs port](docs/adr/quix.md).
 

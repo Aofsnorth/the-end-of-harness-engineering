@@ -1,23 +1,25 @@
-# Menukar model tanpa mengubah strategi
+# Swapping models without changing the strategy
 
-**Keputusan 30 Desember 2026.** Pisahkan kebijakan perbaikan dari pemuatan bobot. Eksperimen terdahulu mengikat identitas LFM3 agar arsip awal tetap dapat diperiksa. Untuk menguji transfer, pertahankan jalur itu dan tambahkan adapter teks dengan identitas yang ditentukan peneliti sebelum inferensi.
+English · [Bahasa Indonesia](portable.id.md)
 
-## Alur satu permintaan
+**Decision 30 December 2026.** Separate the repair policy from weight loading. Earlier experiments bound the LFM3 identity so that the initial archive remains verifiable. To test transfer, keep that path and add a text adapter with an identity determined by the researcher before inference.
 
-1. [Strategi](../../src/transfer/strategies.mts) meminta jawaban melalui fungsi penyedia. Ia hanya melihat tugas, jawaban, anggaran dan pemeriksaan publik. Pemilihan operasi edit tidak memakai nama model maupun ID soal.
-2. [Adapter](../../src/portable/adapter.mts) meminta Pi mengirim pesan sistem dan pengguna. Ia memeriksa model, isi prompt pengguna dan ketiadaan alat. Lokasi direktori kerja diseragamkan. Setiap panggilan hanya menerima satu permintaan Pi di loopback.
-3. [Runtime](../../live/portable_runtime.py) memakai tokenizer dan template percakapan asli masing-masing model. Ia membaca berkas lokal yang cocok dengan daftar SHA-256 profil, menolak kode kustom jarak jauh dan memuat bobot safetensors dengan Transformers. Pemeriksaan identitas LFM3 lama mencegah bobot yang dikenal diberi nama lain.
-4. Adapter memeriksa konsistensi teks Pi, hasil server, token keluaran dan metadata sebelum jawaban digunakan. Peneliti dapat membandingkan teks prompt sesudah template diterapkan di dalam satu model. Jumlah token dari dua tokenizer berbeda tidak langsung sebanding.
-5. [Replay](../../src/transfer/study.mts) menjalankan ulang keputusan atas respons yang dicatat. Ia memeriksa urutan, identitas, batas pemakaian, dan penilaian jawaban akhir. Waktu perangkat dan respons GPU tetap merupakan pengukuran asal. Checksum hanya mendeteksi perubahan relatif terhadap acuan yang dipercaya.
+## Flow of a single request
 
-## Dasar dan batas keputusan
+1. The [strategy](../../src/transfer/strategies.mts) requests an answer through a provider function. It only sees the task, the answer, the budget and the public checks. The choice of edit operation uses neither the model name nor the task ID.
+2. The [adapter](../../src/portable/adapter.mts) asks Pi to send a system message and a user message. It checks the model, the user prompt content and the absence of tools. The working directory location is normalized. Each call accepts only one Pi request on loopback.
+3. The [runtime](../../live/portable_runtime.py) uses each model's own tokenizer and conversation template. It reads local files that match the profile's SHA-256 list, rejects remote custom code and loads safetensors weights with Transformers. The old LFM3 identity check prevents known weights from being given another name.
+4. The adapter checks the consistency of the Pi text, the server result, the output tokens and the metadata before the answer is used. The researcher can compare prompt text after the template is applied within one model. Token counts from two different tokenizers are not directly comparable.
+5. [Replay](../../src/transfer/study.mts) reruns the decisions on recorded responses. It checks the order, identity, usage limits and final answer grading. Device time and GPU responses remain the original measurements. Checksums only detect changes relative to a trusted reference.
 
-[Pairing Matters](https://arxiv.org/abs/2610.32131) memotivasi pemeriksaan interaksi model dengan strategi. Pemisahan keputusan yang bisa berubah mengikuti [Parnas, 1972](https://doi.org/10.1145/361598.361623). Batas penyedia memungkinkan penggantian tokenizer dan arsitektur tanpa menyalin logika retry. Biayanya berupa dua lapis validasi dan protokol yang sengaja sempit. Jalur lama tetap bisa dipakai untuk mereproduksi perbandingan v3.
+## Basis and limits of the decision
 
-Profil mengunci [LFM3](https://huggingface.co/LiquidAI/LFM3-1.7B) serta [Qwen Coder](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct). Qwen menjadi pemeriksaan tambahan dengan model lebih kecil dan keluarga berbeda. [Nanbeige INT4](https://huggingface.co/Nanbeige/Nanbeige4.3-3B-INT4) memerlukan dukungan kuantisasi tersendiri dan belum diukur. Tidak ada klaim portabilitas untuk seluruh model.
+[Pairing Matters](https://arxiv.org/abs/2610.32131) motivates checking the interaction between model and strategy. Separating decisions that can change follows [Parnas, 1972](https://doi.org/10.1145/361598.361623). The provider boundary allows the tokenizer and architecture to be replaced without copying retry logic. The cost is two layers of validation and an intentionally narrow protocol. The old path remains usable for reproducing the v3 comparison.
 
-Jalur ini memerlukan decoder kausal yang dikenali Transformers terpasang, bobot tanpa kuantisasi, tokenizer serta template yang menerima dua peran, konteks minimal 4096, EOS dan GPU CUDA dengan ruang BF16 memadai. Mode greedy meminta thinking dimatikan. Respons atas parameter tersebut ditentukan oleh template masing-masing. Probe hanya menguji adanya teks. Layanan ini belum menguji akses alat, pengeditan repositori umum atau backend lain.
+The profiles pin [LFM3](https://huggingface.co/LiquidAI/LFM3-1.7B) and [Qwen Coder](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct). Qwen serves as an additional check with a smaller model from a different family. [Nanbeige INT4](https://huggingface.co/Nanbeige/Nanbeige4.3-3B-INT4) requires separate quantization support and has not been measured. There is no portability claim for all models.
 
-## Memeriksa dan memperluas
+This path requires a causal decoder recognized by the installed Transformers, unquantized weights, a tokenizer and template that accept two roles, a minimum context of 4096, EOS and a CUDA GPU with sufficient BF16 space. Greedy mode asks for thinking to be disabled. The response to that parameter is determined by each template. The probe only tests for the presence of text. This service has not yet tested tool access, general repository editing or other backends.
 
-Jalankan `pixi run check` untuk kontrak Python, validasi adapter, uji strategi dan replay arsip. Tes respons sintetis hanya memeriksa kontrak. Ikuti [panduan live](../LIVE.md) untuk pengukuran GPU baru. Simpan profil tambahan di berkas terpisah. Jika model atau template tidak cocok, hentikan pengujian profil itu, simpan catatan kegagalan dan kembangkan kontrak terpisah dengan pengujian baru. Jangan mengganti profil atau rekaman dalam studi yang sudah dikunci.
+## Checking and extending
+
+Run `pixi run check` for the Python contract, adapter validation, strategy tests and archive replay. Synthetic-response tests only check the contract. Follow the [live guide](../LIVE.md) for new GPU measurements. Store additional profiles in separate files. If a model or template does not match, stop testing that profile, keep failure notes and develop a separate contract with new tests. Do not replace profiles or records in a study that has been frozen.

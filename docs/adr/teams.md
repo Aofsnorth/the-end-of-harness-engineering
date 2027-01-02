@@ -1,70 +1,72 @@
-# Delegasi, pemilihan tim dan ingatan lintas tugas
+# Delegation, team selection and cross-task memory
 
-Keputusan TEOHE 0.2.0, 29 Desember 2026. Modul ini menguji C3 dan B4 pada tugas perbaikan satu ekspresi JavaScript. Kode, tes dan batas eksperimen dirinci di bawah. Hasil studi yang dikutip milik penulis masing-masing.
+English · [Bahasa Indonesia](teams.id.md)
 
-## Kapan tambahan anggota tim berguna?
+TEOHE 0.2.0 decision, 29 December 2026. This module tests C3 and B4 on single JavaScript expression repair tasks. The code, tests and experiment limits are detailed below. The cited study results belong to their respective authors.
 
-Misalkan satu worker salah menangani stok negatif. Seorang perencana dapat mengingatkan batas bawah sebelum worker menulis kode. Seorang reviewer dapat menemukan kasus yang sama sesudahnya. Menjalankan keduanya menambah waktu dan token. Untuk membedakan penyebab perbaikan, kita perlu menguji tiap tahap secara terpisah pada tugas dan batas tim yang sama.
+## When is an additional team member useful?
 
-| Strategi | Alur | Panggilan model jika semua tahap lulus langsung |
+Suppose one worker mishandles negative stock. A planner can remind it of the lower bound before the worker writes code. A reviewer can find the same case afterwards. Running both adds time and tokens. To distinguish the causes of a repair, we need to test each stage separately on the same task and team limit.
+
+| Strategy | Flow | Model calls if all stages pass immediately |
 |---|---|---:|
-| `solo` | Seorang worker menjawab | 1 |
-| `planning` | Dua perencana bekerja paralel, worker menyatukan rencana | 3 |
-| `independent` | Dua worker menghasilkan usulan sendiri. Urutan tetap memecahkan seri setelah uji pengembangan | 2 |
-| `targeted` | Worker, reviewer independen, tes pengembangan. Debugger boleh merevisi sekali bila ada temuan dan anggaran tersedia | 2 |
-| `council` | Peneliti, mentor, koordinator, worker, integrator dan tiga putaran pemeriksaan | 12 |
+| `solo` | One worker answers | 1 |
+| `planning` | Two planners work in parallel, the worker merges the plans | 3 |
+| `independent` | Two workers produce their own proposals. Fixed order breaks ties after development tests | 2 |
+| `targeted` | Worker, independent reviewer, development tests. The debugger may revise once if there are findings and budget is available | 2 |
+| `council` | Researcher, mentor, coordinator, worker, integrator and three check rounds | 12 |
 
-Angka ini berasal dari struktur alur di [delegation.mts](../../src/teams/delegation.mts) dan [council.mts](../../src/teams/council.mts). Ini hitungan desain. Waktu, token, energi dan tingkat keberhasilan memerlukan pengukuran tersendiri. Bila revisi `targeted` merusak kandidat yang semula lolos uji pengembangan, kandidat awal dipakai kembali.
+These numbers come from the flow structure in [delegation.mts](../../src/teams/delegation.mts) and [council.mts](../../src/teams/council.mts). This is a design count. Time, tokens, energy and success rate require separate measurement. If the `targeted` revision breaks a candidate that previously passed the development tests, the original candidate is used again.
 
-### Council milik pemilik proyek
+### The project owner's Council
 
-1. Dua peneliti membaca salinan referensi yang sama secara paralel tanpa jaringan. Koordinator hanya menerima ringkasan. Tiga mentor memeriksa logika, batas sintaks dan rencana validasi secara paralel sebelum koordinator merangkumnya.
-2. Worker implementasi dan analis kasus batas bekerja paralel. Integrator menunggu keduanya lalu mengusulkan satu ekspresi.
-3. Reviewer menerima tugas dan kandidat dalam konteks baru. Hanya respons `CLEAN` dengan tanda titik atau tanda seru opsional yang menandakan persetujuan. Tester berupa pemeriksa deterministik `ctx.check` menjalankan kasus pengembangan bila reviewer menyetujui. Penilaian privat tetap di luar alur.
-4. Setiap temuan mengembalikan hitungan bersih ke nol. Debugger menerima masalah, memperbaiki usulan, lalu reviewer memeriksa kembali. `council.round` menyimpan temuan dan hitungan. `council.stop` membedakan tiga putaran bersih dari habisnya anggaran di dalam siklus. Kegagalan provider atau reservasi diteruskan ke pengendali.
+1. Two researchers read the same reference copy in parallel without network. The coordinator only receives summaries. Three mentors check logic, syntax limits and the validation plan in parallel before the coordinator summarizes them.
+2. The implementation worker and the boundary-case analyst work in parallel. The integrator waits for both and then proposes one expression.
+3. The reviewer receives the task and candidate in a new context. Only a `CLEAN` response with an optional period or exclamation mark indicates approval. The tester, a deterministic `ctx.check` checker, runs the development cases if the reviewer approves. Private grading stays outside the flow.
+4. Every finding resets the clean count to zero. The debugger receives the problem, repairs the proposal, and then the reviewer checks again. `council.round` stores findings and counts. `council.stop` distinguishes three clean rounds from budget exhaustion within a cycle. Provider or reservation failures are propagated to the controller.
 
-`Promise.allSettled` menunggu semua pekerjaan yang sudah dimulai, termasuk saat salah satu gagal. Pengendali tetap memegang reservasi sumber daya. Paralelisme di sini berarti tugas tidak saling menunggu secara logis. Server GPU dengan satu slot tetap dapat memprosesnya bergiliran. Reviewer berbobot sama dengan decoding deterministik mungkin mengulangi opini yang sama. Tiga persetujuan tidak membuktikan kebenaran umum.
+`Promise.allSettled` waits for all work that has started, including when one fails. The controller still holds the resource reservations. Parallelism here means tasks do not logically wait for each other. A GPU server with one slot may still process them in turn. A reviewer with the same weights and deterministic decoding may repeat the same opinion. Three approvals do not prove general correctness.
 
-## C3 dengan data pengembangan
+## C3 with development data
 
-[router.mts](../../src/teams/router.mts) menyediakan kontrol `rule` yang memilih verifikasi terarah jika tersedia tiga panggilan, lalu memakai solo untuk anggaran lebih kecil. Pilihan terlatih diperoleh melalui `learned(trainRouter(samples))`. Setiap sampel berasal dari hasil pengembangan yang diukur dengan model, konfigurasi dan anggaran yang dikendalikan pemanggil.
+[router.mts](../../src/teams/router.mts) provides a `rule` control that chooses targeted verification when three calls are available, then uses solo for a smaller budget. The learned choice is obtained through `learned(trainRouter(samples))`. Each sample comes from development results measured with the model, configuration and budget controlled by the caller.
 
-Untuk setiap pasangan keluarga tugas dan mode, estimasi peluang lulus adalah `(1 + sukses) / (2 + percobaan)`. Dua pengamatan awal semu ini meredam pengaruh satu kemenangan. Nilai mode mengurangi peluang itu sebesar `0,2 × rata-rata(panggilan / batas)`. Koefisien 0,2 merupakan pilihan desain lokal yang harus dibekukan sebelum evaluasi. Penggunaan panggilan sebagai proksi biaya dapat menyesatkan jika konteks tiap peran berbeda panjang. Pisahkan pengukuran token, detik dan rupiah saat melaporkan.
+For each task-family and mode pair, the estimated pass probability is `(1 + successes) / (2 + attempts)`. These two pseudo initial observations dampen the effect of a single win. The mode value reduces that probability by `0.2 × mean(calls / limit)`. The 0.2 coefficient is a local design choice that must be frozen before evaluation. Using calls as a cost proxy can mislead if each role's context has a different length. Separate token, second and rupiah measurements when reporting.
 
-Pencarian MCTS memakai PUCT dengan konstanta 2,5 dan 64 simulasi. Akar memilih solo atau delegasi. Cabang delegasi memilih perencanaan, implementasi independen, verifikasi atau Council. Peluang empiris menentukan prior, dengan prior delegasi berasal dari peluang terbaik di kelompoknya. Nilai terukur yang diringkas di atas dievaluasi pada daun. Kunjungan terbanyak memilih jalur. Hanya alur terpilih yang memanggil model. `team.search` merekam asal bukti, kunjungan dan mode. Keluarga baru memakai data gabungan. Tanpa bukti memadai untuk alur apa pun, pilih solo bila tersedia.
+MCTS search uses PUCT with a constant of 2.5 and 64 simulations. The root chooses solo or delegation. The delegation branch chooses planning, independent implementation, verification or Council. Empirical probabilities set the prior, with the delegation prior coming from the best probability in its group. The measured values summarized above are evaluated at the leaves. The most visits select the path. Only the selected flow calls the model. `team.search` records the evidence origin, visits and mode. A new family uses pooled data. Without sufficient evidence for any flow, choose solo if available.
 
-Protokol perbandingan mengunci snapshot, model, effort dan batas total, mengacak urutan antarstrategi, lalu memasangkan hasil per tugas dengan kontrol `rule`. Masukkan waktu komputasi pencarian dan biaya pembentukan sampel ke biaya keseluruhan. Tes memeriksa jalur keputusan. Keunggulan atas kontrol masih hipotesis. Pohon kecil juga memungkinkan pembanding sederhana berupa pemilihan nilai maksimum langsung.
+The comparison protocol locks the snapshot, model, effort and total limit, randomizes strategy order, then pairs per-task results with the `rule` control. Include search computation time and sample formation cost in total cost. Tests check the decision paths. Superiority over the control is still a hypothesis. The small tree also allows a simple baseline that directly selects the maximum value.
 
-## B4 dengan pemeriksaan regresi
+## B4 with regression checks
 
-[continual.mts](../../src/teams/continual.mts) memisahkan empat kelompok identitas pada setiap tahap. `runContinual(stages, strategies, evaluate, options)` meminta pemanggil menyediakan konteks baru, catatan biaya dan penegakan anggaran untuk setiap eksekusi.
+[continual.mts](../../src/teams/continual.mts) separates four identity groups at each stage. `runContinual(stages, strategies, evaluate, options)` asks the caller to provide a new context, cost accounting and budget enforcement for each execution.
 
-1. Nilai percobaan pertama untuk `development` menggunakan kebijakan aktif. Setelah itu uji mode lain dan susun kandidat dari memori lama ditambah pengalaman tersebut.
-2. Jalankan kembali induk dan kandidat pada `validation` serta `anchor` dari tahap sebelumnya. Terima bila semua hasil terkait valid, pilihan benar-benar berubah pada validasi, setidaknya satu kasus tambahan berhasil dan kehilangan kasus jangkar berada dalam batas `maxLoss` bawaan nol. Jika gagal, rujukan router lama tetap aktif. Pengalaman yang ditolak tetap tercatat di riwayat.
-3. Jalankan `probe` untuk semua tahap yang sudah dilalui. Hasilnya hanya masuk laporan. Besarnya lupa dihitung dari rata-rata selisih skor terbaik dan skor terkini untuk setiap tahap lama pada skala 0–1. Satu tahap menghasilkan `null`. Ulangi urutan berbeda dengan state baru agar efek urutan terlihat.
+1. The first trial value for `development` uses the active policy. After that, test other modes and form a candidate from the old memory plus that experience.
+2. Rerun the parent and the candidate on `validation` and the `anchor` cases from previous stages. Accept if all related results are valid, the choice actually changes on validation, at least one additional case succeeds and the loss of anchor cases is within the default `maxLoss` of zero. If it fails, the old router reference stays active. Rejected experience is still recorded in the history.
+3. Run `probe` for all stages already passed. The results only go into the report. The amount of forgetting is computed from the mean difference between the best score and the current score for each old stage on a 0–1 scale. One stage yields `null`. Repeat a different order with new state so that the order effect is visible.
 
-Tes akhir tidak diterima sebagai sumber pembelajaran. Identitas harus unik sepanjang aliran. Router menolak tugas dengan ID yang sudah ada dalam memori pelatihan. Pemilik dataset tetap perlu mengaudit pemisahan keluarga atau repositori dan kesamaan isi antarkasus. Pemeriksaan label tidak mengautentikasi asal data. Snapshot hasil dapat disimpan sebagai JSON oleh pengendali, lalu peta kemampuan dibangun ulang dengan `trainRouter(snapshot.memory)`. Perubahan sesi membutuhkan penyimpanan eksplisit.
+Final tests are not accepted as a learning source. Identities must be unique throughout the stream. The router rejects tasks with IDs already in the training memory. Dataset owners still need to audit family or repository separation and content similarity between cases. Label checks do not authenticate data origin. The result snapshot can be saved as JSON by the controller, then the capability map is rebuilt with `trainRouter(snapshot.memory)`. Session changes require explicit storage.
 
-## Bukti primer dan batas adopsi
+## Primary evidence and adoption limits
 
-| Naskah yang dibaca | Implikasi dan keterbatasan |
+| Manuscript read | Implications and limitations |
 |---|---|
-| [Samway dkk., Teams v1, §§2–7 dan C.13](https://arxiv.org/html/2610.17471v1) | Penulis menemukan nilai tinggi pada perencanaan di ProgramBench dan implementasi di Commit0-Lite. Budget antarkonfigurasi mereka berbeda. TEOHE memakai kontrol plafon total yang sama dan memisahkan P/I/V pada satu ekspresi. Council berasal dari spesifikasi pemilik. |
-| [Sagar dkk., SHIFT v1, §3 dan lampiran A–B](https://arxiv.org/html/2610.04137v1) | Penulis mengoptimalkan graf memakai policy dan value dengan LoRA dan data eksekusi. TEOHE mengadaptasi PUCT pada pohon kecil dengan estimasi tabular. Pelatihan LoRA, pembentukan graf bebas, variasi jumlah worker dan optimasi alat masih terbuka. Greedy terlatih mendekati akurasi pencarian pada studi asli. |
-| [Zhao dkk., Pairing Matters v1, §§II–VI](https://arxiv.org/pdf/2610.32131v1) | Enam harness dan tiga model pada 100 kasus SWE-bench Verified memperlihatkan perubahan peringkat antarmodel. Satu percobaan per sel dan batas tambahan yang berbeda membatasi inferensi. Catat seluruh panggilan termasuk kegagalan serta bandingkan per pasangan model dan harness. Matriks pemilik lebih kecil. |
-| [Krentsel dkk., Exo v1, §§3–5 dan lampiran A](https://arxiv.org/pdf/2611.00463v1) | Simpan keputusan dan pisahkan otoritas pengendali dari kebijakan. Akses revisi memberi manfaat terbatas pada percobaan model kecil penulis. Perbaikan satu jawaban oleh debugger tidak mengubah sumber harness. Modul tim membatasi revisi persisten pada konfigurasi router. |
-| [Kang dkk., HCL v2, §3, lampiran B–C, persamaan 11](https://arxiv.org/html/2608.19013v2) | TEOHE mempertahankan antarmuka tugas tetap, memori hasil, peta kemampuan dan pemilihan mode. Satu kandidat per tahap diuji terhadap jangkar yang ditentukan sebelumnya. Penulis juga mengubah prompt dan keahlian serta memilih jangkar dengan model. Menjaga semua jangkar masih memungkinkan kehilangan kemampuan pada probe. |
+| [Samway et al., Teams v1, §§2–7 and C.13](https://arxiv.org/html/2610.17471v1) | The authors found high value in planning on ProgramBench and implementation on Commit0-Lite. Their budgets differ across configurations. TEOHE uses the same total-cap control and separates P/I/V on one expression. Council comes from the owner's specification. |
+| [Sagar et al., SHIFT v1, §3 and appendices A–B](https://arxiv.org/html/2610.04137v1) | The authors optimize graphs using a policy and value with LoRA and execution data. TEOHE adapts PUCT to a small tree with tabular estimates. LoRA training, free graph construction, worker-count variation and tool optimization remain open. Learned greedy approaches the search accuracy in the original study. |
+| [Zhao et al., Pairing Matters v1, §§II–VI](https://arxiv.org/pdf/2610.32131v1) | Six harnesses and three models on 100 SWE-bench Verified cases show ranking changes between models. One trial per cell and different additional limits constrain inference. Record all calls including failures and compare per model-harness pair. The owner's matrix is smaller. |
+| [Krentsel et al., Exo v1, §§3–5 and appendix A](https://arxiv.org/pdf/2611.00463v1) | Save decisions and separate controller authority from policy. Revision access gives limited benefit in the authors' small-model trials. A debugger repairing one answer does not change the harness source. The team module limits persistent revision to the router configuration. |
+| [Kang et al., HCL v2, §3, appendices B–C, equation 11](https://arxiv.org/html/2608.19013v2) | TEOHE keeps a fixed task interface, result memory, capability map and mode selection. One candidate per stage is tested against pre-specified anchors. The authors also change prompts and skills and select anchors with a model. Keeping all anchors still allows ability loss on probes. |
 
-Naskah Teams, SHIFT dan Exo memakai [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pairing Matters dan HCL memakai [lisensi distribusi arXiv](https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html). Referensi kode yang diperiksa adalah [Exo c5c1963](https://github.com/exoharness/exo/tree/c5c1963a3445417e64938c139da88edd9154075d) dengan MIT, [HCL 692abf1](https://github.com/RL-MIND/Harness-Continual-Learning/tree/692abf122fb2bbdb52ec717c852b78819bcae537) dengan MIT untuk inti, serta [Pairing Matters 622a109](https://github.com/lisazhao-gz/pairing-matters/blob/622a1098e001e0e66322da192222ee3321e03e42/LICENSE) dengan MIT untuk skrip dan CC BY 4.0 untuk data yang berada dalam hak penulis. Kode dan dataset pihak ketiga mengikuti lisensi masing-masing. Implementasi TEOHE ditulis terpisah dari repositori tersebut.
+The Teams, SHIFT and Exo manuscripts use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pairing Matters and HCL use the [arXiv distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html). The code references checked are [Exo c5c1963](https://github.com/exoharness/exo/tree/c5c1963a3445417e64938c139da88edd9154075d) under MIT, [HCL 692abf1](https://github.com/RL-MIND/Harness-Continual-Learning/tree/692abf122fb2bbdb52ec717c852b78819bcae537) under MIT for the core, and [Pairing Matters 622a109](https://github.com/lisazhao-gz/pairing-matters/blob/622a1098e001e0e66322da192222ee3321e03e42/LICENSE) under MIT for scripts and CC BY 4.0 for data within the authors' rights. Third-party code and datasets follow their respective licenses. The TEOHE implementation is written separately from those repositories.
 
-## Bukti dan cara membatalkan
+## Evidence and how to cancel
 
-Setelah `pixi install --locked` dan `pixi run deps`, jalankan perintah berikut dari akar proyek.
+After `pixi install --locked` and `pixi run deps`, run the following command from the project root.
 
 ```powershell
 pixi run node --test "tests/teams*.test.mts"
 ```
 
-Pada 29 Desember 2026, 13 tes lulus pada Node Pixi di Windows. [Tes orkestrasi](../../tests/teams.test.mts) memakai jawaban sintetis, termasuk satu integrasi dengan eksekusi QuickJS sungguhan. Uji `stock` membuktikan ekspresi awal gagal, kesalahan sampai ke debugger dan perbaikan lulus tiga kali. [Tes berurutan](../../tests/teams-continual.test.mts) memeriksa urutan, isolasi, pembatalan, pembukuan dan lupa pada skenario sintetis. Bukti ini belum mengukur performa AI. Perbandingan bermodel pada data lintas keluarga dan replikasi studi penulis masih diperlukan.
+On 29 December 2026, 13 tests passed on Pixi's Node on Windows. The [orchestration test](../../tests/teams.test.mts) uses synthetic answers, including one integration with real QuickJS execution. The `stock` test proves that the initial expression fails, the error reaches the debugger and the repair passes three times. The [sequential tests](../../tests/teams-continual.test.mts) check order, isolation, cancellation, accounting and forgetting on synthetic scenarios. This evidence does not yet measure AI performance. Model-backed comparisons on cross-family data and replication of the authors' studies are still needed.
 
-Jika biaya tim melewati plafon, pencatatan tidak lengkap atau ada indikasi kebocoran, hentikan penggunaan snapshot, simpan jejak, lalu jalankan ulang kontrol solo atau router lama dari kondisi bersih. Latihan sidang yang bisa dicoba ialah membandingkan dua pemanggilan dengan `maxLoss` nol dan satu pada tes B4. Jelaskan mengapa perbaikan satu kasus baru dapat mengorbankan kasus lama.
+If team cost exceeds the cap, accounting is incomplete or there is any indication of leakage, stop using the snapshot, save the trace, then rerun the solo control or the old router from a clean state. A defense exercise to try is comparing two calls with `maxLoss` of zero and one on the B4 tests. Explain why fixing one new case can sacrifice an old case.

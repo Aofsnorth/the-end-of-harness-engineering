@@ -1,0 +1,82 @@
+# Peta bukti riset TEOHE 0.2.0
+
+[English](RISET.md) · Bahasa Indonesia
+
+**Pertanyaan utama.** Pada satu model dan effort, apakah agen dapat memilih perubahan harness yang meningkatkan tingkat penyelesaian tugas baru dengan waktu dan biaya total lebih rendah setelah memperhitungkan biaya pembelajaran?
+
+Satu **harness** adalah aturan di sekitar model, misalnya isi prompt, alat yang diberikan, kesempatan memperbaiki jawaban, dan pihak yang memeriksa hasil. **Evolver** mengubah aturan yang dipakai pekerja. **Meta-evolver** mengubah aturan pemilihan perubahan itu. Tes privat tetap di luar semua peran. Implementasi berikut mengadaptasi penelitian primer, dengan versi makalah yang diperiksa pada 29 Desember 2026. Tautan mengarah ke naskah, bukan salinan kode penulis. Ketigabelas naskah berstatus prapublikasi arXiv dalam pemetaan ini. Tidak ada klaim replikasi penuh.
+
+| Sumber dan bagian metode | Keputusan yang diuji | Bukti lokal dan batas replikasi |
+|---|---|---|
+| [SylphAI v3](https://arxiv.org/html/2604.21003v3) §2–4 | Loop internal pekerja, diagnosis dan usulan. Loop luar memilih blueprint pada tugas latih. | `sylph`, `src/evolution/{adapt,predeploy}.mts`, `tests/evolution.test.mts`. Inner loop satu langkah, pencarian luar terbatas. Penulis belum memberikan hasil empiris acuan. |
+| [Meta-Harness v1](https://arxiv.org/html/2603.28052v1) §3–5 | Usulan perubahan berdasarkan jejak, kode dan evaluasi yang ditelusuri dari arsip. | `metaHarness`, `archive.mts`. Arsip kecil lokal dan akses selektif. Belum diuji ulang pada Terminal-Bench. |
+| [SoL-Pi v1](https://arxiv.org/html/2609.20519v1) §3–4 | Pisahkan fusion, compact, pack dan reducer beserta kegagalan dan jalur pemulihannya. | `tests/sol-components.mts` memicu implementasi resmi pada event sintetis. Live hanya ObservationPack yang ditawarkan. Tidak ada inferensi reducer pada pilot. |
+| [HarnessTax v1](https://arxiv.org/html/2612.05657v1) §3–5 dan App. C | Hitung skema alat, instruksi, riwayat dan hasil model di semua peran. | `live/runtime.py`, `statistics.mts`. Skema dihitung lewat selisih token. Tiap giliran mempunyai konteks baru. Biaya ulang bukti dalam prompt belum diurai per segmen. |
+| [ParetoSaddler v1](https://arxiv.org/html/2611.02079v1) §4 persamaan 6–9 | Sampel ulang hasil per tugas dengan bobot Dirichlet independen per varian dan bobot bersama untuk kualitas dan biaya dalam satu run. | `pareto`, `screen`, `cheapest`. Uji sintetis. Mengganti sumbu biaya dengan waktu, menahan regresi, ambang eksplorasi bukan ambang rilis. |
+| [Harness Learning v1](https://arxiv.org/html/2609.35738v1) §4–5 | Latih parameter pengusul secara terpisah, bekukan solver. | `learn live NAME rl`, `proposer.mts`, tes learning. REINFORCE tabular kecil dengan baseline induk. Belum GRPO sebuah LLM atau cakupan data penelitian asal. |
+| [SHIFT v1](https://arxiv.org/html/2610.04137v1) §3 dan App. A | Pelajari nilai dan prior, cari topologi melalui PUCT, bandingkan aturan. | `router.mts`, `rule`, `learn live NAME router-full`. Pohon dua tingkat dengan estimasi empiris. Belum jaringan LoRA atau sintesis graf bebas. |
+| [Teams v1](https://arxiv.org/html/2610.17471v1) §2–7 | Pisahkan delegasi perencanaan, implementasi dan verifikasi. | `planning`, `independent`, `targeted`, `council`, tes teams. Batas seluruh tim sama, satu GPU melayani panggilan berurutan. |
+| [Pairing Matters v1](https://arxiv.org/pdf/2610.32131v1) §II–VI | Model dan harness dapat berinteraksi. Pertahankan pasangan yang gagal dan laporkan biaya per sukses. | Arsip dan keluaran analisis mengikat revisi per model. Baru satu baris model. Interaksi belum teridentifikasi. |
+| [Exo v1](https://arxiv.org/html/2611.00463v1) §3.2–5 | Izinkan perubahan kebijakan saat tugas berjalan dengan kendali luar tetap. | `edit`, `policy-edit.mts`, `tests/controller.test.mts`. Model hanya dapat menulis ekspresi fungsi pemilihan prompt. Tidak ada shell atau edit repositori utama. |
+| [Harness Continual Learning v2](https://arxiv.org/html/2608.19013v2) §3 dan App. B–C | Simpan pengalaman, evaluasi saat pertama bertemu tugas, cek kehilangan kemampuan lama. | `learn live NAME b4` dan `b4-reverse`, tes continual. Memori dan profil diserialisasi dalam jurnal. Hanya dua keluarga soal mini. |
+| [Hierarchical Self-Improvement v1](https://arxiv.org/html/2608.08466v1) §3–4 | Pisahkan perubahan program pekerja, strategi evolver dan validasi luar. | `learn live NAME b3`, `predeploy.mts`. Hanya satu pencarian bertingkat dengan model tetap. Hasil paper pada effort berbeda tidak dipakai sebagai target. |
+| [BATS v2](https://arxiv.org/html/2511.17006v2) §3–5 | Pisahkan penegakan kuota dari pemberian informasi kuota kepada model. | `aware` dan `hidden`, `budget.mts`. Sisa waktu, token, panggilan dan pekerja aktif dapat dilihat. Belum pencarian web atau replanning penuh. |
+
+## Protokol sebelum evaluasi akhir
+
+Seluruh pengukuran sekarang berada di jalur **pengembangan**. Tugas akhir tidak dipilih lewat skor pilot. Pengukuran final baru layak setelah pembekuan daftar repositori, keluarga, lisensi, penilai, revisi, hash input, desain pengulangan dan jumlah tugas berdasarkan analisis daya. Jangan menggabungkan tugas eksplorasi dengan test. Tugas tunggal tersembunyi di kode hanya memeriksa penolakan akses, belum cukup untuk desain konfirmatori.
+
+**D4 usulan awal untuk dibekukan sebelum membuka test.** Untuk setiap model, bandingkan TEOHE terhadap Pi, Sol, revisi setara, Council dan Sylph. Gunakan selisih rerata berpasangan per keluarga untuk kualitas. Uji keunggulan kualitas bila batas bawah interval selisih melebihi nol. Ambang noninferioritas eksploratif adalah −0,02 absolut, artinya penurunan maksimum dua poin persentase harus dapat disingkirkan. Gunakan batas atas rasio waktu atau biaya per keberhasilan di bawah 1 untuk menyatakan penghematan dengan syarat kualitas noninferior. Jika penyebut nol atau biaya tidak diukur, status tidak dapat dinilai. Klaim menang pada ketiganya memerlukan ketiga uji keunggulan. Bandingkan juga kualitas pada plafon identik termasuk training yang dialokasikan ke horizon tugas yang ditetapkan sebelumnya. Koreksi keluarga hipotesis dengan Holm untuk keputusan final, belum diaktifkan pada pilot.
+
+`pairedCI` menyediakan bootstrap terklaster per tugas dengan seed tetap dan 10.000 draw untuk set lebih besar. Batas sepuluh tugas adalah pagar implementasi, bukan jaminan daya statistik. Pilot tiga tugas hanya menghasilkan angka deskriptif. Pengukuran yang diamati untuk satu konfigurasi tidak dapat dipindah ke model lain. [Hasil berlawanan tentang revisi sederhana](https://arxiv.org/html/2607.12227v4) menjadi alasan untuk tetap mengukur retry dan membatasi interpretasi.
+
+## Titik impas
+
+Untuk investasi I dan penghematan positif S per tugas, pembulatan ke atas I/S adalah saat investasi kembali. Keuntungan bersih pertama terjadi pada bilangan bulat berikutnya di atas I/S. Contoh pedagogis I = 120 detik dan S = 20 detik menghasilkan impas di tugas ke-6 dan untung di tugas ke-7. Jika S nol atau negatif tidak ada titik impas. Hitung terpisah untuk uang bila tarif dan konsumsi benar-benar diketahui. Lihat tes `breakEven` dalam `tests/controller.test.mts`.
+
+## Perluasan uji pembanding
+
+Pemetaan penelitian di atas tetap menjadi dasar pilot. [Uji revisi berpasangan](adr/matched.id.md) dan [protokol konfirmasi v3](adr/confirmation.md) membedakan pengaruh kesempatan revisi, tambahan instruksi dan biaya memilih kebijakan. Pembatasan peran, pengujian ulang dan pembatalan tetap berada di luar model. [Uraian 12 soal](adr/confirmation-tasks.id.md) menjelaskan pemilihan keluarga secara sengaja dan batas generalisasi. Eksperimen ini hanya membandingkan tiga strategi dalam satu konfigurasi Pi tanpa alat serta satu model. Uji konfirmatori lengkap D4 tetap memerlukan beberapa pembanding lain, pengukuran biaya dan sampel dengan daya statistik yang memadai.
+
+## Studi tambahan Nanbeige
+
+Perbandingan v4 dengan Pi dan Retry pada model ketiga menggunakan [protokol terpisah](adr/nanbeige.md). Pertanyaan ini menguji kontribusi revisi, pemformatan dan pencarian dengan pembanding Pi satu panggilan yang diukur langsung. [Model penerbit](https://huggingface.co/Nanbeige/Nanbeige4.3-3B) memakai Transformer berulang dengan dua lintasan. [QLoRA](https://arxiv.org/abs/2305.14314) menjelaskan representasi NF4 yang dipakai untuk menekan kebutuhan memori. Tidak ada pelatihan atau perubahan parameter melalui gradien pada eksperimen ini. Seluruh perbandingan metode dilakukan di dalam konfigurasi model yang sama.
+
+## Batas prediksi untuk model frontier
+
+[Harness-Bench](https://arxiv.org/abs/2605.27922) mengilhami perbandingan pada tugas bersama dengan pemeriksa dan anggaran yang seragam. [Beyond the Model](https://arxiv.org/abs/2609.32459) menguji ketergantungan efek komponen terhadap model dan jenis pekerjaan. [Pairing Matters](https://arxiv.org/abs/2610.32131) membahas perubahan pola kegagalan dan efisiensi antar pasangan. Ketiga penelitian memberi alasan untuk menguji interaksi secara langsung. Tidak ada probabilitas kemenangan model frontier yang dapat dibaca dari ketiga model lokal ini.
+
+Jika model frontier sudah mengembalikan kode bersih, kontribusi pemformatan dapat mengecil. Pada soal sulit, biaya revisi dan kemampuan menggunakan umpan balik mungkin berubah. Pada soal yang dijawab benar sejak awal, v4 hanya memiliki peluang seri dalam kualitas. Skor maksimum tetap satu per soal. Dengan 12 keberhasilan awal, strategi tambahan tidak dapat memperbaiki jumlah lulus. Gunakan soal dan repositori baru yang cukup sulit untuk menguji hipotesis ini.
+
+Uji [delapan konfigurasi](adr/harness.md) membandingkan jalur satu panggilan, revisi dan pencarian lokal. Angka token menunjukkan penggunaan model lokal. Untuk uang, hitung masukan tanpa cache, pembacaan cache, penulisan cache dan keluaran sesuai aturan tarif versi dan tanggal pengukuran. Hindari menghitung token penalaran dua kali. Sertakan amortisasi biaya pengembangan kebijakan dan seluruh percobaan gagal. Waktu per keberhasilan dihitung dari seluruh durasi percobaan dibagi jumlah tugas lulus. Biaya per keberhasilan dengan nol keberhasilan tidak terdefinisi. Uji ini belum merekam tagihan layanan atau konsumsi energi.
+
+## Uji transfer v4
+
+Kegagalan format dan biaya satu panggilan pemilih pada v3 memotivasi hipotesis baru. Pertahankan seluruh kesempatan revisi, lalu periksa apakah pemformatan dan perbaikan program lokal menambah tugas yang lulus. [Synthesize, Execute and Debug](https://arxiv.org/abs/2007.08095) mengilhami tahap perbaikan setelah eksekusi. Kami memakai aturan satu perubahan yang ditulis peneliti. Komponen tersebut tidak dilatih. [Smith dkk.](https://squareslab.github.io/materials/SmithOverfitting2015.pdf) memotivasi pemisahan kasus privat untuk mendeteksi program yang hanya cocok dengan contoh.
+
+Bandingkan Retry dengan v4 untuk efek keseluruhan. Bandingkan Retry dengan Retry + format untuk melihat kontribusi pemformatan. Bandingkan v4 dengan Retry + format untuk tambahan pencarian. Pencarian dari kode awal tanpa model menjadi acuan manfaat aturan lokal saja. Interaksi antara draf, urutan kandidat, anggaran dan penghentian dini tetap dapat memengaruhi hasil. [Protokol](adr/transfer.md) menetapkan tiga kontras utama dan tambahan terhadap v4. [Adapter](adr/portable.id.md) menjelaskan batas penggantian model. [Keluarga baru](adr/transfer-tasks.id.md) melindungi set ini dari penggunaan ulang pengamatan v3. Hasil v3 dan v4 tidak dapat dikurangkan langsung karena soalnya berbeda.
+
+## Uji v5 pada keluarga baru
+
+Pada Nanbeige, v4 dan Retry + format memperoleh hasil yang sama pada set terdahulu. Pencarian terakhir pada v4 memerlukan banyak pemeriksaan dan belum dapat menghemat panggilan karena selalu dilakukan setelah revisi. Eksperimen v5 memindahkan pencarian ke awal. [Protokol](adr/fresh.md) meminjam gagasan perbaikan dengan mutasi dari [PraPR](https://doi.org/10.1145/3293882.3330559). Kode yang diuji di sini terbatas pada ekspresi aritmetika JavaScript dalam QuickJS. Tidak ada modifikasi bytecode JVM atau replikasi hasil di Defects4J.
+
+Kontrol Retry + format menjawab pertanyaan tentang nilai tambah pemeriksaan awal. V4 menguji urutan yang berbeda sekaligus sumber kandidat dan cara memilih kandidat yang berbeda. Karena itu selisih v5 dengan v4 tidak bisa diatribusikan pada urutan saja. Pencarian tanpa model memperlihatkan sejauh mana aturan manual dapat menyelesaikan soal. Kemungkinan regresi tetap ada ketika satu perubahan saja cocok dengan contoh, tetapi salah untuk masukan lain.
+
+Pemeriksaan tiga contoh publik membatasi informasi yang tersedia saat adaptasi. Penilai akhir menguji delapan contoh tambahan di luar konteks model. Data privat tersedia untuk audit di kode penguji sehingga peneliti yang melihat paket dapat membacanya. Pemisahan antarmodul melindungi alur inferensi teks ini dan belum cukup untuk agen yang dapat membuka berkas proyek. Untuk tugas repositori selanjutnya, jalankan penilai terpisah di luar direktori yang dapat diakses agen.
+
+Rasio detik per keberhasilan perlu dibaca bersama jumlah lulus dan waktu total. Contohnya, 90 detik untuk sepuluh solusi berarti sembilan detik per solusi meskipun beberapa tugas gagal. Satu jawaban yang salah bisa menghabiskan banyak komputasi dan memperbesar rasio. [Analisis batas waktu dan token](adr/fresh-budget.md) menjawab pertanyaan berbeda tentang berapa solusi yang sudah dikirim pada anggaran tertentu. Biaya merancang kebijakan, waktu memuat model, listrik dan tagihan masih perlu diukur untuk menilai biaya siklus hidup.
+
+## V6 pada empat kasus Phaser dan empat QuixBugs
+
+[Rancangan utama](adr/v6.md) menetapkan V4 sebagai pembanding pertama dan memasukkan kembali V5 dengan kontrak pengujian yang sama. Perbandingan lama pada soal dan umpan balik berbeda tidak dijadikan perkiraan kausal untuk V6.
+
+| Pertanyaan | Dasar dan mekanisme yang dapat diperiksa | Batas |
+|---|---|---|
+| Dapatkah strategi menghindari revisi yang mahal? | BATS dan HarnessTax memotivasi pembatasan panggilan dan pencatatan seluruh biaya. [Pemilih tindakan](../src/v6/strategy.mts) memeriksa kode awal lalu menyelingi percobaan model dengan perubahan kecil. [Pengukur](../src/v6/meter.mts) menghitung kegagalan. | Dua respons yang sama bisa diikuti revisi sukses. Aturan berhenti dapat mengorbankan kualitas. |
+| Dari mana solusi berasal? | [PraPR](https://doi.org/10.1145/3293882.3330559) dan [SED](https://arxiv.org/abs/2007.08095) memotivasi pencarian mutasi dan perbaikan draf. Kontrol V6 lokal hanya menggunakan kode asal. | Perbedaan antara kontrol dan V6 meliputi sumber kandidat dan urutan pencarian. Kemunculan draf sebelum suatu perbaikan tidak membuktikan draf itu penyebabnya. |
+| Apakah aturan dapat dipilih otomatis? | SylphAI, Exo dan Meta-Harness memotivasi arsip, program yang dapat diedit, seleksi dan [rollback](../src/v6/evolve.mts) di validasi. | Empat urutan, empat soal untuk seleksi, satu untuk validasi. Tidak ada pelatihan bobot atau sintesis kebijakan bebas. |
+| Bagaimana menekan risiko jawaban yang hanya cocok pada contoh? | [EvalPlus](https://arxiv.org/abs/2305.01210) memotivasi perluasan kasus. Semua metode mendapat cek pengembangan tambahan yang sama. [Penguji utama](../src/v6/grade.mts) menjaga kasus privat terpisah. [Validasi tambahan](adr/v6-integration.md) membawa ekspresi ke fungsi asal. | Lokasi bug diberikan. Ada keterkaitan antarsoal dalam satu proyek. Hasil tidak mewakili seluruh repositori. |
+| Apakah biaya pemeriksaan ikut dihitung? | [Penelitian pengujian regresi dalam perbaikan program](https://arxiv.org/abs/2105.07311) memotivasi pemeriksaan ulang yang hemat. [Cache per percobaan](../src/v6/trial.mts) hanya memakai teks identik dan tetap mengurangi kuota. | Pengujian akhir diulang penuh. Waktu pemeriksaan fungsi tambahan di luar durasi live. |
+| Apakah satu model cukup? | Pairing Matters memotivasi perbandingan per tugas di setiap model. [Audit Python](../scripts/audit_v6.py) mencocokkan catatan panggilan, biaya dan hasil berpasangan dengan laporan. | Dua model pada delapan soal tetap hanya delapan tugas berbeda. Tidak ada uji model frontier atau klaim signifikansi populasi. |
+
+Aturan kemenangan deskriptif mengharuskan tidak ada keberhasilan acuan yang hilang, kedua metode bebas galat dan keduanya memiliki solusi. Baru setelah itu bandingkan kedua rasio biaya secara ketat. Metode dengan nol solusi memiliki rasio tidak terdefinisi. Selisih skor, biaya per solusi dan jumlah tugas yang selesai cepat menjawab pertanyaan berbeda.

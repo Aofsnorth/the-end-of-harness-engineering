@@ -1,38 +1,40 @@
-# Dory2.0 4B dalam sebelas konfigurasi TEOHE
+# Dory2.0 4B in eleven TEOHE configurations
 
-Studi ini menguji apakah jumlah putaran blok internal model mengubah jumlah solusi, panjang jawaban dan waktu per solusi pada soal singkat TEOHE. Model yang dipakai adalah NVIDIA-Nemotron-Labs Dory2.0 4B NVFP4 melalui llama.cpp lokal. Semua inferensi berjalan di mesin sendiri tanpa permintaan API berbayar. Studi ini opsional dan terpisah dari `pixi run reproduce`.
+English · [Bahasa Indonesia](DORY.id.md)
 
-Dory2.0 membahas pengulangan satu blok model hingga beberapa kali untuk setiap token. **k** menyatakan jumlah putaran internal tersebut; retry mengirim permintaan baru dari luar model. Rancangan dan batasnya mengikuti [paper Dory2.0](https://arxiv.org/abs/2612.47240v1), sedangkan tugas, pengendali, klien dan penguji mengikuti matriks V8. Laporan Quarto disimpan sebagai `reports/dory-<hash>/hasil.html`.
+This study tests whether the number of internal model block loops changes the number of solutions, answer length and time per solution on short TEOHE tasks. The model used is NVIDIA-Nemotron-Labs Dory2.0 4B NVFP4 via local llama.cpp. All inference runs on the local machine without paid API requests. This study is optional and separate from `pixi run reproduce`.
 
-## Membuat ulang HTML tanpa GPU
+Dory2.0 discusses repeating one model block up to several times for each token. **k** denotes that internal loop count; retry sends a new request from outside the model. Its design and limits follow the [Dory2.0 paper](https://arxiv.org/abs/2612.47240v1), while the tasks, controller, clients and grader follow the V8 matrix. The Quarto report is stored as `reports/dory-<hash>/hasil.html`.
 
-Sumber bukti adalah empat log inferensi CUDA dari 2 Januari 2027. [Manifest SHA-256](../metadata/dory-sha256.json) mencatat ID, ukuran dan checksum. Arsip `TEOHE-Dory2-20270102.zip` berisi empat JSONL dan empat checksum. Arsip tidak menyertakan log server, bobot atau kredensial. Kode mengikuti MIT. Hak atas teks, keluaran model dan data tetap mengikuti ketentuan sumber masing-masing.
+## Rebuilding the HTML without a GPU
 
-Pada salinan baru, tempatkan arsip pendamping di `reports/`. Jika log asli sudah ada di `logs/`, arsip tidak diperlukan. Dengan Git dan Pixi 0.87.0 jalankan dari akar proyek.
+The evidence source is four CUDA inference logs from 2 January 2027. The [SHA-256 manifest](../metadata/dory-sha256.json) records the ID, size and checksum. The archive `TEOHE-Dory2-20270102.zip` contains four JSONL files and four checksums. The archive does not include server logs, weights or credentials. The code follows MIT. Rights to text, model outputs and data remain under the terms of their respective sources.
+
+In a fresh copy, place the companion archive in `reports/`. If the original logs are already in `logs/`, the archive is not needed. With Git and Pixi 0.87.0, run from the project root.
 
 ```sh
 pixi install --locked
 pixi run --locked dory-reproduce
 ```
 
-Untuk arsip di lokasi lain tambahkan `--archive JALUR_ZIP`. Skrip memverifikasi isi sebelum memulihkan berkas yang hilang sebagai hanya-baca. Berkas lama dengan checksum berbeda menghentikan proses. Node mengulang penilaian dan Python menghitung ulang hasil, lalu Quarto merender `reports/dory-<hash>/hasil.html` dan `hasil.json`. Nama direktori mengikuti isi dan versi alat. Laporan default berbahasa Inggris; tambahkan `--lang id` untuk templat `reports/dory.id.qmd` berbahasa Indonesia. Periksa empat blok, 252 slot, 257 panggilan, nol galat dan 51 perbandingan berpasangan. Salinan bersih untuk replay hanya memerlukan Pixi dan bukti ini setelah dependensi terpasang.
+For an archive in another location, add `--archive JALUR_ZIP`. The script verifies the contents before restoring missing files as read-only. An old file with a different checksum stops the process. Node repeats grading and Python recomputes the results, then Quarto renders `reports/dory-<hash>/hasil.html` and `hasil.json`. The directory name follows the contents and tool version. The default report is in English; add `--lang id` for the Indonesian `reports/dory.id.qmd` template. Check four blocks, 252 slots, 257 calls, zero errors and 51 paired comparisons. A clean copy for replay needs only Pixi and this evidence after dependencies are installed.
 
-Keempat log mencatat perubahan lokal pada revisi dasar `01af84a` saat inferensi. Protokol mencatat hash sumber yang dipakai. Pengujian dari clone bersih memeriksa replay. Pengulangan inferensi baru dan replikasi oleh rekan adalah pemeriksaan terpisah.
+All four logs record local changes on base revision `01af84a` during inference. The protocol records the source hash used. Testing from a clean clone checks replay. Repeating new inference and replication by a peer are separate checks.
 
-## Keputusan desain
+## Design decisions
 
-1. **Empat nilai k.** Setiap eksekusi menetapkan `dory2.num_loops` pada 1, 2, 3 atau 4 melalui argumen server. Nilai k yang sama berlaku untuk seluruh 63 slot dalam eksekusi itu. Efektif model memiliki `28 + 24*k` lapisan; angka ini diperiksa dari log pemuatan model, bukan hanya dari metadata GGUF. Cache KV memakai mode `per_loop`.
-2. **Matriks yang sama dengan V8.** Enam strategi inti (`direct`, `pi`, `retry4`, `teohe6`, `v7Hybrid`, `teohe8`) menjalankan delapan tugas. Lima klien CLI (`deepseek`, `minimax`, `omp`, `opencode`, `claude`) menjalankan tiga tugas bersama. Totalnya 63 slot per k: 48 slot inti dan 15 slot CLI. Panel tiga tugas memakai kembali pengamatan tugas yang sama, bukan 11 tugas baru.
-3. **Batas per slot dan per eksekusi.** Setiap slot memiliki batas 180 detik dan maksimal empat panggilan model. Setiap panggilan memakai konteks 4.096 token, maksimal 96 token keluaran, suhu 0, `reasoning off`, `cache_prompt=false`, dan decoding greedy. Satu eksekusi k dibatasi 252 panggilan dan 1.032.192 token masukan-keluaran. Batas ini ditetapkan sebelum inferensi.
-4. **Verifikasi runtime.** `data/dory/study.json` menyematkan repositori Hugging Face, revisi, nama berkas, ukuran dan SHA-256 bobot, serta commit dan SHA-256 arsip llama.cpp. Runner memeriksa ukuran dan hash bobot, memeriksa manifest build terhadap hash biner, lalu mencocokkan override metadata, jumlah lapisan efektif dan offload GPU di log server. Jalur CUDA harus meng-offload seluruh lapisan; jalur CPU harus nol lapisan GPU.
-5. **Perbandingan berpasangan.** Setiap tugas dan konfigurasi memiliki satu pengamatan per k. Perbandingan dilakukan pada tugas yang sama, bukan posisi acak. Acuan laporan adalah k lengkap terkecil; tambah dan hilang menghitung perubahan status lulus. Hanya eksekusi lengkap dengan protokol, versi klien, Pi, perangkat, sumber llama.cpp, biner dan bobot yang sama yang dibandingkan.
-6. **Urutan dan biaya.** Urutan eksekusi k mengikuti daftar protokol `2, 1, 4, 3`; laporan mengurutkan hasil menurut k. Waktu mencakup panggilan model, proses klien, pemeriksaan lokal dan upaya gagal. Pengukuran tidak memasukkan unduhan, pemuatan model, listrik atau tarif. Biaya kalibrasi V6, V7 Hybrid dan V8 dibebankan sekali per strategi di setiap eksekusi.
+1. **Four k values.** Each run sets `dory2.num_loops` to 1, 2, 3 or 4 via a server argument. The same k value applies to all 63 slots in that run. The effective model has `28 + 24*k` layers; this number is checked from the model loading log, not only from the GGUF metadata. The KV cache uses `per_loop` mode.
+2. **Same matrix as V8.** Six core strategies (`direct`, `pi`, `retry4`, `teohe6`, `v7Hybrid`, `teohe8`) run eight tasks. Five CLI clients (`deepseek`, `minimax`, `omp`, `opencode`, `claude`) run three shared tasks. The total is 63 slots per k: 48 core slots and 15 CLI slots. The three-task panel reuses the same task observations, not 11 new tasks.
+3. **Per-slot and per-run limits.** Each slot has a limit of 180 seconds and at most four model calls. Each call uses a 4,096-token context, at most 96 output tokens, temperature 0, `reasoning off`, `cache_prompt=false`, and greedy decoding. One run of k is limited to 252 calls and 1,032,192 input-output tokens. These limits are set before inference.
+4. **Runtime verification.** `data/dory/study.json` embeds the Hugging Face repository, revision, file names, sizes and SHA-256 of the weights, as well as the commit and SHA-256 of the llama.cpp archive. The runner checks the weight sizes and hashes, checks the build manifest against the binary hash, then matches the metadata overrides, effective layer count and GPU offload in the server log. The CUDA path must offload all layers; the CPU path must have zero GPU layers.
+5. **Paired comparison.** Each task and configuration has one observation per k. The comparison is made on the same task, not on shuffled position. The report baseline is the smallest complete k; gained and lost count changes in pass status. Only complete runs with the same protocol, client versions, Pi, device, llama.cpp source, binary and weights are compared.
+6. **Order and cost.** The execution order of k follows the protocol list `2, 1, 4, 3`; the report sorts results by k. Time covers model calls, client processes, local checks and failed attempts. Measurements do not include downloads, model loading, electricity or rates. The calibration cost of V6, V7 Hybrid and V8 is charged once per strategy in each run.
 
-## Menyiapkan inferensi baru
+## Preparing new inference
 
-Gunakan checkout Windows x64, Git, Pixi 0.87.0, Visual Studio 2022 Build Tools (MSVC x64), CMake, Ninja, Python dan Node sesuai `pixi.lock`. Untuk jalur CUDA diperlukan CUDA Toolkit 12.8 dan GPU NVIDIA. Pengukuran yang dilaporkan memakai CUDA 12.8.93, MSVC 19.44 dan RTX 4060 Laptop 8 GB.
+Use a Windows x64 checkout, Git, Pixi 0.87.0, Visual Studio 2022 Build Tools (MSVC x64), CMake, Ninja, Python and Node as pinned in `pixi.lock`. The CUDA path requires CUDA Toolkit 12.8 and an NVIDIA GPU. The reported measurements use CUDA 12.8.93, MSVC 19.44 and an RTX 4060 Laptop 8 GB.
 
-Siapkan dependensi proyek dan klien seperti pada [panduan V8](V8.md). Sediakan biner OMP 19.9.0 sesuai SHA-256 di panduan itu, lalu arahkan `TEOHE_OMP_EXE` ke berkas tersebut. Jalur di bawah adalah contoh. OMP 19.9.1 yang terpasang di mesin tidak memenuhi versi protokol.
+Prepare the project and client dependencies as in the [V8 guide](V8.md). Provide an OMP 19.9.0 binary matching the SHA-256 in that guide, then point `TEOHE_OMP_EXE` to that file. The path below is an example. The OMP 19.9.1 installed on the machine does not meet the protocol version.
 
 ```powershell
 pixi install --locked
@@ -42,42 +44,42 @@ pixi run --locked npm ci --prefix live/pi --ignore-scripts --no-fund --no-audit
 $env:TEOHE_OMP_EXE = (Resolve-Path '.local/dory/bin/omp-19.9.0.exe').Path
 ```
 
-Perintah berikut mengunduh dan memverifikasi bobot GGUF sesuai revisi terkunci.
+The following command downloads and verifies the GGUF weights at the locked revision.
 
 ```powershell
 pixi run --locked python scripts/run_dory.py --fetch-only
 ```
 
-Biner llama.cpp dibangun dari arsip sumber yang hash-nya diperiksa `scripts/build_dory.py`. Pada mesin uji, arsip diverifikasi terhadap `sourceZip` lalu diekstrak; CMake memakai Ninja, `GGML_CUDA=ON`, arsitektur `89-real` untuk RTX 4060, serta header NVML dari NVIDIA/go-nvml pada `.local/dory/cuda/include/nvml.h`. Tanpa header itu kompilasi backend CUDA gagal. Hasil build dipasang di `.local/dory/gpu/bin/llama-server.exe` bersama `build.json` berisi commit sumber, hash arsip dan hash biner. Jalur CPU dibangun dengan cara yang sama di `.local/dory/cpu/bin/`. Tidak ada biner atau bobot yang disimpan di Git.
+The llama.cpp binary is built from the source archive whose hash is checked by `scripts/build_dory.py`. On the test machine, the archive is verified against `sourceZip` then extracted; CMake uses Ninja, `GGML_CUDA=ON`, the `89-real` architecture for the RTX 4060, and the NVML header from NVIDIA/go-nvml at `.local/dory/cuda/include/nvml.h`. Without that header the CUDA backend compilation fails. The build output is installed at `.local/dory/gpu/bin/llama-server.exe` together with `build.json` containing the source commit, archive hash and binary hash. The CPU path is built the same way in `.local/dory/cpu/bin/`. No binaries or weights are stored in Git.
 
 ```powershell
 pixi run --locked dory-build
 pixi run --locked dory-build --cuda
 ```
 
-## Memeriksa protokol terkunci
+## Checking the locked protocol
 
-Digest sudah ada di `data/dory/study.sha256`. Periksa nilai tersebut tanpa menggantinya. Digest mencakup konfigurasi, pelaksana studi, skrip kompilasi, sumber V8 dan rencana harness. Audit Python dan pelaporan berada di luar digest ini.
+The digest is already in `data/dory/study.sha256`. Check that value without replacing it. The digest covers the configuration, study runner, compilation script, V8 source and harness plan. Python audit and reporting are outside this digest.
 
 ```powershell
 pixi run --locked node scripts/dory.mts check
 ```
 
-Studi ini memakai digest `ad7ee665c94cae0ff3cadb589da82f04af149e2dba59467e44cbd66df4034d7c`. Mengubah berkas yang di-hash setelah freeze akan membuat pemeriksaan berikutnya gagal dengan `changed-dory-protocol`; log lama tetap menyimpan digest aslinya.
+This study uses digest `ad7ee665c94cae0ff3cadb589da82f04af149e2dba59467e44cbd66df4034d7c`. Changing a hashed file after the freeze makes the next check fail with `changed-dory-protocol`; old logs still keep the original digest.
 
-## Menjalankan studi
+## Running the study
 
-Jalankan seluruh k dalam satu proses agar laporan dapat membandingkan keempat eksekusi. Untuk setiap k runner menyalakan llama-server pada loopback, menunggu model siap, memeriksa override dan jumlah lapisan, lalu menjalankan 63 slot melalui `scripts/dory.mts live`. Log server disimpan di `logs/dory-<id>-server.log`; log percobaan dan checksum ditulis ke `logs/dory-<id>.jsonl` dan `.sha256`.
+Run all k values in one process so the report can compare the four runs. For each k the runner starts llama-server on loopback, waits for the model to be ready, checks the overrides and layer count, then runs the 63 slots through `scripts/dory.mts live`. The server log is stored in `logs/dory-<id>-server.log`; the trial log and checksum are written to `logs/dory-<id>.jsonl` and `.sha256`.
 
 ```powershell
 pixi run --locked dory-live --cuda
 ```
 
-Jalur CPU tersedia dengan menghilangkan `--cuda`, tetapi pengukuran awal menunjukkan prompt 130 token memerlukan sekitar 10–13 detik (10–15 token/detik). Slot OMP mengirim prompt sistem sekitar 3.100 token, sehingga jalur CPU diperkirakan melampaui batas 178,5 detik per slot dan tidak cocok untuk studi lengkap ini. Eksekusi CUDA memakai offload penuh dan diverifikasi terpisah sebelum studi.
+The CPU path is available by omitting `--cuda`, but initial measurements show that a 130-token prompt takes about 10–13 seconds (10–15 tokens/second). The OMP slot sends a system prompt of about 3,100 tokens, so the CPU path is expected to exceed the 178.5-second limit per slot and is not suitable for this full study. The CUDA run uses full offload and was verified separately before the study.
 
-## Audit dan laporan
+## Audit and reports
 
-Setiap eksekusi diaudit segera setelah selesai. Audit memeriksa checksum log, header, argumen dan kedalaman runtime, batas panggilan/token, menghitung ulang ringkasan, lalu memutar ulang semua keputusan lewat Node tanpa inferensi baru. Kode keluar 2 menandakan galat operasional yang tercatat atau tidak ada panggilan; eksekusi seperti itu dipertahankan dalam laporan sebagai dikecualikan.
+Each run is audited immediately after it finishes. The audit checks the log checksum, header, arguments and runtime depth, call/token limits, recomputes the summary, then replays all decisions through Node without new inference. Exit code 2 marks recorded operational errors or no calls; such runs are kept in the report as excluded.
 
 ```powershell
 pixi run --locked python scripts/audit_dory.py <id>
@@ -85,26 +87,26 @@ pixi run --locked python scripts/report_dory.py <id-k1> <id-k2> <id-k3> <id-k4>
 pixi run --locked node scripts/dory.mts replay <id>
 ```
 
-Pelaporan membuat `reports/dory-<hash>/hasil.html` dan `hasil.json` dari `reports/dory.qmd`. Proses ini tidak menjalankan model lagi. Untuk membandingkan semua k, sediakan satu eksekusi lengkap per k dengan protokol dan runtime yang sama; eksekusi yang mengandung galat tetap ditampilkan sebagai bukti, tetapi tidak masuk perbandingan.
+Reporting creates `reports/dory-<hash>/hasil.html` and `hasil.json` from `reports/dory.qmd`. This process does not run the model again. To compare all k values, provide one complete run per k with the same protocol and runtime; runs containing errors are still shown as evidence, but do not enter the comparison.
 
-## Hasil
+## Results
 
-Studi dijalankan pada 2 Januari 2027 dengan CUDA 12.8 pada RTX 4060 Laptop 8 GB. Keempat eksekusi menuntaskan 63 slot per nilai k tanpa galat operasional, jawaban terpotong atau token cache yang dilaporkan. Laporan Quarto tersimpan di `reports/dory-d474928576a0/hasil.html` beserta `hasil.json`. Angka di bawah dihitung ulang dari log yang lulus audit dan replay Node.
+The study was run on 2 January 2027 with CUDA 12.8 on an RTX 4060 Laptop 8 GB. All four runs completed 63 slots per k value without operational errors, truncated answers or reported cached tokens. The Quarto report is stored in `reports/dory-d474928576a0/hasil.html` together with `hasil.json`. The figures below are recomputed from logs that pass audit and Node replay.
 
-| k | ID eksekusi | Lapisan efektif | Lulus (63 slot) | Enam inti (48) | Lima CLI (15) | Panggilan | Token | Detik terukur |
+| k | Run ID | Effective layers | Passed (63 slots) | Six core (48) | Five CLI (15) | Calls | Tokens | Measured seconds |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `dory-dad7d6a3-d835-466f-b5f5-3e83ee3644ea` | 52 | 30/63 | 22/48 | 8/15 | 84 | 29.409 | 122,625 |
-| 2 | `dory-e61c0489-2767-42b7-91bc-85ab518bc1c0` | 76 | 61/63 | 46/48 | 15/15 | 56 | 22.901 | 109,684 |
-| 3 | `dory-283d341e-57cc-4e03-b1e8-f48c3cf93a18` | 100 | 61/63 | 46/48 | 15/15 | 56 | 22.883 | 114,565 |
-| 4 | `dory-7677290f-914a-4312-8748-bf6011c6f008` | 124 | 58/63 | 44/48 | 14/15 | 61 | 24.109 | 139,238 |
+| 1 | `dory-dad7d6a3-d835-466f-b5f5-3e83ee3644ea` | 52 | 30/63 | 22/48 | 8/15 | 84 | 29,409 | 122.625 |
+| 2 | `dory-e61c0489-2767-42b7-91bc-85ab518bc1c0` | 76 | 61/63 | 46/48 | 15/15 | 56 | 22,901 | 109.684 |
+| 3 | `dory-283d341e-57cc-4e03-b1e8-f48c3cf93a18` | 100 | 61/63 | 46/48 | 15/15 | 56 | 22,883 | 114.565 |
+| 4 | `dory-7677290f-914a-4312-8748-bf6011c6f008` | 124 | 58/63 | 44/48 | 14/15 | 61 | 24,109 | 139.238 |
 
-Detik terukur adalah jumlah waktu seluruh 63 slot unik ditambah satu kalibrasi aktual (366, 415, 337 dan 343 ms), tanpa waktu muat model dan unduhan. Dalam setiap blok terdapat 10 solusi tanpa panggilan model, yaitu 3 dari V6, 3 dari V7 Hybrid dan 4 dari V8. Pada k = 2 dan 3, 51 dari 53 slot yang memakai model lulus. Dua kegagalan terjadi pada `py-pack` di kontrol langsung dan Pi. Pada k = 4, Pi, Retry dan Claude Code juga gagal pada `py-root`.
+Measured seconds is the sum of the time of all 63 unique slots plus one actual calibration (366, 415, 337 and 343 ms), without model loading time and downloads. In each block there are 10 solutions without model calls, namely 3 from V6, 3 from V7 Hybrid and 4 from V8. At k = 2 and 3, 51 of 53 slots that use the model pass. Two failures occur on `py-pack` in the direct control and Pi. At k = 4, Pi, Retry and Claude Code also fail on `py-root`.
 
-Server melaporkan offload `53/53` lapisan ke GPU untuk semua k. Jumlah lapisan efektif 52, 76, 100 dan 124 sesuai `28 + 24*k`.
+The server reports an offload of `53/53` layers to the GPU for all k. The effective layer counts are 52, 76, 100 and 124, matching `28 + 24*k`.
 
-| Konfigurasi | Soal | k = 1 | k = 2 | k = 3 | k = 4 |
+| Configuration | Tasks | k = 1 | k = 2 | k = 3 | k = 4 |
 |---|---:|---:|---:|---:|---:|
-| Langsung | 8 | 1 | 7 | 7 | 7 |
+| Direct | 8 | 1 | 7 | 7 | 7 |
 | Pi | 8 | 1 | 7 | 7 | 6 |
 | Retry | 8 | 1 | 8 | 8 | 7 |
 | V6 | 8 | 6 | 8 | 8 | 8 |
@@ -116,24 +118,24 @@ Server melaporkan offload `53/53` lapisan ke GPU untuk semua k. Jumlah lapisan e
 | OpenCode | 3 | 2 | 3 | 3 | 3 |
 | Claude Code | 3 | 1 | 3 | 3 | 2 |
 
-**Semua konfigurasi memperoleh tambahan solusi terhadap k = 1.** Laporan berpasangan memilih k lengkap terkecil, k = 1, sebagai acuan. Karena itu tabel pasangan tidak menampilkan kemunduran dari k = 2 atau 3 ke k = 4: Pi turun dari 7/8 menjadi 6/8, Retry dari 8/8 menjadi 7/8 dan Claude Code dari 3/3 menjadi 2/3. Jumlah lulus total k = 2 dan k = 3 sama, 61/63; k = 4 turun ke 58/63. V6, V7 Hybrid dan V8 tetap 8/8 pada k = 2 sampai 4.
+**All configurations gain additional solutions relative to k = 1.** The paired report chooses the smallest complete k, k = 1, as the baseline. Therefore the paired table does not show regressions from k = 2 or 3 to k = 4: Pi drops from 7/8 to 6/8, Retry from 8/8 to 7/8 and Claude Code from 3/3 to 2/3. The total number of passes at k = 2 and k = 3 is the same, 61/63; k = 4 drops to 58/63. V6, V7 Hybrid and V8 remain 8/8 at k = 2 to 4.
 
-**Jawaban langsung lebih pendek setelah k = 1.** Untuk kontrol langsung, masukan tetap 1.139 token, sedangkan keluaran turun dari 95 token pada k = 1 menjadi 73, 67 dan 67 token pada k = 2, 3 dan 4. Keluar per panggilan turun dari 11,875 menjadi 9,125, 8,375 dan 8,375. Lulus naik dari 1/8 menjadi 7/8. Pada panel tiga soal bersama, perubahan panjang keluaran tidak seragam: MiniMax, OMP dan OpenCode masing-masing naik 4,8%, 10,0% dan 4,8% dari k = 1 ke k = 2, lalu tetap. Total token ketiga klien itu relatif datar karena masukan sistem mendominasi.
+**Direct answers are shorter after k = 1.** For the direct control, input stays at 1,139 tokens, while output drops from 95 tokens at k = 1 to 73, 67 and 67 tokens at k = 2, 3 and 4. Output per call drops from 11.875 to 9.125, 8.375 and 8.375. Passes rise from 1/8 to 7/8. On the three shared-task panel, output length changes are not uniform: MiniMax, OMP and OpenCode each rise by 4.8%, 10.0% and 4.8% from k = 1 to k = 2, then stay flat. The total tokens for those three clients are relatively flat because the system input dominates.
 
-**Waktu terendah tercatat pada k = 2.** Waktu seluruh slot turun dari 122,625 detik pada k = 1 ke 109,684 detik pada k = 2, lalu naik ke 114,565 dan 139,238 detik. Sebagian biaya k = 1 berasal dari 84 panggilan, termasuk 29 panggilan Retry, dibandingkan 56 panggilan pada k = 2 dan 3. Waktu per jawaban lulus juga dipengaruhi jumlah lulus; pada kontrol langsung, waktu per lulus turun dari 3,763 menjadi 0,748, 0,827 dan 1,045 detik. Urutan eksekusi mengikuti protokol `2, 1, 4, 3`, hanya satu pengukuran per k dan beban latar tidak dikendalikan, sehingga selisih waktu kecil belum dapat dipisahkan dari kebisingan atau urutan.
+**The lowest time is recorded at k = 2.** The time of all slots drops from 122.625 seconds at k = 1 to 109.684 seconds at k = 2, then rises to 114.565 and 139.238 seconds. Part of the k = 1 cost comes from 84 calls, including 29 Retry calls, compared with 56 calls at k = 2 and 3. Time per passing answer is also affected by the number of passes; on the direct control, time per pass drops from 3.763 to 0.748, 0.827 and 1.045 seconds. The execution order follows protocol `2, 1, 4, 3`, with only one measurement per k and uncontrolled background load, so small time differences cannot yet be separated from noise or order.
 
-**Contoh perhitungan biaya.** Kontrol langsung k = 2 memakai 1.139 token masukan dan 73 token keluaran, total 1.212 token untuk delapan tugas. Dibagi tujuh solusi yang lulus menghasilkan 173,143 token dan 0,748 detik per solusi. Pada k = 4, 1.206 token dibagi tujuh solusi menghasilkan 172,286 token, tetapi waktunya 1,045 detik per solusi. Model dimuat ulang di luar pengukuran untuk setiap k.
+**Cost calculation example.** The direct control at k = 2 uses 1,139 input tokens and 73 output tokens, 1,212 tokens total for eight tasks. Divided by seven passing solutions, this gives 173.143 tokens and 0.748 seconds per solution. At k = 4, 1,206 tokens divided by seven solutions gives 172.286 tokens, but the time is 1.045 seconds per solution. The model is loaded again outside the measurement for each k.
 
-Untuk memilih keempat ID asli secara eksplisit, gunakan perintah berikut setelah memulihkan log.
+To select the four original IDs explicitly, use the following command after restoring the logs.
 
 ```powershell
 pixi run --locked python scripts/report_dory.py dory-dad7d6a3-d835-466f-b5f5-3e83ee3644ea dory-e61c0489-2767-42b7-91bc-85ab518bc1c0 dory-283d341e-57cc-4e03-b1e8-f48c3cf93a18 dory-7677290f-914a-4312-8748-bf6011c6f008
 ```
 
-## Batas kesimpulan
+## Limits of the conclusions
 
-- Delapan soal inti dan tiga soal bersama adalah sampel kecil dan sudah dipakai pada V6/V8. Satu pengamatan per pasangan tugas-k tidak menambah jumlah tugas independen ketika k bertambah.
-- Paper melaporkan rerata geometrik lintas 13 tolok ukur dengan suhu 1 dan konteks 262.144 token. Pilot ini memakai soal pendek, decoding greedy, konteks 4.096 dan batas 96 token keluaran; jawaban panjang dapat terpotong.
-- Perbedaan antarstrategi dapat mencerminkan beberapa perubahan sekaligus, misalnya jumlah pemeriksaan lokal, instruksi dan jalur transport. Klien CLI hanya mengirim teks tanpa alat bawaan; nama klien menunjukkan perangkat lunak yang mengakses model yang sama.
-- Waktu dapat dipengaruhi beban mesin dan urutan eksekusi. Tidak ada klaim tentang penghematan biaya rupiah, listrik atau kinerja model lain.
-- Untuk penilaian capstone, konsistensi bukti otomatis belum menggantikan pengujian dari salinan bersih dan laporan replikasi rekan seperti diminta rubrik Khan Lab.
+- The eight core tasks and three shared tasks are a small sample and were already used in V6/V8. One observation per task-k pair does not add independent tasks as k increases.
+- The paper reports geometric means across 13 benchmarks with temperature 1 and a 262,144-token context. This pilot uses short tasks, greedy decoding, a 4,096 context and a 96-output-token limit; long answers can be truncated.
+- Differences between strategies can reflect several changes at once, for example the number of local checks, instructions and transport path. CLI clients only send text without built-in tools; client names indicate the software that accesses the same model.
+- Time can be affected by machine load and execution order. There is no claim about rupiah cost savings, electricity or the performance of other models.
+- For capstone assessment, automatic evidence consistency does not yet replace testing from a clean copy and a peer replication report as required by the Khan Lab rubric.

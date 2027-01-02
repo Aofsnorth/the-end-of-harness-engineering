@@ -1,19 +1,21 @@
-# Lembar replikasi independen TEOHE
+# TEOHE independent replication sheet
 
-Diisi oleh rekan yang memulai dari README pada folder baru. Simpan lembar yang sudah diisi terpisah dari checkout yang diuji. Jangan melampirkan token, lokasi privat atau data akun.
+English · [Bahasa Indonesia](REPRODUKSI-REKAN.id.md)
 
-| Hal yang dicatat | Hasil pengamatan rekan |
+Filled in by a colleague who starts from the README in a new folder. Keep the completed sheet separate from the checkout being tested. Do not attach tokens, private locations or account data.
+
+| Item recorded | Colleague's observation |
 |---|---|
-| Nama rekan, tanggal dan zona waktu | |
-| URL atau asal ZIP, SHA Git atau SHA-256 ZIP | |
-| Sistem operasi, arsitektur, CPU, RAM, GPU bila digunakan | |
-| Versi Git dan Pixi, cache yang sudah tersedia | |
-| Langkah README yang benar-benar dijalankan | |
-| Waktu mulai, selesai, durasi dan kode keluar | |
-| Verifikasi manifest data dan revisi bobot | |
-| Analisis ulang V6, hasil per model dan letak laporan | |
-| ID Qwen V7, jumlah panggilan, galat, pasangan soal dan keputusan validasi | |
-| Waktu dan token penuh per solusi V6 serta V7 pada model yang sama | |
-| Hasil audit, hash log dan lokasi HTML | |
-| Perbedaan, galat, langkah tambahan atau perubahan yang diperlukan | |
-| Kesimpulan tentang keterulangan dari README saja | |
+| Colleague's name, date and time zone | |
+| URL or ZIP origin, Git SHA or ZIP SHA-256 | |
+| Operating system, architecture, CPU, RAM, GPU if used | |
+| Git and Pixi versions, caches already available | |
+| README steps actually run | |
+| Start time, finish time, duration and exit code | |
+| Data manifest verification and weight revision | |
+| V6 reanalysis, results per model and report location | |
+| Qwen V7 ID, number of calls, errors, task pairs and validation decisions | |
+| Full time and tokens per V6 and V7 solution on the same model | |
+| Audit results, log hashes and HTML locations | |
+| Differences, errors, additional steps or changes needed | |
+| Conclusion on repeatability from the README alone | |
