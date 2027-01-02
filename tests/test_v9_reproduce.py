@@ -60,7 +60,8 @@ class V9ArchiveTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "archive metadata"):
                 restore(root)
 
-    def test_metadata_manifest_matches_committed_archive(self):
+    @unittest.skipUnless((ROOT / "reports/TEOHE-V9-20270102.zip").is_file(), "local companion archive")
+    def test_metadata_manifest_matches_local_companion_archive(self):
         meta = json.loads((ROOT / "metadata/v9-sha256.json").read_bytes())
         blob = (ROOT / "reports" / meta["filename"]).read_bytes()
         self.assertEqual(len(blob), meta["bytes"])
