@@ -1,26 +1,28 @@
 # The End Of Harness Engineering
 
-**TEOHE 0.2.0 · Perbandingan kualitas, biaya dan waktu pada model lokal**
+English · [Bahasa Indonesia](README.id.md)
 
-Bisakah agent memperbaiki cara kerjanya sendiri dengan biaya yang masuk akal? Proyek ini membandingkan jawaban satu pekerja, upaya ulang, perubahan kebijakan dan pembagian peran. Penilaian akhir berlangsung terpisah dari model.
+**TEOHE 0.2.0 · Quality, cost and time comparison on local models**
 
-**Edisi eksperimen V7.** Perintah standar menghasilkan [pilot V7](docs/V7.md) dari inferensi Qwen baru di CPU. Bandingkan V7 dengan V6 per soal, termasuk biaya memilih kebijakan. V7 masih dalam tahap penelitian. Gunakan revisi yang menyertakan `data/v7/smoke.plan.json`. Selama cabang ini belum diterbitkan, pakai ZIP sumber V7 atau clone lokal dari cabang yang diuji.
+Can an agent repair its own way of working at a reasonable cost? This project compares single-worker answers, retry effort, policy changes and role division. The final assessment takes place separately from the model.
 
-**Studi opsional V8.** [Panduan dan hasil V8](docs/V8.md) membandingkan enam strategi pada delapan soal dan sebelas strategi pada tiga soal bersama. Panduan memisahkan inferensi CPU, API berbayar, penghitungan ulang log dan percobaan yang terhenti. Perintah reproduksi standar tetap menjalankan V7 tanpa kunci API.
+**V7 experimental edition.** The standard command produces the [V7 pilot](docs/V7.md) from new Qwen inference on CPU. Compare V7 with V6 per task, including the cost of selecting a policy. V7 is still at the research stage. Use a revision that includes `data/v7/smoke.plan.json`. While this branch is not yet published, use the V7 source ZIP or a local clone of the tested branch.
 
-**Dory2.0 4B lokal.** [Hasil dan reproduksi](docs/DORY.md) mencakup empat kedalaman model dan sebelas konfigurasi. Pada k = 2 dan 3, 61 dari 63 slot lulus, termasuk 10 solusi tanpa pemanggilan model. Dengan arsip pendamping `reports/TEOHE-Dory2-20270102.zip` atau log asli, jalankan `pixi run --locked dory-reproduce` untuk menghasilkan `reports/dory-<hash>/hasil.html` tanpa GPU. Inferensi baru melalui `pixi run --locked dory-live --cuda` memerlukan persiapan runtime dan klien lokal. [Manifest bukti](metadata/dory-sha256.json) menyimpan checksum. Perintah standar proyek tetap menjalankan V7.
+**Optional V8 study.** The [V8 guide and results](docs/V8.md) compare six strategies on eight tasks and eleven strategies on three shared tasks. The guide separates CPU inference, paid APIs, log recomputation and interrupted runs. The standard reproduction command still runs V7 without an API key.
 
-**V8 pada GPU dan V9.** [V8 GPU](docs/V8-GPU.md) menguji LFM3 BF16 dan Nanbeige NF4. [V9](docs/V9.md) mempertahankan semua solusi V7 Hybrid dan V8 pada delapan panel yang dapat dibandingkan, termasuk empat pengukuran langsung Dory. LFM3 naik dari 5/8 pada V8 menjadi 8/8 pada V9. V8 lebih hemat token per solusi pada tujuh panel lainnya. Dua pengukuran `qd/mmodel_latest` disajikan terpisah karena gateway melaporkan `auto`. Simpan `TEOHE-V9-Live-20270102.zip` di `reports/` lalu jalankan `pixi run --locked v9-reproduce --live-archive` untuk merender ulang HTML tanpa GPU atau API.
+**Local Dory2.0 4B.** [Results and reproduction](docs/DORY.md) cover four model depths and eleven configurations. At k = 2 and 3, 61 of 63 slots pass, including 10 solutions without model calls. With the companion archive `reports/TEOHE-Dory2-20270102.zip` or the original logs, run `pixi run --locked dory-reproduce` to produce `reports/dory-<hash>/hasil.html` without a GPU. New inference via `pixi run --locked dory-live --cuda` requires runtime preparation and a local client. The [evidence manifest](metadata/dory-sha256.json) stores checksums. The standard project command still runs V7.
 
-## Cara mereproduksi hasil utama
+**V8 on GPU and V9.** [V8 GPU](docs/V8-GPU.md) tests LFM3 BF16 and Nanbeige NF4. [V9](docs/V9.md) keeps all V7 Hybrid and V8 solutions on eight comparable panels, including four direct Dory measurements. LFM3 rises from 5/8 in V8 to 8/8 in V9. V8 uses fewer tokens per solution on the other seven panels. Two `qd/mmodel_latest` measurements are presented separately because the gateway reports `auto`. Save `TEOHE-V9-Live-20270102.zip` in `reports/` then run `pixi run --locked v9-reproduce --live-archive` to render the HTML again without a GPU or API.
 
-1. **Apa yang diuji?** Apakah memilih jatah pemeriksaan lokal secara terpisah untuk setiap profil menghemat waktu dan token per solusi? V7 menguji enam strategi pada dua soal di CPU. Arsip V6 berisi tujuh strategi pada delapan soal untuk LFM3 dan Nanbeige.
-2. **Apa kaitannya dengan publikasi?** Ini capstone yang belum diterbitkan. Lihat [pemetaan 13 paper V7](docs/adr/v7-evidence.md), [protokol V6](docs/adr/v6.md) serta [landasan riset](docs/RISET.md).
-3. **Apa isi repositori?** `src/` memuat pengendali dan penguji, `data/` memuat rencana dan tugas, `metadata/` mencatat asal data, `scripts/` menjalankan audit, `tests/` memeriksa regresi. Sumber Quarto berada di `reports/capstone.qmd` dan `reports/v7.qmd`.
+## How to reproduce the main results
 
-**Bahasa laporan.** Semua laporan yang dihasilkan (V9, V8 GPU, V8, Dory, V7, capstone, demo CPU dan replikasi penuh) memakai bahasa Inggris sebagai default (`lang: en`). Tambahkan `--lang id` pada skrip laporan atau reproduksi untuk versi bahasa Indonesia. Templat Indonesia disimpan sebagai `reports/*.id.qmd`, sedangkan templat default `reports/*.qmd` berbahasa Inggris. Dokumen di `docs/` tetap berbahasa Indonesia.
-4. **Hardware dan perangkat lunak apa yang diperlukan?** Git, Pixi 0.87.0, Windows x64 atau Linux x86_64 (glibc ≥ 2.28 untuk demo CPU). Perintah baku menggunakan CPU dan mengunduh bobot Qwen sekitar 1 GB, di luar ukuran paket. Siapkan internet saat pemasangan pertama. Tidak perlu kunci API atau Pi global. Replikasi GPU memerlukan Windows x64 dan GPU NVIDIA yang mendukung runtime CUDA 12.8. Lihat [lingkungan](docs/toolchain.md) dan [inferensi](docs/LIVE.md).
-5. **Bagaimana menjalankannya?** Klon revisi yang dinilai ke folder kosong. Perintah Git berikut berlaku setelah revisi itu tersedia pada cabang utama. Cocokkan SHA dengan revisi pengumpulan. Pada ZIP sumber, periksa checksum dan mulai dari langkah Pixi di dalam folder `TEOHE`.
+1. **What is tested?** Does choosing the local check budget separately for each profile save time and tokens per solution? V7 tests six strategies on two tasks on CPU. The V6 archive contains seven strategies on eight tasks for LFM3 and Nanbeige.
+2. **How does it relate to publication?** This is an unpublished capstone. See the [mapping of 13 V7 papers](docs/adr/v7-evidence.md), the [V6 protocol](docs/adr/v6.md) and the [research foundation](docs/RISET.md).
+3. **What is in the repository?** `src/` holds the controller and evaluator, `data/` holds plans and tasks, `metadata/` records data origin, `scripts/` runs audits, `tests/` checks regressions. The Quarto sources are in `reports/capstone.qmd` and `reports/v7.qmd`.
+
+**Report language.** All generated reports (V9, V8 GPU, V8, Dory, V7, capstone, CPU demo and full replication) use English as the default (`lang: en`). Add `--lang id` to the report or reproduction script for the Indonesian version. Indonesian templates are stored as `reports/*.id.qmd`, while the default `reports/*.qmd` templates are English. Documents in `docs/` remain in Indonesian.
+4. **What hardware and software are required?** Git, Pixi 0.87.0, Windows x64 or Linux x86_64 (glibc ≥ 2.28 for the CPU demo). The standard commands use CPU and download Qwen weights of about 1 GB, outside the package size. Prepare internet access for the first installation. No API key or global Pi is required. GPU replication requires Windows x64 and an NVIDIA GPU supporting the CUDA 12.8 runtime. See the [environment](docs/toolchain.md) and [inference](docs/LIVE.md).
+5. **How to run it?** Clone the evaluated revision into an empty folder. The following Git commands apply once that revision is available on the main branch. Match the SHA with the collection revision. For the source ZIP, verify the checksum and start from the Pixi step inside the `TEOHE` folder.
 
 ```sh
 git clone https://github.com/Aofsnorth/the-end-of-harness-engineering.git
@@ -30,146 +32,146 @@ pixi install --locked
 pixi run reproduce
 ```
 
-6. **Output apa yang diperiksa?** Buka `reports/v7.html`. Pastikan ID sesuai dengan terminal dan `reports/v7.json`. Periksa 6 percobaan persiapan, 12 evaluasi, panggilan model nyata, nol galat layanan dan keputusan validasi. Skor serta waktu boleh berubah. Demo V6 terpisah menghasilkan 14 percobaan baru di `logs/cpu-…-report/cpu.html`. Untuk arsip, cocokkan `reports/capstone.html` dengan `data/derived/v6.md`. V6 meluluskan 7/8 soal LFM3 dan 8/8 soal Nanbeige. Lihat [panduan demonstrasi tiga menit](docs/SIDANG.md) dan [lembar replikasi rekan](docs/REPRODUKSI-REKAN.md).
-7. **Bagaimana mengutip dan menghubungi penulis?** Gunakan tombol *Cite this repository* atau [CITATION.cff](CITATION.cff), sertakan hash Git dan kutip penelitian asal secara terpisah. Laporkan masalah lewat [GitHub Issues](https://github.com/Aofsnorth/the-end-of-harness-engineering/issues) dengan versi sistem dan pesan galat yang telah disamarkan.
+6. **What output is checked?** Open `reports/v7.html`. Make sure the ID matches the terminal and `reports/v7.json`. Check 6 preparation trials, 12 evaluations, real model calls, zero service errors and validation decisions. Scores and times may change. The separate V6 demo produces 14 new trials in `logs/cpu-…-report/cpu.html`. For the archive, match `reports/capstone.html` with `data/derived/v6.md`. V6 passes 7/8 LFM3 tasks and 8/8 Nanbeige tasks. See the [three-minute demonstration guide](docs/SIDANG.md) and [peer replication sheet](docs/REPRODUKSI-REKAN.md).
+7. **How to cite and contact the authors?** Use the *Cite this repository* button or [CITATION.cff](CITATION.cff), include the Git hash and cite the original research separately. Report issues via [GitHub Issues](https://github.com/Aofsnorth/the-end-of-harness-engineering/issues) with the system version and sanitized error messages.
 
-| Perintah | Pekerjaan yang dijalankan | Keluaran utama |
+| Command | Work it runs | Main output |
 |---|---|---|
-| `pixi run reproduce` | Analisis arsip, tes, audit, laporan dan dua eksperimen CPU berurutan | Keluaran tiga perintah berikut |
-| `pixi run v7-smoke` | Uji V7 dengan Qwen lokal, validasi kebijakan, replay dan uji manipulasi | `reports/v7.html`, `logs/v7-…-report/summary.json` |
-| `pixi run reproduce-offline` | Periksa hash, putar ulang jejak dan hitung ulang statistik tanpa memuat model | `reports/capstone.html`, `data/derived/` |
-| `pixi run reproduce-cpu` | Unduh atau periksa Qwen2.5-Coder-0.5B-Instruct, jalankan tujuh strategi pada dua soal dan audit hasil | `logs/cpu-…-report/cpu.html` |
-| `pixi run reproduce-full` | Analisis arsip, siapkan LFM3-1.7B dan Nanbeige4.3-3B, jalankan 112 percobaan baru di GPU dan bandingkan dengan arsip | `logs/<id>-report/replication.html` dan `comparison.json` |
-| `pixi run v7-live --config data/v7/pilot.json` | Pilot V7 terpisah di kedua model GPU secara bergantian | `logs/v7-…-report/v7.html` per model |
+| `pixi run reproduce` | Archive analysis, tests, audit, reports and two CPU experiments in sequence | Output of the next three commands |
+| `pixi run v7-smoke` | V7 test with local Qwen, policy validation, replay and manipulation tests | `reports/v7.html`, `logs/v7-…-report/summary.json` |
+| `pixi run reproduce-offline` | Verify hashes, replay traces and recompute statistics without loading a model | `reports/capstone.html`, `data/derived/` |
+| `pixi run reproduce-cpu` | Download or verify Qwen2.5-Coder-0.5B-Instruct, run seven strategies on two tasks and audit the results | `logs/cpu-…-report/cpu.html` |
+| `pixi run reproduce-full` | Archive analysis, prepare LFM3-1.7B and Nanbeige4.3-3B, run 112 new trials on GPU and compare with the archive | `logs/<id>-report/replication.html` and `comparison.json` |
+| `pixi run v7-live --config data/v7/pilot.json` | Separate V7 pilot on both GPU models in turn | `logs/v7-…-report/v7.html` per model |
 
-Demo CPU menguji jalur inferensi pada model dan sampel berbeda. Untuk mengulang pengukuran utama dari bobot asli, pilih `reproduce-full`. Setelah `pixi run inputs`, periksa prasyarat GPU dengan `pixi run --locked python scripts/reproduce_full.py --check-only`. Hasil baru tersimpan di `logs/`. Laporan tambahan `reports/index.html` dan `reports/slides.html` mencakup riwayat studi.
+The CPU demo tests the inference path on different models and samples. To repeat the main measurements from the original weights, choose `reproduce-full`. After `pixi run inputs`, check GPU prerequisites with `pixi run --locked python scripts/reproduce_full.py --check-only`. New results are stored in `logs/`. The additional reports `reports/index.html` and `reports/slides.html` cover the study history.
 
-### Ketersediaan data dan lisensi
+### Data availability and license
 
-`pixi run inputs` mengambil 26 log dan 26 berkas checksum dari [revisi publik tetap](https://github.com/Aofsnorth/the-end-of-harness-engineering/tree/d7fef4e/data), memeriksa [manifest SHA-256](metadata/raw-sha256.json) dan menjadikannya hanya-baca. Skrip mengutamakan objek Git lokal dan memakai HTTPS jika riwayat tidak tersedia. `reproduce-offline` berarti tanpa inferensi. Pada mesin baru, paket dan data yang belum tersedia tetap memerlukan jaringan. Untuk bekerja terputus, siapkan cache Pixi dan npm, lalu periksa data dengan `pixi run --locked python scripts/fetch_data.py --offline`. [Rincian pengarsipan](docs/adr/archived-inputs.md).
+`pixi run inputs` fetches 26 logs and 26 checksum files from a [fixed public revision](https://github.com/Aofsnorth/the-end-of-harness-engineering/tree/d7fef4e/data), verifies the [SHA-256 manifest](metadata/raw-sha256.json) and makes them read-only. The script prefers local Git objects and uses HTTPS if history is unavailable. `reproduce-offline` means without inference. On a new machine, packages and data that are not yet available still require network access. To work offline, prepare the Pixi and npm caches, then check the data with `pixi run --locked python scripts/fetch_data.py --offline`. [Archiving details](docs/adr/archived-inputs.md).
 
-Kode dan dokumentasi perangkat lunak mengikuti [MIT](LICENSE). Cuplikan Phaser menyertakan [MIT 2018](data/v6/js/license.txt) dan [MIT 2020](data/v6/js/LICENSE.md), QuixBugs menyertakan [MIT](data/v6/py/LICENSE). Teks penelitian dan log eksperimen belum memiliki lisensi terbuka tersendiri. Ketersediaan publik tidak memberikan izin tambahan untuk redistribusi. Lisensi model dan bahan pihak ketiga tetap mengikuti sumbernya. Bobot, kredensial dan cache tidak disertakan.
+Code and software documentation follow [MIT](LICENSE). Phaser snippets include [MIT 2018](data/v6/js/license.txt) and [MIT 2020](data/v6/js/LICENSE.md), QuixBugs includes [MIT](data/v6/py/LICENSE). Research text and experiment logs do not yet have a separate open license. Public availability does not grant additional permission for redistribution. Model licenses and third-party materials remain with their sources. Weights, credentials and caches are not included.
 
-## Versi, model dan batas penggunaan
+## Versions, models and usage limits
 
-**0.2.0** adalah versi perangkat lunak yang dicocokkan dengan `package.json`, `pixi.toml` dan `CITATION.cff` saat membuat paket. V4 hingga V7 menandai strategi. Akhiran `v7` pada ZIP menandai edisi penelitian, tanpa mengubah nomor rilis. Catat revisi sumber dengan `git rev-parse HEAD`.
+**0.2.0** is the software version matched with `package.json`, `pixi.toml` and `CITATION.cff` when building the package. V4 through V7 mark strategies. The `v7` suffix on the ZIP marks the research edition, without changing the release number. Record the source revision with `git rev-parse HEAD`.
 
-Kebijakan tidak memilih jawaban berdasarkan nama model, ID soal atau tabel jawaban. Ia dirancang khusus untuk satu ekspresi aritmetika JavaScript. Operator mutasi, batas, contoh dan aturan format bersifat tetap. Profil di [jalur transfer v4](docs/adr/portable.md) mendukung penambahan model teks Transformers yang kompatibel melalui [bagian 6](docs/LIVE.md). Jalur pengukuran resmi v5 dibatasi pada dua profil yang dibekukan. Tambahkan studi terpisah jika ingin menilai v5 dengan profil baru. Dukungan untuk format bobot, adapter atau agen berkakas lain belum otomatis tersedia.
+The policy does not select answers based on model name, task ID or answer table. It is designed specifically for one JavaScript arithmetic expression. Mutation operators, limits, examples and format rules are fixed. Profiles in the [v4 transfer path](docs/adr/portable.md) support adding compatible Transformers text models via [section 6](docs/LIVE.md). The official v5 measurement path is limited to two frozen profiles. Add a separate study to evaluate v5 with a new profile. Support for other weight formats, adapters or harness agents is not automatically available.
 
-## V6 pada cuplikan Phaser dan QuixBugs
+## V6 on Phaser and QuixBugs snippets
 
-**V6 mempertahankan seluruh enam keberhasilan V4 pada masing-masing model.** Pada LFM3, V6 menambah satu solusi sambil mengurangi waktu per solusi 61,4% dan token per solusi 68,5%. Pada Nanbeige, V6 menambah dua solusi serta mengurangi waktu per solusi 72,0% dan token per solusi 72,1%. Ini pengukuran eksploratif pada delapan tugas numerik yang sama. Satu tugas mengubah skor sebesar 12,5 poin persentase.
+**V6 preserves all six V4 successes on each model.** On LFM3, V6 adds one solution while reducing time per solution by 61.4% and tokens per solution by 68.5%. On Nanbeige, V6 adds two solutions and reduces time per solution by 72.0% and tokens per solution by 72.1%. These are exploratory measurements on the same eight numeric tasks. One task changes the score by 12.5 percentage points.
 
-| Strategi | LFM3 lulus | Detik/lulus | Token/lulus | Nanbeige lulus | Detik/lulus | Token/lulus |
+| Strategy | LFM3 passed | Seconds/solution | Tokens/solution | Nanbeige passed | Seconds/solution | Tokens/solution |
 |---|---:|---:|---:|---:|---:|---:|
-| Pi | 0/8 | NA | NA | 1/8 | 37,96 | 1.881,0 |
-| Retry | 1/8 | 227,17 | 9.975,0 | 1/8 | 126,83 | 7.670,0 |
-| Retry + format | 3/8 | 67,44 | 3.063,7 | 4/8 | 27,77 | 1.360,8 |
-| V4 | 6/8 | 37,15 | 1.531,8 | 6/8 | 17,98 | 907,2 |
-| V5 | 4/8 | 47,88 | 2.028,8 | 4/8 | 25,52 | 1.304,0 |
-| V6 lokal tanpa model | 5/8 | 0,17 | 0 | 5/8 | 0,17 | 0 |
-| **V6** | **7/8** | **14,35** | **482,4** | **8/8** | **5,03** | **252,8** |
+| Pi | 0/8 | NA | NA | 1/8 | 37.96 | 1,881.0 |
+| Retry | 1/8 | 227.17 | 9,975.0 | 1/8 | 126.83 | 7,670.0 |
+| Retry + format | 3/8 | 67.44 | 3,063.7 | 4/8 | 27.77 | 1,360.8 |
+| V4 | 6/8 | 37.15 | 1,531.8 | 6/8 | 17.98 | 907.2 |
+| V5 | 4/8 | 47.88 | 2,028.8 | 4/8 | 25.52 | 1,304.0 |
+| V6 local without model | 5/8 | 0.17 | 0 | 5/8 | 0.17 | 0 |
+| **V6** | **7/8** | **14.35** | **482.4** | **8/8** | **5.03** | **252.8** |
 
-Biaya mencakup seluruh kegagalan dan sekali kalibrasi per varian V6. NA berarti tidak ada solusi. [Strategi V6](src/v6/strategy.mts) mencari perubahan kecil pada kode awal, lalu pada draf pekerja dan kode awal secara bergiliran. Tiga tugas selesai sebelum permintaan pertama. Pada `py-lis`, aturan lokal menemukan jawaban pada kandidat ke-17 sehingga jatah awal 16 masih memicu panggilan yang sebenarnya dapat dihindari. Usulan urutan operator ditolak pada validasi. Manfaat pembelajaran urutan belum terbukti.
+Cost includes all failures and one calibration per V6 variant. NA means there is no solution. The [V6 strategy](src/v6/strategy.mts) searches for small changes in the initial code, then alternates between the worker draft and the initial code. Three tasks finish before the first request. On `py-lis`, local rules find the answer at candidate 17, so the initial budget of 16 still triggers a call that could actually be avoided. The proposed operator order was rejected in validation. The benefit of order learning has not been proven.
 
-Ke-112 percobaan menggunakan dua model lokal melalui Pi tanpa alat. Tujuh strategi memperoleh batas yang sama. Setiap soal menguji satu ekspresi JavaScript dengan lokasi yang diberikan termasuk ketika sumbernya Python. [Pemeriksaan tambahan](docs/adr/v6-integration.md) menguji jawaban akhir dalam fungsi asal dan memberi putusan yang sama. Uji McNemar eksak V6 melawan V4 menghasilkan p = 1,00 dan 0,50. Sampel ini belum mendukung kesimpulan umum tentang model lain, tugas repositori lengkap atau harness eksternal. Profil Transformers tambahan yang kompatibel memperoleh label `extension`.
+The 112 trials use two local models through Pi without tools. Seven strategies receive the same limits. Each task tests one JavaScript expression with the location given, including when the source is Python. [Additional checks](docs/adr/v6-integration.md) test the final answer inside the original function and give the same verdict. The exact McNemar test of V6 against V4 gives p = 1.00 and 0.50. This sample does not yet support general conclusions about other models, full repository tasks or external harnesses. Additional compatible Transformers profiles receive the `extension` label.
 
-Lihat [audit prompt dan replikasi](docs/adr/verified-reproduction.md), [protokol](docs/adr/v6.md), [katalog dan hash](data/v6/index.json), [analisis kegagalan](docs/STATUS.md), [panduan demonstrasi](docs/SIDANG.md), serta [cara mengulang inferensi](docs/LIVE.md). Sesudah reproduksi, telusuri dua contoh berikut.
+See the [prompt audit and replication](docs/adr/verified-reproduction.md), [protocol](docs/adr/v6.md), [catalog and hashes](data/v6/index.json), [failure analysis](docs/STATUS.md), [demonstration guide](docs/SIDANG.md) and [how to repeat inference](docs/LIVE.md). After reproduction, trace the two examples below.
 
 ```sh
 pixi run --locked node cli.mts explain-v6 data/v6/nanbeige.jsonl py-lis
 pixi run --locked node cli.mts explain-v6 data/v6/lfm3.jsonl py-root
 ```
 
-## Perbaikan lokal lebih awal pada 12 soal baru
+## Early local repair on 12 new tasks
 
-**TEOHE v5 menyamai Retry + format pada seluruh soal di kedua model dengan waktu dan token per keberhasilan yang lebih rendah.** Pada LFM3, v4 tetap meluluskan dua soal tambahan. Tabel merangkum inferensi lokal dengan Pi 1.12.0 tanpa alat. Seluruh 144 percobaan dan 327 panggilan selesai tanpa galat layanan. Waktu memuat model dikecualikan.
+**TEOHE v5 matches Retry + format on all tasks in both models with lower time and tokens per success.** On LFM3, v4 still passes two additional tasks. The table summarizes local inference with Pi 1.12.0 without tools. All 144 trials and 327 calls completed without service errors. Model loading time is excluded.
 
-| Model | Strategi | Lulus | Panggilan | Detik/lulus | Token/lulus |
+| Model | Strategy | Passed | Calls | Seconds/solution | Tokens/solution |
 |---|---|---:|---:|---:|---:|
 | LFM3 BF16 | Pi | 0/12 | 12 | NA | NA |
-| LFM3 BF16 | Retry | 1/12 | 47 | 274,62 | 15.069,0 |
-| LFM3 BF16 | Retry + format | 4/12 | 40 | 59,89 | 3.198,5 |
-| LFM3 BF16 | TEOHE v4 | 6/12 | 40 | 41,40 | 2.132,3 |
-| LFM3 BF16 | TEOHE v5 | 4/12 | 34 | 50,99 | 2.688,8 |
-| Nanbeige NF4 | Pi | 1/12 | 12 | 49,68 | 2.751,0 |
-| Nanbeige NF4 | Retry | 1/12 | 45 | 211,38 | 12.107,0 |
-| Nanbeige NF4 | Retry + format | 5/12 | 34 | 36,28 | 1.873,8 |
-| Nanbeige NF4 | TEOHE v4 | 5/12 | 34 | 38,56 | 1.873,8 |
-| Nanbeige NF4 | TEOHE v5 | 5/12 | 29 | 31,92 | 1.620,4 |
+| LFM3 BF16 | Retry | 1/12 | 47 | 274.62 | 15,069.0 |
+| LFM3 BF16 | Retry + format | 4/12 | 40 | 59.89 | 3,198.5 |
+| LFM3 BF16 | TEOHE v4 | 6/12 | 40 | 41.40 | 2,132.3 |
+| LFM3 BF16 | TEOHE v5 | 4/12 | 34 | 50.99 | 2,688.8 |
+| Nanbeige NF4 | Pi | 1/12 | 12 | 49.68 | 2,751.0 |
+| Nanbeige NF4 | Retry | 1/12 | 45 | 211.38 | 12,107.0 |
+| Nanbeige NF4 | Retry + format | 5/12 | 34 | 36.28 | 1,873.8 |
+| Nanbeige NF4 | TEOHE v4 | 5/12 | 34 | 38.56 | 1,873.8 |
+| Nanbeige NF4 | TEOHE v5 | 5/12 | 29 | 31.92 | 1,620.4 |
 
-Kontrol pencarian tanpa model meluluskan 1/12 di tiap blok. NA berarti rasio tidak terdefinisi karena nol keberhasilan. Waktu dan token per keberhasilan mencakup semua upaya gagal. Tidak ada pengukuran tagihan atau listrik. V5 menghemat panggilan dengan memeriksa kode awal sebelum memanggil model. Di kedua blok, satu keputusan tanpa model benar dan satu salah. Selisih tingkat keberhasilan vs Pi memiliki p eksak dua sisi 0,125 pada kedua model. Sampel ini belum membuktikan keunggulan umum.
+The no-model search control passes 1/12 in each block. NA means the ratio is undefined because there are zero successes. Time and tokens per success include all failed attempts. No billing or electricity measurements. V5 saves calls by checking the initial code before calling the model. In both blocks, one no-model decision is correct and one is wrong. The success-rate difference vs Pi has a two-sided exact p of 0.125 on both models. This sample does not yet prove general superiority.
 
-Jalankan `pixi run --locked node cli.mts explain-fresh data/fresh/lfm3.jsonl snap` untuk melihat satu kegagalan. [Protokol](docs/adr/fresh.md), [langkah pengukuran](docs/LIVE.md), [rekap milestone 11](docs/STATUS.md) dan [bahan sidang](docs/SIDANG.md) menjelaskan bukti dan batasnya. Perbandingan delapan CLI dan strategi di bawah memakai keluarga soal terdahulu. Bandingkan metode pada set yang sama.
+Run `pixi run --locked node cli.mts explain-fresh data/fresh/lfm3.jsonl snap` to view one failure. The [protocol](docs/adr/fresh.md), [measurement steps](docs/LIVE.md), [milestone 11 recap](docs/STATUS.md) and [defense materials](docs/SIDANG.md) explain the evidence and its limits. The comparison of eight CLIs and strategies below uses the earlier task family. Compare methods on the same set.
 
-## Hasil pada delapan konfigurasi
+## Results on eight configurations
 
-**TEOHE v4 dan Retry + format sama-sama menyelesaikan 10/12 soal.** Semua jalur menggunakan Nanbeige4.3-3B lokal dengan NF4, tanpa alat. Nama CLI menunjukkan perangkat lunak yang dipanggil. Model Claude, DeepSeek dan MiniMax milik penyedia tidak dipanggil.
+**TEOHE v4 and Retry + format both solve 10/12 tasks.** All paths use local Nanbeige4.3-3B with NF4, without tools. CLI names indicate the software invoked. Provider models Claude, DeepSeek and MiniMax are not called.
 
-| Konfigurasi | Lulus | Token/lulus | Detik/lulus | Galat CLI |
+| Configuration | Passed | Tokens/solution | Seconds/solution | CLI errors |
 |---|---:|---:|---:|---:|
-| Pi | 6/12 | 438,5 | 7,50 | 0 |
-| Retry | 6/12 | 1282,2 | 22,59 | 0 |
-| Retry + format | 10/12 | 482,3 | 9,00 | 0 |
-| TEOHE v4 | 10/12 | 482,3 | 8,98 | 0 |
-| Claude Code | 7/12 | 380,7 | 7,72 | 2 |
-| OpenCode | 4/12 | 1742,5 | 23,63 | 2 |
-| MiniMax Code | 5/12 | 2404,2 | 17,21 | 0 |
-| DeepSeek Harness | 5/12 | 794,6 | 13,81 | 1 |
+| Pi | 6/12 | 438.5 | 7.50 | 0 |
+| Retry | 6/12 | 1282.2 | 22.59 | 0 |
+| Retry + format | 10/12 | 482.3 | 9.00 | 0 |
+| TEOHE v4 | 10/12 | 482.3 | 8.98 | 0 |
+| Claude Code | 7/12 | 380.7 | 7.72 | 2 |
+| OpenCode | 4/12 | 1742.5 | 23.63 | 2 |
+| MiniMax Code | 5/12 | 2404.2 | 17.21 | 0 |
+| DeepSeek Harness | 5/12 | 794.6 | 13.81 | 1 |
 
-Pi dan keempat CLI eksternal diberi satu panggilan per soal. Tiga strategi berbasis Pi dapat melakukan hingga empat panggilan. Seluruh biaya termasuk upaya gagal dibagi jumlah lulus. Waktu pemuatan model dikecualikan. Tidak ada tarif atau konsumsi energi yang diukur. Kelima galat terjadi pada batas 96 token. Ini uji mode teks untuk soal pendek. Peringkatnya tidak memprediksi kinerja mode agent penuh atau model frontier.
+Pi and the four external CLIs get one call per task. The three Pi-based strategies can make up to four calls. All cost, including failed attempts, is divided by the number of passes. Model loading time is excluded. No rates or energy consumption are measured. All five errors occur at the 96-token limit. This is a text-mode test on short tasks. The ranking does not predict performance in full agent mode or frontier models.
 
-Jalankan `pixi run node cli.mts harness audit data/supplement/cli-nanbeige.jsonl` untuk mengaudit studi tersebut. Lihat [protokol](docs/adr/harness.md), [analisis format](docs/adr/harness-format.md), [pengukuran baru](docs/LIVE.md) dan [interpretasi](docs/STATUS.md). Laporan menyediakan grafik waktu dan token yang dapat dipilih.
+Run `pixi run node cli.mts harness audit data/supplement/cli-nanbeige.jsonl` to audit that study. See the [protocol](docs/adr/harness.md), [format analysis](docs/adr/harness-format.md), [new measurements](docs/LIVE.md) and [interpretation](docs/STATUS.md). The report provides selectable time and token charts.
 
-## Nanbeige4.3-3B dengan pengukuran Pi langsung
+## Nanbeige4.3-3B with direct Pi measurement
 
-Pada pengukuran dua blok yang memakai Nanbeige NF4, v4 lulus 10/12, Pi 6/12 dan Retry 6/12. Retry + format juga lulus 10/12. Seluruh tambahan kelulusan berasal dari pemformatan. V4 memerlukan 9,12 detik dan 482,3 token per keberhasilan, dibandingkan Pi 8,05 detik dan 438,5 token serta Retry 22,15 detik dan 1282,2 token. Hasil ini spesifik untuk 12 soal ekspresi JavaScript. Lihat [rancangan dan catatan pengulangan penuh](docs/adr/nanbeige.md).
+In the two-block measurement using Nanbeige NF4, v4 passes 10/12, Pi 6/12 and Retry 6/12. Retry + format also passes 10/12. All additional passes come from formatting. V4 requires 9.12 seconds and 482.3 tokens per success, compared with Pi 8.05 seconds and 438.5 tokens and Retry 22.15 seconds and 1282.2 tokens. These results are specific to 12 JavaScript expression tasks. See the [design and full repetition notes](docs/adr/nanbeige.md).
 
-## Hasil uji transfer pada dua model lokal
+## Transfer test results on two local models
 
-**TEOHE v4 menyelesaikan satu soal lebih banyak dari Retry pada LFM3 dan dua soal lebih banyak pada Qwen.** Semua metode menjalankan 12 soal ekspresi JavaScript yang sama di dalam studi ini. Setiap jawaban akhir harus lulus tiga contoh publik dan delapan kasus privat.
+**TEOHE v4 solves one more task than Retry on LFM3 and two more tasks on Qwen.** All methods run the same 12 JavaScript expression tasks in this study. Each final answer must pass three public examples and eight private cases.
 
-| Metode | LFM3-1.7B | Qwen2.5-Coder-0.5B-Instruct |
+| Method | LFM3-1.7B | Qwen2.5-Coder-0.5B-Instruct |
 |---|---:|---:|
 | Retry | 8/12 | 0/12 |
 | Retry + format | 9/12 | 0/12 |
 | TEOHE v4 | 9/12 | 2/12 |
-| Pencarian tanpa model | 2/12 | 2/12 |
+| No-model search | 2/12 | 2/12 |
 
-Retry meminta satu jawaban dan hingga tiga revisi berdasarkan hasil tes publik. V4 juga bisa mengambil ekspresi pertama dari teks yang gagal format. Bila semua upaya gagal, program menguji perubahan kecil pada draf dan kode awal. Bobot dan aturan strategi tetap selama eksperimen. V4 memakai 172 pemeriksaan publik pada LFM3 dan 416 pada Qwen. Retry memakai 30 dan 48. Batas maksimumnya sama, pekerjaan aktual berbeda.
+Retry requests one answer and up to three revisions based on public test results. V4 can also extract the first expression from text that fails formatting. If all attempts fail, the program tests small changes to the draft and initial code. Weights and strategy rules remain fixed during the experiment. V4 uses 172 public checks on LFM3 and 416 on Qwen. Retry uses 30 and 48. The maximum limits are the same; the actual work differs.
 
-Pada LFM3, pemformatan saja menyamai v4. Pada Qwen, pencarian tanpa model menyelesaikan dua soal yang sama dengan v4. Selisih terhadap Retry masih memiliki interval bootstrap 95% yang mencakup nol. Belum ada dasar menyimpulkan keunggulan umum, manfaat evolusi otomatis atau dukungan semua model. Baca [hasil terperinci](docs/STATUS.md), [batas adapter](docs/adr/portable.md) dan [rancangan eksperimen](docs/adr/transfer.md).
+On LFM3, formatting alone matches v4. On Qwen, no-model search solves the same two tasks as v4. The difference against Retry still has a 95% bootstrap interval that includes zero. There is not yet a basis to conclude general superiority, benefits of automatic evolution or support for all models. Read the [detailed results](docs/STATUS.md), [adapter limits](docs/adr/portable.md) and [experiment design](docs/adr/transfer.md).
 
-Untuk menunjukkan asal tambahan keberhasilan saat sidang, jalankan dua contoh berikut setelah reproduksi.
+To show the origin of the additional successes during the defense, run the two examples below after reproduction.
 
 ```sh
 pixi run node cli.mts explain-transfer data/raw/transfer-lfm3.jsonl overlap
 pixi run node cli.mts explain-transfer data/raw/transfer-qwen-coder.jsonl matrix
 ```
 
-## Konfirmasi terdahulu pada 12 soal lain
+## Earlier confirmation on 12 other tasks
 
-**TEOHE v3 menyelesaikan 2 soal, Pi 1 soal dan retry bersyarat 4 soal.** Selisih terhadap Pi berasal dari satu soal, `mirror`. TEOHE berhasil pada revisi pertama, sebelum pemilih kebijakan digunakan. Pada sepuluh kesempatan pemilih selalu mengirim pilihan 3. Tidak ada tambahan keberhasilan setelah langkah tersebut.
+**TEOHE v3 solves 2 tasks, Pi 1 task and conditional retry 4 tasks.** The difference against Pi comes from one task, `mirror`. TEOHE succeeds on the first revision, before the policy selector is used. On ten occasions the selector always sends choice 3. There are no additional successes after that step.
 
-| Metode | Lulus | Panggilan | Detik total | Detik per keberhasilan |
+| Method | Passed | Calls | Total seconds | Seconds per success |
 |---|---:|---:|---:|---:|
-| Pi | 1/12 | 12 | 66,6 | 66,6 |
-| Retry bersyarat | 4/12 | 43 | 260,4 | 65,1 |
-| TEOHE v3 | 2/12 | 43 | 210,2 | 105,1 |
+| Pi | 1/12 | 12 | 66.6 | 66.6 |
+| Conditional retry | 4/12 | 43 | 260.4 | 65.1 |
+| TEOHE v3 | 2/12 | 43 | 210.2 | 105.1 |
 
-Pi di sini memakai satu panggilan tanpa alat. Model LFM3-1.7B BF16 dan prompt awal sama di seluruh jalur. TEOHE melampaui Pi untuk jumlah soal yang lulus dalam sampel, dengan lebih banyak waktu dan token per keberhasilan. Satu kemenangan, sebelas seri dan tanpa kekalahan belum membuktikan keunggulan umum. Sepuluh seri terjadi karena kedua metode gagal.
+Pi here uses one call without tools. The LFM3-1.7B BF16 model and initial prompt are the same across all paths. TEOHE exceeds Pi in the number of tasks passed in the sample, with more time and tokens per success. One win, eleven ties and no losses do not yet prove general superiority. Ten ties occur because both methods fail.
 
-Setelah instalasi, jalankan `pixi run node cli.mts compare data/raw/confirm-lfm3.jsonl` untuk mengulang pemeriksaan dan menampilkan setiap pasangan. Baca [protokol](docs/adr/confirmation.md) dan [keterbatasan soal](docs/adr/confirmation-tasks.md). Versi v3 adalah nama strategi dalam rilis 0.2.0. Bobot model tetap sama.
+After installation, run `pixi run node cli.mts compare data/raw/confirm-lfm3.jsonl` to repeat the check and display each pair. Read the [protocol](docs/adr/confirmation.md) and [task limitations](docs/adr/confirmation-tasks.md). v3 is a strategy name in release 0.2.0. The model weights remain the same.
 
-## Temuan pilot
+## Pilot findings
 
-Tiga soal pengembangan dijalankan tiga kali per konfigurasi pada LiquidAI/LFM3-1.7B BF16. Pi dan kontrol retry masing-masing berhasil 3 dari 9 kali. Pi dengan ObservationPack dan TEOHE masing-masing berhasil 0 dari 9 kali. Kesembilan usulan TEOHE gagal kontrak format. Pengulangan berasal dari tiga soal yang sama. **Belum ada bukti evolusi mengungguli retry.** Percobaan lanjutan, termasuk perubahan kode kebijakan yang valid lalu dibatalkan, tercatat terpisah. Waktu pilot pertama juga terpengaruh aktivitas pemasangan dependensi uji. Lihat [kronologi dan batas](docs/STATUS.md).
+Three development tasks are run three times per configuration on LiquidAI/LFM3-1.7B BF16. Pi and the retry control each succeed 3 of 9 times. Pi with ObservationPack and TEOHE each succeed 0 of 9 times. All nine TEOHE proposals fail the format contract. The repetitions come from the same three tasks. **There is not yet evidence that evolution beats retry.** Follow-up experiments, including valid policy code changes that were then reverted, are recorded separately. The first pilot's time was also affected by test dependency installation activity. See the [chronology and limits](docs/STATUS.md).
 
-### Uji lanjutan 30 Desember
+### December 30 follow-up test
 
-Pada [18 percobaan dengan revisi setara](docs/adr/matched.md), dua strategi meminta usulan kebijakan yang sama. Ketika instruksi dipakai, pekerja lulus 2/6. Ketika instruksi ditahan, pekerja lulus 4/6. Retry langsung juga lulus 4/6 dengan lebih sedikit panggilan. Perbedaan muncul pada dua ulangan satu soal. Hasil ini berlaku pada tiga soal pengembangan dengan Pi tanpa ekstensi. [Pengukuran batch GPU](docs/adr/batch.md) berdiri sendiri.
+In the [18 trials with matched revisions](docs/adr/matched.md), two strategies request the same policy proposal. When the instruction is used, the worker passes 2/6. When the instruction is withheld, the worker passes 4/6. Direct retry also passes 4/6 with fewer calls. The difference appears in two repetitions of one task. These results apply to three development tasks with Pi without extensions. [GPU batch measurements](docs/adr/batch.md) stand separately.
 
-Untuk memeriksa satu percobaan nyata tanpa memuat model, jalankan
+To audit one real trial without loading a model, run
 
 ```sh
 pixi run node cli.mts audit data/raw/pilot-lfm3.jsonl
@@ -184,42 +186,42 @@ pixi run node cli.mts quix replay data/raw/quix-lfm3.jsonl
 pixi run node cli.mts learn replay data/raw/router-lfm3.jsonl
 ```
 
-Pada arsip `bounded`, cari `policy.template.selection` di tugas `sheets`. Model memilih cara memeriksa jawaban. Pengendali menyusun fungsi dari pilihan tersebut, menguji kedua cabang dan meminta pekerja mencoba lagi. Jawaban tetap gagal pada jumlah label yang tidak habis dibagi, sehingga perubahan ditolak. Ini berbeda dari hanya meminta jawaban kedua.
+In the `bounded` archive, find `policy.template.selection` in task `sheets`. The model chooses how to check the answer. The controller builds a function from that choice, tests both branches and asks the worker to try again. The answer still fails on a label count that does not divide evenly, so the change is rejected. This differs from merely requesting a second answer.
 
-## Cara kerja
+## How it works
 
 ```mermaid
 flowchart TD
-    A[CLI dan manifest] --> B[Pengendali kuota]
-    B --> C[Strategi dan pekerja]
-    C --> D[Pi atau Pi dengan ObservationPack]
-    D --> E[LFM3 lokal]
-    E --> F[Patch JavaScript di QuickJS Wasm]
-    F --> G[Tes pengembangan]
-    G --> H[Usul perubahan dan uji ulang]
-    H --> I[Terima atau pulihkan induk]
-    I --> J[Penguji privat]
-    J --> K[Arsip, replay dan laporan]
+    A[CLI and manifest] --> B[Quota controller]
+    B --> C[Strategy and worker]
+    C --> D[Pi or Pi with ObservationPack]
+    D --> E[Local LFM3]
+    E --> F[JavaScript patch in QuickJS Wasm]
+    F --> G[Development tests]
+    G --> H[Propose change and retest]
+    H --> I[Accept or restore parent]
+    I --> J[Private evaluator]
+    J --> K[Archive, replay and reports]
 ```
 
-Hanya strategi adaptif melewati langkah perubahan. Pekerja menerima deskripsi dan umpan balik pengembangan. Tes privat, anggaran dan skor tidak diekspos sebagai alat. Program yang dapat diedit terbatas pada ekspresi terkontrol. Tidak ada akses shell untuk kode usulan model.
+Only adaptive strategies pass through the change step. The worker receives the description and development feedback. Private tests, budget and score are not exposed as tools. The editable program is limited to controlled expressions. There is no shell access for model-proposed code.
 
-| Lokasi | Kegunaan |
+| Location | Purpose |
 |---|---|
-| [Peta 13 paper](docs/RISET.md) dan [keputusan](docs/adr/) | Hubungan metode dengan sumber primer, bukti pembanding dan batas adopsi |
-| [Strategi](src/strategies.mts), [evolusi](src/evolution/), [tim](src/teams/) | Definisi pembanding, biaya dan mekanisme pembelajaran |
-| [Pengendali](src/controller.mts) dan [penilai](src/evaluator.mts) | Reservasi, replay, tes publik dan privat |
-| [Strategi adaptif](src/adaptive.mts), [konfirmasi](src/confirmation/) dan [rencana terkunci](data/confirmation-plan.json) | Pi, revisi bersyarat, TEOHE v3, biaya dan perbandingan berpasangan |
-| [Transfer](src/transfer/), [adapter](docs/adr/portable.md) dan [protokol v4](docs/adr/transfer.md) | Perbandingan dengan Retry, pemformatan dan pencarian tanpa model pada dua profil |
-| [Katalog](data/index.json), [manifest data mentah](metadata/raw-sha256.json) | Pilihan percobaan lengkap dan checksum. Hasil baru di `logs/` tidak otomatis dimasukkan |
-| `data/derived/` | Ringkasan, CSV percobaan utama, materi Quarto dan hash hasil |
-| [Pembelajaran](docs/learning.md) dan [latihan sidang](docs/SIDANG.md) | B3, B4, C3 dan pertanyaan untuk dijelaskan sendiri |
-| [Bantuan AI](docs/AI.md), [sitasi](CITATION.cff), [lisensi](LICENSE) | Asal kontribusi, pengutipan dan batas lisensi |
+| [Map of 13 papers](docs/RISET.md) and [decisions](docs/adr/) | Relation of methods to primary sources, comparison evidence and adoption limits |
+| [Strategies](src/strategies.mts), [evolution](src/evolution/), [teams](src/teams/) | Definitions of baselines, cost and learning mechanisms |
+| [Controller](src/controller.mts) and [evaluator](src/evaluator.mts) | Reservation, replay, public and private tests |
+| [Adaptive strategies](src/adaptive.mts), [confirmation](src/confirmation/) and [locked plan](data/confirmation-plan.json) | Pi, conditional revision, TEOHE v3, cost and paired comparison |
+| [Transfer](src/transfer/), [adapter](docs/adr/portable.md) and [v4 protocol](docs/adr/transfer.md) | Comparison with Retry, formatting and no-model search on two profiles |
+| [Catalog](data/index.json), [raw data manifest](metadata/raw-sha256.json) | Selection of complete trials and checksums. New results in `logs/` are not automatically included |
+| `data/derived/` | Summaries, main trial CSVs, Quarto materials and result hashes |
+| [Learning](docs/learning.md) and [defense practice](docs/SIDANG.md) | B3, B4, C3 and questions to explain yourself |
+| [AI assistance](docs/AI.md), [citation](CITATION.cff), [license](LICENSE) | Origin of contributions, citation and license limits |
 
-## Validasi
+## Validation
 
-Paket `TEOHE-0.2.0-v7-submission.zip` memuat bahan reproduksi, keluaran analisis, laporan dan presentasi. Setelah ekstraksi, buka `TEOHE/reports/v7.html` dan `TEOHE/reports/capstone.html`. Paket `TEOHE-0.2.0-v7-source.zip` hanya berisi bahan reproduksi. Keduanya mengecualikan bobot dan log baru. Lihat [cara membuat dan memverifikasi paket](docs/V7.md#paket).
+The `TEOHE-0.2.0-v7-submission.zip` package contains reproduction materials, analysis output, reports and presentation. After extraction, open `TEOHE/reports/v7.html` and `TEOHE/reports/capstone.html`. The `TEOHE-0.2.0-v7-source.zip` package contains only reproduction materials. Both exclude weights and new logs. See [how to build and verify packages](docs/V7.md#paket).
 
-`pixi run check` menjalankan pemeriksaan tipe strict, format, lint dan tes. `pixi run demo` adalah simulasi. `pixi run smoke` dan `pixi run integration` memerlukan Pi dan ekstensi, tetapi menggunakan HTTP sintetis. Lihat [uji empat mekanisme SoL-Pi](docs/adr/sol-components.md) dan [port nonresmi QuixBugs](docs/adr/quix.md).
+`pixi run check` runs strict type checks, formatting, lint and tests. `pixi run demo` is a simulation. `pixi run smoke` and `pixi run integration` require Pi and extensions, but use synthetic HTTP. See the [test of four SoL-Pi mechanisms](docs/adr/sol-components.md) and [unofficial QuixBugs port](docs/adr/quix.md).
 
-Pada Windows, `pwsh -File scripts/verify-clean.ps1 -Offline` menyiapkan dua clone lokal dari HEAD dengan salinan berkas kerja yang belum di-commit, menginstal lingkungan masing-masing dari cache dan membandingkan hash data turunan. Skrip tidak membuat commit atau memublikasikan apa pun. Untuk CI di mesin lain, salinan sumber harus menyertakan seluruh berkas baru yang terlihat oleh Git. Hasil Windows tidak menjamin Linux lulus.
+On Windows, `pwsh -File scripts/verify-clean.ps1 -Offline` prepares two local clones of HEAD with a copy of uncommitted working files, installs each environment from cache and compares derived data hashes. The script does not commit or publish anything. For CI on another machine, the source copy must include all new files visible to Git. Windows results do not guarantee that Linux passes.
