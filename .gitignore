@@ -18,9 +18,14 @@ data/v7/*.jsonl*
 logs/
 /reports/*
 !/reports/capstone.qmd
+!/reports/capstone.id.qmd
 !/reports/v7.qmd
+!/reports/v7.id.qmd
 !/reports/dory.qmd
+!/reports/dory.id.qmd
 !/reports/v8-gpu.qmd
+!/reports/v8-gpu.id.qmd
 !/reports/v9.qmd
+!/reports/v9.id.qmd
 .env*
 *.tsbuildinfo

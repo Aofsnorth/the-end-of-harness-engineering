@@ -12,6 +12,7 @@ from zipfile import ZipFile
 from audit_transfer import require
 from audit_v7 import unique
 from replica_setup import ROOT, local_path
+from report_lang import add_argument
 
 
 def restore(root, archive=None):
@@ -63,5 +64,7 @@ def restore(root, archive=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, help="Path to the unchanged V8 GPU evidence ZIP")
-    ids = restore(ROOT, parser.parse_args().archive)
-    subprocess.run([sys.executable, "scripts/report_v8_gpu.py", *ids], cwd=ROOT, check=True)
+    add_argument(parser)
+    args = parser.parse_args()
+    ids = restore(ROOT, args.archive)
+    subprocess.run([sys.executable, "scripts/report_v8_gpu.py", "--lang", args.lang, *ids], cwd=ROOT, check=True)

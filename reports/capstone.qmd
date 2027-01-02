@@ -1,29 +1,29 @@
 ---
-title: "TEOHE · Reproduksi hasil utama"
-subtitle: "Biaya per perbaikan yang lolos pengujian"
-lang: id
+title: "TEOHE · Reproducing the main results"
+subtitle: "Cost per repair that passes the tests"
+lang: en
 format:
   html:
     embed-resources: true
     theme: cosmo
     toc: true
-    toc-title: "Isi laporan"
+    toc-title: "Report contents"
     css: ../report/report.css
 filters:
   - ../report/capstone.lua
 ---
 
-## Pertanyaan penelitian
+## Research question
 
-Dapatkah strategi V6 mempertahankan semua solusi V4 sekaligus mengurangi waktu dan token per solusi? Perbandingan ini memakai operasi numerik yang diadaptasi dari fungsi Phaser dan QuixBugs. Lokasi perbaikan sudah diberikan. Semua metode pada model yang sama berbagi batas dan penilai. Setiap soal dinilai satu kali per metode dan model.
+Can the V6 strategy preserve all V4 solutions while reducing time and tokens per solution? This comparison uses numeric operations adapted from Phaser functions and QuixBugs. The repair location is given. All methods on the same model share limits and an evaluator. Each task is graded once per method and model.
 
-Laporan ini menghitung ulang **pengukuran GPU yang diarsipkan**. Hasil inferensi yang baru dijalankan tersimpan terpisah di `logs/` dengan identitas tiap percobaan. Durasi tugas memuat biaya seluruh upaya yang gagal. Untuk masing-masing jalur V6, penghitungan per solusi juga menambahkan kalibrasi sekali. NA berarti tidak ada solusi atau pemakaian tidak diketahui.
+This report recomputes **archived GPU measurements**. New inference results are stored separately in `logs/` with an identity for each trial. Task duration includes the cost of all failed attempts. For each V6 path, per-solution figures also add one calibration. NA means there is no solution or usage is unknown.
 
 ::: {#v6-results}
 :::
 
-## Cakupan bukti
+## Scope of evidence
 
-Perbedaan yang tercatat bersifat eksploratif. Soal dari proyek yang sama dapat berkorelasi. Uji McNemar eksak dua sisi hanya menggunakan pasangan yang hasilnya berbeda. Kesamaan status tidak menjamin teks atau durasi yang sama. Waktu pemuatan model, tagihan API dan biaya listrik berada di luar pengukuran ini.
+The recorded differences are exploratory. Tasks from the same project can be correlated. The two-sided exact McNemar test uses only pairs with different outcomes. Equal status does not guarantee equal text or duration. Model loading time, API billing and electricity cost are outside these measurements.
 
-Sumber data, checksum dan asal setiap cuplikan tersedia di `metadata/raw-sha256.json`, `data/v6/index.json` dan `docs/adr/v6.md`. Pemeriksaan fungsi asal tidak memberikan umpan balik ke pekerja. Protokol dan batasnya dijelaskan di `docs/adr/v6-integration.md`. Kode, pengujian dan penyusunan laporan dibantu Codex.
+Data sources, checksums and the origin of each snippet are available in `metadata/raw-sha256.json`, `data/v6/index.json` and `docs/adr/v6.md`. Function checks on the original source give no feedback to the worker. The protocol and its limits are described in `docs/adr/v6-integration.md`. Code, tests and report preparation were assisted by Codex.

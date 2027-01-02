@@ -15,7 +15,7 @@ pixi install --locked
 pixi run --locked dory-reproduce
 ```
 
-Untuk arsip di lokasi lain tambahkan `--archive JALUR_ZIP`. Skrip memverifikasi isi sebelum memulihkan berkas yang hilang sebagai hanya-baca. Berkas lama dengan checksum berbeda menghentikan proses. Node mengulang penilaian dan Python menghitung ulang hasil, lalu Quarto merender `reports/dory-<hash>/hasil.html` dan `hasil.json`. Nama direktori mengikuti isi dan versi alat. Periksa empat blok, 252 slot, 257 panggilan, nol galat dan 51 perbandingan berpasangan. Salinan bersih untuk replay hanya memerlukan Pixi dan bukti ini setelah dependensi terpasang.
+Untuk arsip di lokasi lain tambahkan `--archive JALUR_ZIP`. Skrip memverifikasi isi sebelum memulihkan berkas yang hilang sebagai hanya-baca. Berkas lama dengan checksum berbeda menghentikan proses. Node mengulang penilaian dan Python menghitung ulang hasil, lalu Quarto merender `reports/dory-<hash>/hasil.html` dan `hasil.json`. Nama direktori mengikuti isi dan versi alat. Laporan default berbahasa Inggris; tambahkan `--lang id` untuk templat `reports/dory.id.qmd` berbahasa Indonesia. Periksa empat blok, 252 slot, 257 panggilan, nol galat dan 51 perbandingan berpasangan. Salinan bersih untuk replay hanya memerlukan Pixi dan bukti ini setelah dependensi terpasang.
 
 Keempat log mencatat perubahan lokal pada revisi dasar `01af84a` saat inferensi. Protokol mencatat hash sumber yang dipakai. Pengujian dari clone bersih memeriksa replay. Pengulangan inferensi baru dan replikasi oleh rekan adalah pemeriksaan terpisah.
 

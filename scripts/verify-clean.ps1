@@ -17,7 +17,7 @@ try {
         git clone --local --no-hardlinks --quiet -- . $path
         if ($LASTEXITCODE -ne 0) { throw 'Cannot clone local HEAD' }
         foreach ($file in $files) {
-            if ($file -cnotin 'reports/capstone.qmd','reports/v7.qmd','reports/dory.qmd','reports/v8-gpu.qmd','reports/v9.qmd' -and $file -match '(^|/)(TEOHE-Codex|AGENTS.md|\.local|\.pixi|node_modules|logs|reports|\.env[^/]*)(/|$)') { throw "Excluded file $file" }
+            if ($file -cnotin 'reports/capstone.qmd','reports/capstone.id.qmd','reports/v7.qmd','reports/v7.id.qmd','reports/dory.qmd','reports/dory.id.qmd','reports/v8-gpu.qmd','reports/v8-gpu.id.qmd','reports/v9.qmd','reports/v9.id.qmd' -and $file -match '(^|/)(TEOHE-Codex|AGENTS.md|\.local|\.pixi|node_modules|logs|reports|\.env[^/]*)(/|$)') { throw "Excluded file $file" }
             $from = Join-Path $root $file
             $to = Join-Path $path $file
             if ((Get-Item -LiteralPath $from).LinkType) { throw "Unexpected link $file" }

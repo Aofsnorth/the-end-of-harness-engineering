@@ -1,14 +1,14 @@
 ---
-title: "TEOHE V9 · Delapan soal yang sama"
-subtitle: "Apakah V9 mempertahankan solusi V7 Hybrid dan V8 dengan biaya lebih rendah?"
-lang: id
+title: "TEOHE V9 · The same eight tasks"
+subtitle: "Does V9 preserve V7 Hybrid and V8 solutions at lower cost?"
+lang: en
 format:
   html:
     theme: cosmo
     page-layout: full
     embed-resources: true
     toc: true
-    toc-title: Bagian
+    toc-title: Contents
     toc-depth: 2
 ---
 
@@ -20,28 +20,28 @@ main thead { background-color: #e4f1ee }
 main code { overflow-wrap: anywhere }
 </style>
 
-**Bandingkan hasil dalam satu panel.** Setiap strategi memperbaiki satu ekspresi JavaScript pada delapan soal yang sama. Penguji akhir bekerja terpisah dari umpan balik yang diterima strategi.
+**Compare results in one panel.** Each strategy repairs a single JavaScript expression on the same eight tasks. The final evaluator works separately from the feedback received by the strategy.
 
-- **V7 Hybrid** menjalankan Pi dan mencoba hingga 16 pemeriksaan awal. Jatah ini tetap. Studi ini tidak menguji pemilihan kebijakan adaptif V7.
-- **V8** mencoba hingga 32 pemeriksaan awal dan mengirim instruksi singkat langsung ke model.
-- **V9** mempertahankan pencarian V8 dan memakai pesan sistem Pi yang dinormalisasi seperti pada V7 Hybrid. Pengendali mengirim permintaan langsung tanpa meluncurkan proses Pi.
+- **V7 Hybrid** runs Pi and tries up to 16 initial checks. This budget is fixed. This study does not test V7 adaptive policy selection.
+- **V8** tries up to 32 initial checks and sends a short instruction directly to the model.
+- **V9** keeps the V8 search and uses the normalized Pi system message as in V7 Hybrid. The controller sends requests directly without launching a Pi process.
 
 <!-- V9_OVERVIEW --><!-- V9_RESULTS -->
 
-## Cara membaca biaya dan kualitas
+## How to read cost and quality
 
-**Lokal** menghitung solusi yang lulus tanpa memanggil model. Solusi lain juga dapat memanfaatkan pemeriksaan lokal. **Panggilan** menghitung permintaan terkirim. **Token teramati** mencakup masukan dan keluaran pada semua respons dengan data penggunaan, termasuk upaya yang gagal. Token cache sudah termasuk di masukan. Pada simulasi jejak, panggilan dan token V9 berasal dari respons arsip yang dipakai kembali.
+**Local** counts solutions that pass without calling a model. Other solutions may also use local checks. **Calls** counts sent requests. **Observed tokens** cover input and output across all responses with usage data, including failed attempts. Cached tokens are already included in input. In trace simulation, V9 calls and tokens come from reused archived responses.
 
-Biaya per solusi memakai jumlah solusi yang lulus sebagai pembagi. Waktu mencakup pemanggilan klien, pemeriksaan, verifikasi akhir dan satu kalibrasi per strategi. Pengukuran mengecualikan unduhan, pemuatan bobot dan pembuatan laporan. NA berarti data tidak tersedia, pembagi nol, atau strategi dikecualikan. Galat operasi tetap tercatat. Strategi dengan galat tidak ikut perbandingan kualitas maupun biaya per solusi.
+Cost per solution uses the number of passing solutions as the divisor. Time covers client invocations, checks, final verification and one calibration per strategy. Measurements exclude downloads, weight loading and report generation. NA means data is unavailable, the divisor is zero, or the strategy is excluded. Operation errors remain recorded. Strategies with errors are excluded from both quality and per-solution cost comparisons.
 
-Kolom **Tambah** memuat soal yang hanya lulus pada V9. **Hilang** memuat soal yang hanya lulus pada pembanding. **Seri** mencakup soal yang sama-sama lulus dan sama-sama gagal. Tidak kehilangan solusi pada sampel ini belum membuktikan kesetaraan secara umum. Setiap pasangan konfigurasi dan soal memiliki satu pengamatan. Delapan soal pernah digunakan pada studi sebelumnya.
+The **Gained** column lists tasks that pass only on V9. **Lost** lists tasks that pass only on the comparator. **Ties** covers tasks that both pass and both fail. Losing no solutions on this sample does not prove general equivalence. Each configuration and task pair has one observation. These eight tasks were used in earlier studies.
 
-Identitas yang dilaporkan gateway dan angka token dari penyedia tidak membuktikan revisi bobot atau tarif. Perbedaan instruksi, beban mesin dan jumlah permintaan dapat memengaruhi waktu. Angka biaya tidak mengukur tagihan atau konsumsi listrik.
+Gateway-reported identities and provider token figures do not prove weight revisions or rates. Differences in instructions, machine load and request count can affect time. Cost figures do not measure billing or electricity consumption.
 
-## Bukti dan reproduksi
+## Evidence and reproduction
 
-Setelah dependensi, data dan log tersedia, gunakan perintah berikut untuk memeriksa SHA-256, memutar ulang keputusan V9 dengan Node dan menghitung ulang hasil dengan Python. Langkah ini tidak memanggil API atau memuat model. Berkas `hasil.json` memuat rincian penggunaan, hasil per soal dan perbandingan berpasangan.
+Once dependencies, data and logs are available, use the following command to check SHA-256 digests, replay V9 decisions with Node and recompute results with Python. This step does not call an API or load a model. The `hasil.json` file contains usage details, per-task results and paired comparisons.
 
 <!-- V9_EVIDENCE -->
 
-[Rubrik capstone Khan Lab](https://khanlab.bio/cbio7501-f26/assessment/capstone-rubric.html) juga menilai pengujian dari salinan bersih dan replikasi oleh rekan. Laporan ini mendokumentasikan pemeriksaan log.
+The [Khan Lab capstone rubric](https://khanlab.bio/cbio7501-f26/assessment/capstone-rubric.html) also assesses testing from a clean copy and replication by peers. This report documents the log checks.

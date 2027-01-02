@@ -18,7 +18,7 @@ pixi install --locked
 pixi run --locked v8-gpu-reproduce
 ```
 
-Gunakan `--archive JALUR_ZIP` untuk arsip di lokasi lain. Skrip memeriksa arsip dan menyalin hanya log yang hilang. Berkas lama yang berbeda menghentikan proses. Perintah ini tidak menjalankan model atau klien. Laporan Quarto akan muncul di `reports/v8-gpu-<hash>/hasil.html` bersama `hasil.json`. Nama folder bergantung pada isi dan versi alat.
+Gunakan `--archive JALUR_ZIP` untuk arsip di lokasi lain. Skrip memeriksa arsip dan menyalin hanya log yang hilang. Berkas lama yang berbeda menghentikan proses. Perintah ini tidak menjalankan model atau klien. Laporan Quarto akan muncul di `reports/v8-gpu-<hash>/hasil.html` bersama `hasil.json`. Nama folder bergantung pada isi dan versi alat. Laporan default berbahasa Inggris; tambahkan `--lang id` untuk templat `reports/v8-gpu.id.qmd` berbahasa Indonesia.
 
 ## Menjalankan inferensi baru
 

@@ -190,8 +190,11 @@ class ReportTests(unittest.TestCase):
             run = report_dory.prepare(example(1) | invalid)
             self.assertFalse(run["complete"])
             text = report_dory.results([run], [])
-            self.assertIn("Dikecualikan", text)
-            self.assertNotIn("Token/lulus", text)
+            self.assertIn("Excluded", text)
+            self.assertNotIn("Tokens/pass", text)
+            indonesian = report_dory.results([run], [], "id")
+            self.assertIn("Dikecualikan", indonesian)
+            self.assertNotIn("Token/lulus", indonesian)
 
     def test_incompatible_runs_and_inconsistent_costs_rejected(self):
         before = report_dory.prepare(example(1))

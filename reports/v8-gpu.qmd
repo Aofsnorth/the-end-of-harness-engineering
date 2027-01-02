@@ -1,14 +1,14 @@
 ---
-title: "TEOHE V8 pada GPU lokal"
-subtitle: "Berapa banyak soal yang lulus, dan berapa biaya tiap solusi?"
-lang: id
+title: "TEOHE V8 on local GPU"
+subtitle: "How many tasks pass, and what does each solution cost?"
+lang: en
 format:
   html:
     theme: cosmo
     page-layout: full
     embed-resources: true
     toc: true
-    toc-title: Bagian
+    toc-title: Contents
     toc-depth: 2
 ---
 
@@ -20,30 +20,30 @@ main table { font-size: .93rem; font-variant-numeric: tabular-nums }
 main code { overflow-wrap: anywhere }
 </style>
 
-Studi ini membandingkan strategi perbaikan satu ekspresi JavaScript. **Bandingkan strategi pada model dan kumpulan soal yang sama.** Tiap klien memakai bobot lokal yang sama dalam satu eksekusi. Nama klien menunjukkan perangkat lunak yang mengirim teks. Alat bawaan klien dinonaktifkan.
+This study compares strategies for repairing a single JavaScript expression. **Compare strategies on the same model and task set.** Each client uses the same local weights within one run. Client names identify the software that sends the text. Built-in client tools are disabled.
 
 <!-- GPU_RESULTS -->
 
-## Cara membaca pengukuran
+## How to read the measurements
 
-**Satu slot** adalah satu tugas pada satu konfigurasi. Enam strategi inti masing-masing mengerjakan delapan soal. Lima klien tambahan masing-masing mengerjakan tiga soal yang sama dengan strategi inti. Totalnya 63 slot unik per eksekusi. Panel tiga soal menggunakan kembali 18 pengamatan dari panel inti. Jangan menjumlahkan kedua panel.
+**One slot** is one task on one configuration. The six core strategies each work on eight tasks. Five additional clients each work on the same three tasks as the core strategies. That makes 63 unique slots per run. The three-task panel reuses 18 observations from the core panel. Do not add the two panels together.
 
-**Lokal** menghitung solusi yang lolos penguji akhir tanpa panggilan model. Pada slot yang memanggil model, pengendali juga dapat mencari atau memperbaiki ekspresi. Gunakan **Langsung** untuk melihat hasil satu jawaban model per soal dengan instruksi singkat.
+**Local** counts solutions that pass the final evaluator without a model call. On slots that call a model, the controller can also search or repair the expression. Use **Direct** to see the result of one model answer per task with a short instruction.
 
-**Biaya per solusi** membagi seluruh biaya, termasuk upaya gagal, dengan jumlah solusi yang lolos penguji akhir. Token mencakup masukan dan keluaran. Waktu mencakup panggilan, proses klien, pemeriksaan lokal dan verifikasi akhir. Biaya tiap strategi V6, V7 Hybrid dan V8 memuat satu kalibrasi di masing-masing panel. Ringkasan waktu satu eksekusi menghitung setiap slot dan satu kali kalibrasi aktual. NA menandai pembagi nol atau metrik yang tidak tersedia.
+**Cost per solution** divides all cost, including failed attempts, by the number of solutions that pass the final evaluator. Tokens cover input and output. Time covers calls, client processes, local checks and final verification. The cost of each V6, V7 Hybrid and V8 strategy includes one calibration in each panel. The run time summary counts every slot and one actual calibration. NA marks a zero divisor or an unavailable metric.
 
-## Rancangan dan batas kesimpulan
+## Design and limits of the conclusions
 
-- Pada jalur Langsung, Pi dan lima klien tambahan, model menjawab sekali. Retry dapat meminta revisi dari hasil pemeriksaan contoh publik. Penguji akhir bekerja terpisah.
-- V6 dan V7 Hybrid mencoba hingga 16 pemeriksaan awal. V8 memakai hingga 32 pemeriksaan awal dan mengirim instruksi singkat langsung ke model. Selisih waktu atau token dapat mencerminkan perubahan instruksi, jumlah pemeriksaan, dan biaya peluncuran klien secara bersamaan.
-- Dekode menggunakan pilihan token paling mungkin, konteks 4.096 token, dan batas 96 token keluaran per panggilan. Setiap slot memiliki batas 180 detik, empat panggilan dan 64 pemeriksaan. Anggaran satu model mencapai 252 panggilan dan 1.032.192 token. Kolom **Terpotong** menghitung respons yang berhenti pada batas keluaran.
-- Masing-masing konfigurasi diuji sekali per tugas. Soalnya sudah pernah dipakai pada V6. Pada panel bersama, satu soal mengubah persentase lulus sebesar sepertiga. Perbedaan kecil pada sampel ini belum mendukung klaim keunggulan umum.
-- Pengunduhan dan pemuatan model tidak masuk waktu terukur. Tarif dan konsumsi listrik tidak diukur. Perbedaan tokenizer, presisi bobot dan beban mesin membatasi perbandingan antarprofil.
+- On the Direct path, Pi and the five additional clients, the model answers once. Retry may request a revision based on public example checks. The final evaluator works separately.
+- V6 and V7 Hybrid try up to 16 initial checks. V8 uses up to 32 initial checks and sends a short instruction directly to the model. Time or token differences can reflect changes in instructions, check count and client launch cost at the same time.
+- Decoding uses the most likely token, a 4,096-token context and a 96-token output limit per call. Each slot has a 180-second limit, four calls and 64 checks. One model's budget reaches 252 calls and 1,032,192 tokens. The **Truncated** column counts responses that stop at the output limit.
+- Each configuration is tested once per task. The tasks were already used in V6. On the shared panel, one task changes the pass percentage by one third. Small differences on this sample do not yet support general superiority claims.
+- Model download and loading are excluded from measured time. Rates and electricity consumption are not measured. Differences in tokenizer, weight precision and machine load limit comparisons across profiles.
 
-## Bukti dan reproduksi
+## Evidence and reproduction
 
-Angka dihitung ulang dari log yang lolos pemeriksaan SHA-256, audit penggunaan Python dan replay Node. Berkas `hasil.json` memuat rincian tugas, penggunaan per permintaan, identitas runtime dan pasangan hasil yang mendasari laporan. Jalankan perintah berikut setelah menyiapkan lingkungan, dependensi, data proyek dan log yang tercantum. Perintah hanya mengulang analisis.
+Numbers are recomputed from logs that pass SHA-256 checks, Python usage audits and Node replay. The `hasil.json` file contains task details, per-request usage, runtime identity and the result pairs behind the report. Run the following command after preparing the environment, dependencies, project data and listed logs. The command only repeats the analysis.
 
 <!-- GPU_EVIDENCE -->
 
-Menurut [rubrik capstone Khan Lab](https://khanlab.bio/cbio7501-f26/assessment/capstone-rubric.html), pengujian dari salinan bersih dan replikasi oleh rekan juga perlu didokumentasikan. Pemeriksaan log lokal hanya menguji konsistensi data dan perhitungan.
+The [Khan Lab capstone rubric](https://khanlab.bio/cbio7501-f26/assessment/capstone-rubric.html) also requires documenting testing from a clean copy and replication by peers. Local log checks only test data consistency and computation.

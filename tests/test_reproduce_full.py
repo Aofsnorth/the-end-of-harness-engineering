@@ -62,6 +62,21 @@ class ReproduceFullTests(unittest.TestCase):
             self.assertNotIn("{{<", qmd_text)
             self.assertNotIn("```{", qmd_text)
 
+    def test_report_language_defaults_to_english_with_indonesian_option(self):
+        orig = {k: read_run(DATA / "v6" / f"{k}.jsonl", k) for k in ("lfm3", "nanbeige")}
+        report = build_comparison("unit-lang", orig, orig, {"lfm3": 0, "nanbeige": 0})
+        with TemporaryDirectory() as tmp:
+            _, _, qmd_en = write_report_files(Path(tmp) / "en", report)
+            text = qmd_en.read_text(encoding="utf8")
+            self.assertIn("lang: en", text)
+            self.assertIn("TEOHE V6 experiment replication", text)
+            self.assertNotIn("Replikasi eksperimen", text)
+            _, md_id, qmd_id = write_report_files(Path(tmp) / "id", report, lang="id")
+            text = qmd_id.read_text(encoding="utf8")
+            self.assertIn("lang: id", text)
+            self.assertIn("Replikasi eksperimen TEOHE V6", text)
+            self.assertIn("Replikasi eksperimen TEOHE V6", md_id.read_text(encoding="utf8"))
+
     def test_compare_model_reports_flipped_outcome_and_error_honestly(self):
         orig = read_run(DATA / "v6" / "nanbeige.jsonl", "nanbeige")
         repl = read_run(DATA / "v6" / "nanbeige.jsonl", "nanbeige")

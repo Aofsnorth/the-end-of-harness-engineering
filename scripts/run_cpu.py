@@ -1,4 +1,5 @@
 """Run the CPU demonstration with its own output, even on a machine without a GPU."""
+import argparse
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -13,6 +14,7 @@ from audit_v6 import ARMS, TARGET, aggregate, check_usage
 from replica_compare import ARM_LABELS, verify_reference_inputs
 from replica_report import render_quarto
 from replica_setup import PI_CLI_REL, ROOT, ensure_pi_deps
+from report_lang import add_argument
 
 
 def validate_report(run, log, summary):
@@ -41,7 +43,28 @@ def validate_report(run, log, summary):
     return summary
 
 
-def report_text(summary):
+def report_text(summary, lang="en"):
+    if lang == "en":
+        lines = [
+            "---", 'title: "TEOHE · Fresh inference on CPU"', "lang: en", "format:",
+            "  html:", "    embed-resources: true", "---", "",
+            f"Run \x60{summary['id']}\x60 with {summary['model']} at revision \x60{summary['revision']}\x60.",
+            "Two V6 tasks exercise the inference and grading path. The two-model GPU comparison "
+            "in the main report uses eight tasks and a separate protocol.", "",
+            "| Method | Passed | Calls | Task time (ms) | Tokens | Errors |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+        for g in summary["groups"]:
+            tokens = "NA" if g["tokens"] is None else g["tokens"]
+            lines.append(f'| {ARM_LABELS[g["arm"]]} | {g["passed"]}/{g["n"]} | {g["calls"]} | '
+                         f'{g["ms"]} | {tokens} | {g["errors"]} |')
+        stats = summary["messages"]
+        lines.extend(["", f"Separate calibration took {summary['setupMs']} ms. "
+                      f"System messages are counted separately at {stats['systemTokens']} tokens per call. "
+                      "Tokens in the table already include input and output. "
+                      "NA means some cost was not measured.", "",
+                      f"SHA-256 log \x60{summary['checksum']}\x60."])
+        return "\n".join(lines) + "\n"
     lines = [
         "---", 'title: "TEOHE · Inferensi baru di CPU"', "lang: id", "format:",
         "  html:", "    embed-resources: true", "---", "",
@@ -65,6 +88,9 @@ def report_text(summary):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_argument(parser)
+    args = parser.parse_args()
     verify_reference_inputs()
     ensure_pi_deps()
     run = "cpu-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:8]
@@ -78,7 +104,7 @@ def main():
     summary = validate_report(run, ROOT / "logs" / (run + ".jsonl"), json.loads(replay))
     (folder / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf8")
     page = folder / "cpu.qmd"
-    page.write_text(report_text(summary), encoding="utf8")
+    page.write_text(report_text(summary, args.lang), encoding="utf8")
     html = render_quarto(page)
     print("CPU report", html.relative_to(ROOT))
     for g in summary["groups"]:

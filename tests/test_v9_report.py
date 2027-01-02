@@ -94,7 +94,8 @@ class SummaryTests(unittest.TestCase):
         with patch.object(report_v9, "read_log", side_effect=source):
             run = report_v9.audit(V9_ID)
             self.assertEqual(run["groups"]["teohe9"]["msPerPass"], (7 + 8 * 5) / 8)
-            self.assertIn("1 dari 1 panel", report_v9.overview([run]))
+            self.assertIn("1 of 1 comparable panel", report_v9.overview([run]))
+            self.assertIn("1 dari 1 panel", report_v9.overview([run], "id"))
             header.update(loops=3, key="dory3")
             with self.assertRaisesRegex(ValueError, "depth mismatch"):
                 report_v9.audit(V9_ID)
@@ -185,12 +186,18 @@ class ComparisonTests(unittest.TestCase):
             "pairs": {"v7Hybrid": None, "teohe8": None},
         }
         text = panel(run)
-        self.assertIn("Kontrafaktual tanpa inferensi V9 baru", text)
-        self.assertIn("Waktu V9 tidak ditampilkan", text)
-        self.assertIn("Label respons `auto` tidak memastikan identitas model", text)
-        self.assertIn("tidak membuktikan MiniMax M4", text)
+        self.assertIn("Counterfactual without new V9 inference", text)
+        self.assertIn("V9 time is not shown", text)
+        self.assertIn("The `auto` response label does not confirm model identity", text)
+        self.assertIn("do not prove MiniMax M4", text)
         self.assertIn("k = 2", text)
-        self.assertIn("dikecualikan dari perbandingan", text)
+        self.assertIn("excluded from comparison", text)
+        indonesian = panel(run, "id")
+        self.assertIn("Kontrafaktual tanpa inferensi V9 baru", indonesian)
+        self.assertIn("Waktu V9 tidak ditampilkan", indonesian)
+        self.assertIn("Label respons `auto` tidak memastikan identitas model", indonesian)
+        self.assertIn("tidak membuktikan MiniMax M4", indonesian)
+        self.assertIn("dikecualikan dari perbandingan", indonesian)
 
 
 class AuditValidationTests(unittest.TestCase):
@@ -250,7 +257,8 @@ class AuditValidationTests(unittest.TestCase):
         self.assertIn("(unverified)", run["label"])
         self.assertIsNone(run["pairs"]["v7Hybrid"])
         self.assertIsNone(run["pairs"]["teohe8"])
-        self.assertIn("tidak membuktikan MiniMax M4", panel(run))
+        self.assertIn("do not prove MiniMax M4", panel(run))
+        self.assertIn("tidak membuktikan MiniMax M4", panel(run, "id"))
 
     def test_api_audit_requires_all_three_arms_and_matching_suffix(self):
         model = "cbai/deepseek-v4.1-flash"
