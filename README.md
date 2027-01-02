@@ -10,6 +10,8 @@ Bisakah agent memperbaiki cara kerjanya sendiri dengan biaya yang masuk akal? Pr
 
 **Dory2.0 4B lokal.** [Hasil dan reproduksi](docs/DORY.md) mencakup empat kedalaman model dan sebelas konfigurasi. Pada k = 2 dan 3, 61 dari 63 slot lulus, termasuk 10 solusi tanpa pemanggilan model. Dengan arsip pendamping `reports/TEOHE-Dory2-20270102.zip` atau log asli, jalankan `pixi run --locked dory-reproduce` untuk menghasilkan `reports/dory-<hash>/hasil.html` tanpa GPU. Inferensi baru melalui `pixi run --locked dory-live --cuda` memerlukan persiapan runtime dan klien lokal. [Manifest bukti](metadata/dory-sha256.json) menyimpan checksum. Perintah standar proyek tetap menjalankan V7.
 
+**V8 pada GPU dan V9.** [V8 GPU](docs/V8-GPU.md) menguji LFM3 BF16 dan Nanbeige NF4. [V9](docs/V9.md) mempertahankan semua solusi V7 Hybrid dan V8 pada delapan panel yang dapat dibandingkan, termasuk empat pengukuran langsung Dory. LFM3 naik dari 5/8 pada V8 menjadi 8/8 pada V9. V8 lebih hemat token per solusi pada tujuh panel lainnya. Dua pengukuran `qd/mmodel_latest` disajikan terpisah karena gateway melaporkan `auto`. Simpan `TEOHE-V9-Live-20270102.zip` di `reports/` lalu jalankan `pixi run --locked v9-reproduce --live-archive` untuk merender ulang HTML tanpa GPU atau API.
+
 ## Cara mereproduksi hasil utama
 
 1. **Apa yang diuji?** Apakah memilih jatah pemeriksaan lokal secara terpisah untuk setiap profil menghemat waktu dan token per solusi? V7 menguji enam strategi pada dua soal di CPU. Arsip V6 berisi tujuh strategi pada delapan soal untuk LFM3 dan Nanbeige.

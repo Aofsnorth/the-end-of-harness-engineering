@@ -1,0 +1,22 @@
+{
+  "schema": "TEOHE-v8-gpu-archive-1",
+  "origin": "TEOHE local GPU V8 runs 2027-01-02",
+  "protocol": "3e8518ec2c00257c5c7a0a3dd92e55b35bf9c4987da116bce6c62620742cc14c",
+  "filename": "TEOHE-V8-GPU-20270102.zip",
+  "sha256": "86602c1fd512a15dda6fb78848f2f22d4f7b6cb37b0979a3698ab0c160d883d5",
+  "bytes": 690404,
+  "runs": [
+    {
+      "profile": "lfm3",
+      "id": "v8gpu-e4d02c95-3355-455a-9c17-b36808eed04e",
+      "bytes": 276873,
+      "sha256": "cedd80becda9c83f9ad52a1701f3c7a13dae6a9d3c140e7e82548e2ea744fad0"
+    },
+    {
+      "profile": "nanbeige",
+      "id": "v8gpu-eaf3d2e8-778b-4fee-aadf-1642a4a208ad",
+      "bytes": 188794,
+      "sha256": "b2f728be2dcb62288b51c5870a08ce49a4455520f9cac60b1c2520edd16a16cf"
+    }
+  ]
+}

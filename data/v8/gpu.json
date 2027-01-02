@@ -1,0 +1,7 @@
+{
+  "schema": "TEOHE-v8-gpu-1",
+  "profiles": ["lfm3", "nanbeige"],
+  "maxCallsPerModel": 252,
+  "maxTokensPerModel": 1032192,
+  "device": "cuda:0"
+}

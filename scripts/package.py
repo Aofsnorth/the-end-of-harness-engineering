@@ -20,7 +20,7 @@ ROOT_FILES = {
     "cli.mts", "experiment.mts", "integration.mts", "pi.mts", "tasks.mts", "tests.mts",
 }
 EXCLUDE = {".git", "agents.md", "teohe-codex", ".pixi", ".local", "node_modules", "__pycache__", ".quarto", "logs"}
-REPORT_SOURCES = {"reports/capstone.qmd", "reports/v7.qmd", "reports/dory.qmd"}
+REPORT_SOURCES = {"reports/capstone.qmd", "reports/v7.qmd", "reports/dory.qmd", "reports/v8-gpu.qmd", "reports/v9.qmd"}
 EDITIONS = ("v6", "v7")
 GENERATED = {".jsonl", ".log", ".safetensors", ".gguf", ".bin", ".pt", ".onnx", ".html", ".zip"}
 

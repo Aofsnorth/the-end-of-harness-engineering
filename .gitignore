@@ -20,5 +20,7 @@ logs/
 !/reports/capstone.qmd
 !/reports/v7.qmd
 !/reports/dory.qmd
+!/reports/v8-gpu.qmd
+!/reports/v9.qmd
 .env*
 *.tsbuildinfo

@@ -53,6 +53,17 @@ v8-cpu = { cmd = "python live/v8_cpu.py", depends-on = ["inputs", "deps"] }
 v8-api = { cmd = "node scripts/v8.mts api", depends-on = ["inputs", "deps"] }
 v8-audit = "python scripts/audit_v8.py"
 v8-report = "python scripts/report_v8.py"
+v8-gpu = { cmd = "python live/v8_gpu.py", depends-on = ["inputs", "deps"] }
+v8-gpu-audit = "python scripts/audit_v8_gpu.py"
+v8-gpu-report = "python scripts/report_v8_gpu.py"
+v8-gpu-reproduce = { cmd = "python scripts/reproduce_v8_gpu.py", depends-on = ["inputs", "deps"] }
+v9-check = "node scripts/v9.mts check"
+v9-dory = "python scripts/run_v9_dory.py"
+v9-trace = { cmd = "python live/v9.py --trace", depends-on = ["inputs", "deps"] }
+v9-live = { cmd = "python live/v9.py", depends-on = ["inputs", "deps"] }
+v9-api = "node scripts/v9.mts api"
+v9-report = "python scripts/report_v9.py"
+v9-reproduce = { cmd = "python scripts/reproduce_v9.py", depends-on = ["inputs", "deps"] }
 dory-build = "python scripts/build_dory.py"
 dory-live = { cmd = "python scripts/run_dory.py", depends-on = ["inputs", "deps"] }
 dory-audit = "python scripts/audit_dory.py"

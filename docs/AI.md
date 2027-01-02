@@ -31,3 +31,7 @@ Delapan soal berasal dari V6. Pemilihan desain dilakukan dengan pengetahuan tent
 ## Pilot Dory2.0
 
 Asisten AI membantu membaca paper, menghubungkan llama.cpp dengan matriks V8, menjalankan pengukuran, menguji validasi dan menulis laporan. Empat eksekusi CUDA memakai model lokal dan penguji TEOHE. Respons uji koneksi sintetis tidak masuk ke hasil. Audit setelah inferensi memperbaiki perhitungan waktu gabungan agar hanya memasukkan satu kalibrasi aktual per blok. Lihat [protokol dan batas studi](DORY.md).
+
+## V8 GPU dan V9
+
+Asisten AI membantu menambahkan jalur V8 untuk LFM3 dan Nanbeige di GPU lokal, memverifikasi ulang log tanpa bobot, dan merancang V9 sebagai penggabungan mekanisme V8 dengan pesan sistem V7. Pengukuran inferensi dijalankan perangkat lunak lokal pada model lokal dan rute API yang disediakan pemilik. Ulangan rute `qd/mmodel_latest` dijalankan setelah galat `context-limit` pertama terlihat dan kedua eksekusi dilaporkan. Label `auto` dari gateway tidak membuktikan identitas model. Lihat [panduan V8 GPU](V8-GPU.md) dan [protokol V9](V9.md).
