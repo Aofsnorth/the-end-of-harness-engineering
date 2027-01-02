@@ -15,7 +15,7 @@ from replica_setup import local_path
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"src", "tests", "scripts", "docs", "report", "live", ".github", "data", "metadata"}
 ROOT_FILES = {
-    ".gitattributes", ".gitignore", "CITATION.cff", "LICENSE", "README.md", "biome.json",
+    ".gitattributes", ".gitignore", "CITATION.cff", "LICENSE", "README.md", "README.id.md", "biome.json",
     "package-lock.json", "package.json", "pixi.lock", "pixi.toml", "tsconfig.json",
     "cli.mts", "experiment.mts", "integration.mts", "pi.mts", "tasks.mts", "tests.mts",
 }

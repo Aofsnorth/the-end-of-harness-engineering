@@ -1,46 +1,48 @@
-# Inferensi CPU untuk demonstrasi V6
+# CPU inference for the V6 demo
 
-Tujuannya adalah menguji jalur inferensi lokal dari awal pada mesin tanpa GPU.
-Data utama tetap berasal dari dua blok GPU. Model, presisi, perangkat dan
-jumlah soal di sini berbeda sehingga hasil demonstrasi dilaporkan terpisah.
+English · [Bahasa Indonesia](README.id.md)
 
-## Prosedur
+The goal is to test the local inference path from scratch on a machine without a GPU.
+The main data still come from two GPU blocks. The model, precision, device and
+number of tasks here differ, so demonstration results are reported separately.
 
-Untuk menguji pemuatan dan satu respons asli saja, jalankan dari akar proyek.
+## Procedure
+
+To test loading and a single real response only, run from the project root.
 
 ```sh
 pixi install --locked
 pixi run --locked python live/cpu.py --probe-only
 ```
 
-Probe membutuhkan koneksi internet saat cache belum ada. Ia memakai profil
-[Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct/tree/ea3f2471cf1b1f0db85067f1ef93848e38e88c25).
-Lihat [profil beserta SHA-256](../../data/profiles/qwen-coder.json) dan
-[lisensi](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct/blob/ea3f2471cf1b1f0db85067f1ef93848e38e88c25/LICENSE)
-sebelum mengunduh. Ukuran berkas bobot 988.097.824 byte. Tokenizer, Python
-dan lingkungan pustaka memerlukan ruang tambahan.
+The probe requires an internet connection when the cache is not present. It uses the
+[Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct/tree/ea3f2471cf1b1f0db85067f1ef93848e38e88c25) profile.
+See the [profile with SHA-256](../../data/profiles/qwen-coder.json) and
+[license](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct/blob/ea3f2471cf1b1f0db85067f1ef93848e38e88c25/LICENSE)
+before downloading. The weight file size is 988,097,824 bytes. The tokenizer, Python
+and library environment require additional space.
 
-1. [Peluncur](../cpu.py) menggunakan Python serta uv dari Pixi, memasang
-   wheel yang terkunci di `live/cpu/uv.lock` ke `.local/cpu`. Lock mencakup
-   Windows AMD64 dan Linux x86_64 dengan glibc setidaknya 2.28.
-   [Indeks CPU PyTorch](https://docs.astral.sh/uv/guides/integration/pytorch/)
-   dipakai secara eksplisit agar CUDA tidak menjadi dependensi.
-2. [Adaptor](serve.py) memeriksa profil terhadap rencana transfer, lalu
-   memanggil [pengunduh](../fetch_profile.py). Berkas yang belum tersedia
-   diambil dari revisi yang dipatok. Setiap berkas termasuk salinan cache
-   harus cocok dengan inventaris dan checksum. Jika transfer terputus,
-   simpan berkas `.partial` di luar folder revisi sebelum mencoba kembali.
-3. Model dimuat dari safetensors lokal sebagai FP32 pada CPU dengan dua
-   thread komputasi. Seed 1729, konteks maksimum 4096 token, keluaran
-   maksimum 96 token dan decoding greedy. Konfigurasi bawaan Qwen mengaktifkan
-   sampling, sehingga implementasi memeriksa konfigurasi efektif setelah
-   penggabungan. Kode model jarak jauh dan akses jaringan Hub dinonaktifkan.
-4. Probe menguji adanya balasan teks. Pengukuran yang melewati pemeriksaan
-   ini masih harus dinilai oleh evaluator. Kolom `peakBytes` adalah puncak
-   memori residen proses sejak peluncuran. `freeBytes` menyatakan perkiraan
-   RAM host yang tersedia setelah inferensi. Keduanya berbeda dari metrik
-   memori GPU. Cache KV hanya digunakan dalam satu panggilan.
+1. The [launcher](../cpu.py) uses Python and uv from Pixi, installing the
+   wheels locked in `live/cpu/uv.lock` into `.local/cpu`. The lock covers
+   Windows AMD64 and Linux x86_64 with glibc at least 2.28.
+   The [PyTorch CPU index](https://docs.astral.sh/uv/guides/integration/pytorch/)
+   is used explicitly so CUDA is not a dependency.
+2. The [adapter](serve.py) checks the profile against the transfer plan, then
+   calls the [downloader](../fetch_profile.py). Files not yet available
+   are fetched from the pinned revision. Every file, including cached copies,
+   must match the inventory and checksums. If the transfer is interrupted,
+   keep the `.partial` file outside the revision folder before trying again.
+3. The model is loaded from local safetensors as FP32 on CPU with two
+   compute threads. Seed 1729, maximum context 4096 tokens, maximum output
+   96 tokens and greedy decoding. Qwen's default configuration enables
+   sampling, so the implementation checks the effective configuration after
+   merging. Remote model code and Hub network access are disabled.
+4. The probe tests for the presence of a text reply. Measurements that pass
+   this check still must be evaluated by the evaluator. The `peakBytes` column
+   is the peak resident memory of the process since launch. `freeBytes` states
+   the estimated host RAM available after inference. Both differ from GPU
+   memory metrics. The KV cache is used within a single call only.
 
-Pengujian kontrak perangkat lunak dapat dijalankan tanpa model dengan
+Software contract tests can be run without a model with
 `pixi run --locked python -B -m unittest discover -s tests -p test_cpu.py`.
-Kasus buatan dalam tes tidak menghasilkan skor kemampuan model.
+Artificial cases in the tests do not produce model capability scores.
