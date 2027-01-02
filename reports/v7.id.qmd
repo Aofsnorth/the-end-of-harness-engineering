@@ -1,0 +1,25 @@
+---
+title: "TEOHE V7 · Uji berpasangan dengan model lokal"
+lang: id
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+    toc: true
+    toc-title: Bagian
+filters:
+  - v7.lua
+---
+
+**Eksperimen eksploratif.** Setiap strategi memperbaiki satu ekspresi JavaScript per tugas. Tugas evaluasi pernah digunakan pada V6. Hasil ini hanya berlaku untuk konfigurasi dan beban kerja yang tercantum. Pengulangan pada tugas lama tidak menambah jumlah tugas independen.
+
+::: {#v7-results}
+:::
+
+## Cara membaca hasil
+
+- Pi menjadi pembanding dasar. Retry mengulang panggilan dengan umpan balik dan varian format juga mengekstrak ekspresi. V6 lokal hanya mencoba perubahan kode lokal. V7 inti mengatur giliran pencarian dan revisi. V7 hibrida menambahkan petunjuk bersyarat. V7 menggunakan kebijakan hasil validasi.
+- Biaya per solusi membagi **seluruh biaya**, termasuk percobaan yang gagal, dengan jumlah solusi yang lulus. Kolom evaluasi hanya menghitung pekerjaan pada tugas evaluasi. Kolom penuh juga membebankan kalibrasi kepada strategi yang menggunakannya. V7 menanggung pula pengembangan, validasi dan seleksi walau kandidat ditolak.
+- Durasi diukur per percobaan, termasuk verifikasi. Persentil ke-95 mengambil pengamatan pada peringkat 95% yang dibulatkan ke atas. Angka tersebut sensitif terhadap beban mesin. Pengunduhan, pemuatan awal model dan pembuatan laporan berada di luar metrik.
+- NA menunjukkan pembagi nol, data tidak lengkap atau uji yang tidak layak. Galat eksekusi membuat biaya token kelompok terkait tidak diketahui. Token adalah ukuran pemakaian model. Tidak ada konversi ke rupiah atau biaya listrik.
+- Audit Python menghitung ulang pemakaian dan mencocokkannya dengan ringkasan serta pemutaran ulang oleh Node. Pemutaran ulang memeriksa konsistensi log. Untuk menguji keterulangan inferensi diperlukan eksekusi baru dengan bobot model yang sama.

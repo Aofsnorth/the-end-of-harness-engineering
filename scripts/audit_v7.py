@@ -12,6 +12,7 @@ from audit_transfer import require
 from audit_v6 import check_usage
 from replica_report import render_quarto
 from replica_setup import ROOT, local_path
+from report_lang import add_argument, template
 from v7_decision import check_decision
 from v7_stats import check_groups, count, recount
 
@@ -107,9 +108,10 @@ def audit(run_id):
                 messages=messages, decision=decision, config=head["plan"]["file"], **stats)
 
 
-def report(summary, root=ROOT):
+def report(summary, root=ROOT, lang="en"):
     name = identifier(summary["id"]) + "-report"
     serialized = json.dumps(summary, indent=2, allow_nan=False) + "\n"
+    source = template(root, "v7", lang)
     # Reuse only a completed, identical render. Preserve older or partial directories.
     for index in range(1000):
         location = Path("logs", name if not index else f"{name}-{index}")
@@ -123,7 +125,7 @@ def report(summary, root=ROOT):
             if (all(p.is_file() for p in files.values())
                     and files["summary.json"].read_text(encoding="utf8") == serialized
                     and files["v7.lua"].read_bytes() == (root / "report/v7.lua").read_bytes()
-                    and files["v7.qmd"].read_bytes() == (root / "reports/v7.qmd").read_bytes()
+                    and files["v7.qmd"].read_bytes() == source.read_bytes()
                     and sha256(files["v7.html"].read_bytes()).hexdigest()
                     == files["v7.html.sha256"].read_text(encoding="ascii").strip()):
                 return files["v7.html"]
@@ -131,7 +133,7 @@ def report(summary, root=ROOT):
         raise ValueError("Too many archived renders of this run")
     (folder / "summary.json").write_text(serialized, encoding="utf8")
     copyfile(root / "report/v7.lua", folder / "v7.lua")
-    copyfile(root / "reports/v7.qmd", folder / "v7.qmd")
+    copyfile(source, folder / "v7.qmd")
     html = render_quarto(folder / "v7.qmd")
     text = html.read_text(encoding="utf8")
     require(all(s in text for s in ("TEOHE", "V7", "<table", summary["checksum"])) and
@@ -144,11 +146,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--report", action="store_true")
+    add_argument(parser)
     args = parser.parse_args()
     summary = audit(args.run_id)
     print(json.dumps(summary, allow_nan=False))
     if args.report:
-        print("V7 report", report(summary).relative_to(ROOT))
+        print("V7 report", report(summary, lang=args.lang).relative_to(ROOT))
     if summary["setup"]["errors"] or summary["evaluation"]["errors"] or not summary["messages"]["all"]["calls"]:
         return 2
     return 0

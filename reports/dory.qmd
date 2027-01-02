@@ -1,14 +1,14 @@
 ---
-title: "Dory2.0 4B dalam sebelas konfigurasi TEOHE"
-subtitle: "Apakah pengulangan blok model mengubah jumlah solusi, panjang jawaban, dan waktu per solusi?"
-lang: id
+title: "Dory2.0 4B across eleven TEOHE configurations"
+subtitle: "Does repeating the model block change the number of solutions, answer length and time per solution?"
+lang: en
 format:
   html:
     theme: cosmo
     page-layout: full
     embed-resources: true
     toc: true
-    toc-title: Bagian
+    toc-title: Contents
     toc-depth: 2
 ---
 
@@ -20,28 +20,28 @@ main h2 { color: #17545b }
 main code { overflow-wrap: anywhere }
 </style>
 
-Dalam [studi Dory2.0 oleh Ladhak dkk.](https://arxiv.org/abs/2612.47240v1), satu blok model dapat berjalan satu sampai empat kali untuk setiap token. Huruf **k** menyatakan jumlah putaran internal itu. Retry mengirim permintaan baru dari luar model. Setiap permintaan memakai nilai k yang sama sepanjang satu eksekusi.
+In the [Dory2.0 study by Ladhak et al.](https://arxiv.org/abs/2612.47240v1), one model block can run one to four times per token. The letter **k** denotes that internal loop count. Retry sends a new request from outside the model. Every request uses the same k value throughout one run.
 
 <!-- DORY_RESULTS -->
 
-## Cara membaca biaya
+## How to read cost
 
-**Lokal** menghitung solusi yang lolos penguji akhir tanpa panggilan model. Kolom **keluar** menjumlahkan token keluaran seluruh panggilan, termasuk revisi. **Token** mencakup masukan dan keluaran. Angka ini tidak mengukur komputasi per token yang ikut berubah ketika k berubah.
+**Local** counts solutions that pass the final evaluator without a model call. The **output** column sums output tokens over all calls, including revisions. **Tokens** covers input and output. This figure does not measure per-token computation, which also changes when k changes.
 
-Waktu mencakup panggilan, proses klien, pemeriksaan dan upaya gagal. V6, V7 Hybrid dan V8 masing-masing menanggung sekali biaya kalibrasi di setiap panel. Perhitungan per solusi membagi total biaya dengan jumlah tugas yang lulus. NA berarti pembagi nol atau data tidak lengkap. Unduhan, pemuatan model, tarif dan listrik berada di luar pengukuran.
+Time covers calls, client processes, checks and failed attempts. V6, V7 Hybrid and V8 each carry one calibration cost in every panel. Per-solution figures divide total cost by the number of passing tasks. NA means a zero divisor or incomplete data. Downloads, model loading, rates and electricity are outside the measurements.
 
-## Protokol dan batas kesimpulan
+## Protocol and limits of the conclusions
 
-- Seluruh klien menggunakan [bobot NVFP4 GGUF NVIDIA](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF/tree/c79ffdd62924c4dd80f1dd3bb3533280125e1920) dan [versi llama.cpp untuk Dory](https://github.com/shan18/llama.cpp/tree/98738892f86939ae07284cf42bee617f5e3fa748) secara lokal. Dekode greedy memakai suhu 0, `--reasoning off`, cache KV `per_loop`, `cache_prompt=false`, konteks 4.096 token dan maksimum 96 token keluaran per panggilan. Batas setiap nilai k adalah 252 panggilan dan 1.032.192 token.
-- Setiap tugas meminta satu ekspresi JavaScript. Pengendali memberikan umpan balik dari contoh publik. Penguji akhir memeriksa jawaban secara terpisah. Klien CLI hanya mengirim teks tanpa alat bawaan. Nama klien mengidentifikasi perangkat lunak yang digunakan untuk mengakses Dory.
-- Langsung dan Pi masing-masing meminta satu jawaban. Retry dapat meminta revisi. V6 dan V7 Hybrid mencoba hingga 16 pemeriksaan awal, V8 hingga 32. V8 juga mengubah instruksi dan jalur pengiriman. Selisih antarkonfigurasi dapat mencerminkan beberapa perubahan sekaligus.
-- Setiap pasangan tugas dan konfigurasi memiliki satu pengamatan per k. Delapan tugas pernah digunakan di V6. Durasi dapat berubah mengikuti beban mesin dan urutan eksekusi. Bertambahnya k tidak menambah jumlah tugas independen.
-- [Gambar 1b dan Lampiran B.1 pada paper](https://arxiv.org/html/2612.47240v1) menggunakan rerata geometrik lintas 13 tolok ukur, pengambilan sampel pada suhu 1 dan konteks 262.144 token. Pilot ini menguji apakah pola tersebut muncul pada soal singkat TEOHE. Batas 96 token dapat memotong jawaban panjang.
+- All clients use [NVIDIA NVFP4 GGUF weights](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF/tree/c79ffdd62924c4dd80f1dd3bb3533280125e1920) and [the llama.cpp version for Dory](https://github.com/shan18/llama.cpp/tree/98738892f86939ae07284cf42bee617f5e3fa748) locally. Greedy decoding uses temperature 0, `--reasoning off`, a `per_loop` KV cache, `cache_prompt=false`, a 4,096-token context and at most 96 output tokens per call. Each k value has a limit of 252 calls and 1,032,192 tokens.
+- Each task asks for one JavaScript expression. The controller gives feedback from public examples. The final evaluator checks the answer separately. CLI clients only send text without built-in tools. Client names identify the software used to access Dory.
+- Direct and Pi each request one answer. Retry can request a revision. V6 and V7 Hybrid try up to 16 initial checks, V8 up to 32. V8 also changes the instructions and delivery path. Differences between configurations can reflect several changes at once.
+- Each task and configuration pair has one observation per k. The eight tasks were used in V6. Duration can change with machine load and execution order. Increasing k does not add independent tasks.
+- [Figure 1b and Appendix B.1 in the paper](https://arxiv.org/html/2612.47240v1) use geometric means across 13 benchmarks, sampling at temperature 1 and a 262,144-token context. This pilot tests whether that pattern appears on short TEOHE tasks. The 96-token limit can truncate long answers.
 
-## Bukti dan reproduksi
+## Evidence and reproduction
 
-Python menghitung kembali biaya dari catatan permintaan dan memeriksa hasil replay Node. Berkas `hasil.json` memuat hasil per tugas dan pasangan yang mendasari tabel. Perintah di bawah membuat ulang laporan dari log yang sama setelah dependensi dan data proyek siap. Proses ini tidak menjalankan inferensi baru.
+Python recomputes cost from request records and checks Node replay results. The `hasil.json` file contains per-task results and the pairs behind the tables. The command below rebuilds the report from the same logs once dependencies and project data are ready. This process does not run new inference.
 
 <!-- DORY_EVIDENCE -->
 
-[Rubrik capstone Khan Lab](https://khanlab.bio/cbio7501-f26/assessment/capstone-rubric.html) juga meminta pengujian dari salinan bersih dan laporan replikasi rekan. Pemeriksaan otomatis lokal hanya membuktikan konsistensi bukti yang tersedia.
+The [Khan Lab capstone rubric](https://khanlab.bio/cbio7501-f26/assessment/capstone-rubric.html) also asks for testing from a clean copy and a peer replication report. Local automated checks only prove the consistency of the available evidence.

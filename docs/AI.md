@@ -35,3 +35,7 @@ Asisten AI membantu membaca paper, menghubungkan llama.cpp dengan matriks V8, me
 ## V8 GPU dan V9
 
 Asisten AI membantu menambahkan jalur V8 untuk LFM3 dan Nanbeige di GPU lokal, memverifikasi ulang log tanpa bobot, dan merancang V9 sebagai penggabungan mekanisme V8 dengan pesan sistem V7. Pengukuran inferensi dijalankan perangkat lunak lokal pada model lokal dan rute API yang disediakan pemilik. Ulangan rute `qd/mmodel_latest` dijalankan setelah galat `context-limit` pertama terlihat dan kedua eksekusi dilaporkan. Label `auto` dari gateway tidak membuktikan identitas model. Lihat [panduan V8 GPU](V8-GPU.md) dan [protokol V9](V9.md).
+
+## Laporan bahasa Inggris
+
+Asisten AI menambahkan versi bahasa Inggris sebagai default untuk laporan yang dihasilkan dan memindahkan templat bahasa Indonesia ke berkas `*.id.qmd`. Teks laporan diterjemahkan tanpa mengubah log, checksum, protokol, angka atau bukti arsip. Pilihan bahasa tersedia melalui opsi `--lang id` pada skrip laporan dan reproduksi.

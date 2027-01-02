@@ -1,0 +1,29 @@
+---
+title: "TEOHE · Reproduksi hasil utama"
+subtitle: "Biaya per perbaikan yang lolos pengujian"
+lang: id
+format:
+  html:
+    embed-resources: true
+    theme: cosmo
+    toc: true
+    toc-title: "Isi laporan"
+    css: ../report/report.css
+filters:
+  - ../report/capstone.lua
+---
+
+## Pertanyaan penelitian
+
+Dapatkah strategi V6 mempertahankan semua solusi V4 sekaligus mengurangi waktu dan token per solusi? Perbandingan ini memakai operasi numerik yang diadaptasi dari fungsi Phaser dan QuixBugs. Lokasi perbaikan sudah diberikan. Semua metode pada model yang sama berbagi batas dan penilai. Setiap soal dinilai satu kali per metode dan model.
+
+Laporan ini menghitung ulang **pengukuran GPU yang diarsipkan**. Hasil inferensi yang baru dijalankan tersimpan terpisah di `logs/` dengan identitas tiap percobaan. Durasi tugas memuat biaya seluruh upaya yang gagal. Untuk masing-masing jalur V6, penghitungan per solusi juga menambahkan kalibrasi sekali. NA berarti tidak ada solusi atau pemakaian tidak diketahui.
+
+::: {#v6-results}
+:::
+
+## Cakupan bukti
+
+Perbedaan yang tercatat bersifat eksploratif. Soal dari proyek yang sama dapat berkorelasi. Uji McNemar eksak dua sisi hanya menggunakan pasangan yang hasilnya berbeda. Kesamaan status tidak menjamin teks atau durasi yang sama. Waktu pemuatan model, tagihan API dan biaya listrik berada di luar pengukuran ini.
+
+Sumber data, checksum dan asal setiap cuplikan tersedia di `metadata/raw-sha256.json`, `data/v6/index.json` dan `docs/adr/v6.md`. Pemeriksaan fungsi asal tidak memberikan umpan balik ke pekerja. Protokol dan batasnya dijelaskan di `docs/adr/v6-integration.md`. Kode, pengujian dan penyusunan laporan dibantu Codex.

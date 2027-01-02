@@ -21,6 +21,7 @@ from replica_setup import (
     ensure_checkpoint, ensure_model_env, ensure_pi_deps, ensure_sol_checkout, env_python,
     find_exe, probe_gpu, run_step, validate_backend, validate_pi,
 )
+from report_lang import add_argument
 
 
 def validate_run_id(run_id):
@@ -109,6 +110,7 @@ def parse_args(argv=None):
     parser.add_argument("--audit-run", metavar="ID", help="Recheck two existing local logs without GPU.")
     parser.add_argument("--skip-install", action="store_true", help="Fail instead of installing backends.")
     parser.add_argument("--skip-fetch", action="store_true", help="Verify checkpoints without downloading.")
+    add_argument(parser)
     args = parser.parse_args(argv)
     if args.audit_run and (args.run_id or args.check_only or args.skip_install or args.skip_fetch):
         parser.error("--audit-run requires only the existing run ID")
@@ -124,7 +126,7 @@ def main(argv=None):
 
     if args.audit_run:
         key = validate_run_id(args.audit_run)
-        return evaluate(key, ROOT / "logs" / f"{key}-checked-report", None)
+        return evaluate(key, ROOT / "logs" / f"{key}-checked-report", None, args.lang)
     check_platform()
     run_id = validate_run_id(args.run_id or default_run_id())
     report_dir = check_output_targets(run_id)
@@ -138,10 +140,10 @@ def main(argv=None):
         ensure_checkpoint(py, spec, skip_fetch=args.skip_fetch)
         model_envs[spec["key"]] = py
 
-    return evaluate(run_id, report_dir, model_envs)
+    return evaluate(run_id, report_dir, model_envs, args.lang)
 
 
-def evaluate(run_id, report_dir, model_envs):
+def evaluate(run_id, report_dir, model_envs, lang="en"):
     if report_dir.exists():
         raise FileExistsError(f"Report already exists: {report_dir}")
     verify_reference_inputs()
@@ -177,7 +179,7 @@ def evaluate(run_id, report_dir, model_envs):
                 "Reference copy cannot be used as a fresh replication")
 
     report = build_comparison(run_id, orig_runs, repl_runs, exit_codes)
-    json_path, md_path, qmd_path = write_report_files(report_dir, report)
+    json_path, md_path, qmd_path = write_report_files(report_dir, report, lang=lang)
     html_path = render_quarto(qmd_path)
     print(f"Comparison JSON: {json_path}")
     print(f"Comparison MD:   {md_path}")

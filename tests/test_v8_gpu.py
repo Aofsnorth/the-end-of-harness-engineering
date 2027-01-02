@@ -79,8 +79,10 @@ class V8GpuTests(unittest.TestCase):
         self.assertEqual(run["unique"], dict(passed=63, localPass=1, modelPass=62, withModel=62, measuredMs=637))
         self.assertEqual(run["core"][-1]["tokensPerPass"], 28 / 8)
         self.assertEqual(run["matched"][5]["tokens"], 8)
-        self.assertIn("tanpa memanggil model", comparison(run))
-        self.assertIn("63 dari 63", results([run]))
+        self.assertIn("without calling a model", comparison(run))
+        self.assertIn("tanpa memanggil model", comparison(run, "id"))
+        self.assertIn("63 of 63", results([run]))
+        self.assertIn("63 dari 63", results([run], "id"))
 
     def test_moved_receipt_changes_costs_even_if_total_is_unchanged(self):
         run = fixture()
@@ -94,8 +96,11 @@ class V8GpuTests(unittest.TestCase):
         run["taskResults"][0].update(error="http-400", **{"pass": False})
         self.assertNotIn("unique", prepare(run))
         output = results([run])
-        self.assertIn("Dikecualikan", output)
-        self.assertNotIn("Token/lulus", output)
+        self.assertIn("Excluded", output)
+        self.assertNotIn("Tokens/pass", output)
+        indonesian = results([run], "id")
+        self.assertIn("Dikecualikan", indonesian)
+        self.assertNotIn("Token/lulus", indonesian)
 
     def test_auxiliary_error_retains_only_descriptive_core(self):
         run = fixture()
@@ -104,11 +109,17 @@ class V8GpuTests(unittest.TestCase):
         row.update(error="cli-output", **{"pass": False})
         output = results([prepare(run)])
         self.assertNotIn("unique", run)
-        self.assertIn("Hanya panel inti", output)
-        self.assertIn("Claude Code pada", output)
-        self.assertIn("Hasil per soal", output)
-        self.assertNotIn("Sebelas konfigurasi", output)
-        self.assertNotIn("Nilai p", output)
+        self.assertIn("Core panel only", output)
+        self.assertIn("Claude Code on", output)
+        self.assertIn("Per-task results", output)
+        self.assertNotIn("Eleven configurations", output)
+        self.assertNotIn("p value", output)
+        indonesian = results([run], "id")
+        self.assertIn("Hanya panel inti", indonesian)
+        self.assertIn("Claude Code pada", indonesian)
+        self.assertIn("Hasil per soal", indonesian)
+        self.assertNotIn("Sebelas konfigurasi", indonesian)
+        self.assertNotIn("Nilai p", indonesian)
 
     def test_invalid_checksum_rejected_before_replay(self):
         run = "v8gpu-" + "a" * 36

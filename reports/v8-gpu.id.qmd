@@ -1,0 +1,49 @@
+---
+title: "TEOHE V8 pada GPU lokal"
+subtitle: "Berapa banyak soal yang lulus, dan berapa biaya tiap solusi?"
+lang: id
+format:
+  html:
+    theme: cosmo
+    page-layout: full
+    embed-resources: true
+    toc: true
+    toc-title: Bagian
+    toc-depth: 2
+---
+
+<style>
+main { max-width: 75rem }
+main h2 { color: #15425a }
+main thead { background-color: #e2eff5 }
+main table { font-size: .93rem; font-variant-numeric: tabular-nums }
+main code { overflow-wrap: anywhere }
+</style>
+
+Studi ini membandingkan strategi perbaikan satu ekspresi JavaScript. **Bandingkan strategi pada model dan kumpulan soal yang sama.** Tiap klien memakai bobot lokal yang sama dalam satu eksekusi. Nama klien menunjukkan perangkat lunak yang mengirim teks. Alat bawaan klien dinonaktifkan.
+
+<!-- GPU_RESULTS -->
+
+## Cara membaca pengukuran
+
+**Satu slot** adalah satu tugas pada satu konfigurasi. Enam strategi inti masing-masing mengerjakan delapan soal. Lima klien tambahan masing-masing mengerjakan tiga soal yang sama dengan strategi inti. Totalnya 63 slot unik per eksekusi. Panel tiga soal menggunakan kembali 18 pengamatan dari panel inti. Jangan menjumlahkan kedua panel.
+
+**Lokal** menghitung solusi yang lolos penguji akhir tanpa panggilan model. Pada slot yang memanggil model, pengendali juga dapat mencari atau memperbaiki ekspresi. Gunakan **Langsung** untuk melihat hasil satu jawaban model per soal dengan instruksi singkat.
+
+**Biaya per solusi** membagi seluruh biaya, termasuk upaya gagal, dengan jumlah solusi yang lolos penguji akhir. Token mencakup masukan dan keluaran. Waktu mencakup panggilan, proses klien, pemeriksaan lokal dan verifikasi akhir. Biaya tiap strategi V6, V7 Hybrid dan V8 memuat satu kalibrasi di masing-masing panel. Ringkasan waktu satu eksekusi menghitung setiap slot dan satu kali kalibrasi aktual. NA menandai pembagi nol atau metrik yang tidak tersedia.
+
+## Rancangan dan batas kesimpulan
+
+- Pada jalur Langsung, Pi dan lima klien tambahan, model menjawab sekali. Retry dapat meminta revisi dari hasil pemeriksaan contoh publik. Penguji akhir bekerja terpisah.
+- V6 dan V7 Hybrid mencoba hingga 16 pemeriksaan awal. V8 memakai hingga 32 pemeriksaan awal dan mengirim instruksi singkat langsung ke model. Selisih waktu atau token dapat mencerminkan perubahan instruksi, jumlah pemeriksaan, dan biaya peluncuran klien secara bersamaan.
+- Dekode menggunakan pilihan token paling mungkin, konteks 4.096 token, dan batas 96 token keluaran per panggilan. Setiap slot memiliki batas 180 detik, empat panggilan dan 64 pemeriksaan. Anggaran satu model mencapai 252 panggilan dan 1.032.192 token. Kolom **Terpotong** menghitung respons yang berhenti pada batas keluaran.
+- Masing-masing konfigurasi diuji sekali per tugas. Soalnya sudah pernah dipakai pada V6. Pada panel bersama, satu soal mengubah persentase lulus sebesar sepertiga. Perbedaan kecil pada sampel ini belum mendukung klaim keunggulan umum.
+- Pengunduhan dan pemuatan model tidak masuk waktu terukur. Tarif dan konsumsi listrik tidak diukur. Perbedaan tokenizer, presisi bobot dan beban mesin membatasi perbandingan antarprofil.
+
+## Bukti dan reproduksi
+
+Angka dihitung ulang dari log yang lolos pemeriksaan SHA-256, audit penggunaan Python dan replay Node. Berkas `hasil.json` memuat rincian tugas, penggunaan per permintaan, identitas runtime dan pasangan hasil yang mendasari laporan. Jalankan perintah berikut setelah menyiapkan lingkungan, dependensi, data proyek dan log yang tercantum. Perintah hanya mengulang analisis.
+
+<!-- GPU_EVIDENCE -->
+
+Menurut [rubrik capstone Khan Lab](https://khanlab.bio/cbio7501-f26/assessment/capstone-rubric.html), pengujian dari salinan bersih dan replikasi oleh rekan juga perlu didokumentasikan. Pemeriksaan log lokal hanya menguji konsistensi data dan perhitungan.

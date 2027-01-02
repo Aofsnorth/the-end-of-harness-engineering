@@ -12,6 +12,7 @@ from zipfile import ZipFile
 from audit_transfer import require
 from audit_v7 import unique
 from replica_setup import ROOT, local_path
+from report_lang import add_argument
 
 
 def restore(root, archive=None, *, live=False):
@@ -75,6 +76,7 @@ if __name__ == "__main__":
     parser.add_argument("--archive", type=Path, help="Path to the unchanged V9 evidence ZIP")
     parser.add_argument("--live-archive", action="store_true",
                         help="Rebuild the combined live report offline, including Dory controls")
+    add_argument(parser)
     args = parser.parse_args()
     ids = restore(ROOT, args.archive, live=args.live_archive)
-    subprocess.run([sys.executable, "scripts/report_v9.py", *ids], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "scripts/report_v9.py", "--lang", args.lang, *ids], cwd=ROOT, check=True)
