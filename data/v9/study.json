@@ -1,0 +1,20 @@
+{
+  "schema": "TEOHE-v9-1",
+  "seed": 91073,
+  "initialChecks": 32,
+  "apiCalls": 48,
+  "apiTokens": 65000,
+  "api": {
+    "cbai/deepseek-v4.1-flash": 96,
+    "qd/mmodel_latest": 1536
+  },
+  "baselines": {
+    "lfm3": "v8gpu-e4d02c95-3355-455a-9c17-b36808eed04e",
+    "nanbeige": "v8gpu-eaf3d2e8-778b-4fee-aadf-1642a4a208ad",
+    "qwen-coder": "v8-ae55d7fe-4ceb-4403-b4d4-75824981352c",
+    "dory1": "dory-dad7d6a3-d835-466f-b5f5-3e83ee3644ea",
+    "dory2": "dory-e61c0489-2767-42b7-91bc-85ab518bc1c0",
+    "dory3": "dory-283d341e-57cc-4e03-b1e8-f48c3cf93a18",
+    "dory4": "dory-7677290f-914a-4312-8748-bf6011c6f008"
+  }
+}

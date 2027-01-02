@@ -1,0 +1,47 @@
+---
+title: "TEOHE V9 · Delapan soal yang sama"
+subtitle: "Apakah V9 mempertahankan solusi V7 Hybrid dan V8 dengan biaya lebih rendah?"
+lang: id
+format:
+  html:
+    theme: cosmo
+    page-layout: full
+    embed-resources: true
+    toc: true
+    toc-title: Bagian
+    toc-depth: 2
+---
+
+<style>
+main { max-width: 76rem }
+main h2 { color: #134b51 }
+main table { font-size: .92rem; font-variant-numeric: tabular-nums }
+main thead { background-color: #e4f1ee }
+main code { overflow-wrap: anywhere }
+</style>
+
+**Bandingkan hasil dalam satu panel.** Setiap strategi memperbaiki satu ekspresi JavaScript pada delapan soal yang sama. Penguji akhir bekerja terpisah dari umpan balik yang diterima strategi.
+
+- **V7 Hybrid** menjalankan Pi dan mencoba hingga 16 pemeriksaan awal. Jatah ini tetap. Studi ini tidak menguji pemilihan kebijakan adaptif V7.
+- **V8** mencoba hingga 32 pemeriksaan awal dan mengirim instruksi singkat langsung ke model.
+- **V9** mempertahankan pencarian V8 dan memakai pesan sistem Pi yang dinormalisasi seperti pada V7 Hybrid. Pengendali mengirim permintaan langsung tanpa meluncurkan proses Pi.
+
+<!-- V9_RESULTS -->
+
+## Cara membaca biaya dan kualitas
+
+**Lokal** menghitung solusi yang lulus tanpa memanggil model. Solusi lain juga dapat memanfaatkan pemeriksaan lokal. **Panggilan** menghitung permintaan terkirim. **Token teramati** mencakup masukan dan keluaran pada semua respons dengan data penggunaan, termasuk upaya yang gagal. Token cache sudah termasuk di masukan. Pada simulasi jejak, panggilan dan token V9 berasal dari respons arsip yang dipakai kembali.
+
+Biaya per solusi memakai jumlah solusi yang lulus sebagai pembagi. Waktu mencakup pemanggilan klien, pemeriksaan, verifikasi akhir dan satu kalibrasi per strategi. Pengukuran mengecualikan unduhan, pemuatan bobot dan pembuatan laporan. NA berarti data tidak tersedia, pembagi nol, atau strategi dikecualikan. Galat operasi tetap tercatat. Strategi dengan galat tidak ikut perbandingan kualitas maupun biaya per solusi.
+
+Kolom **Tambah** memuat soal yang hanya lulus pada V9. **Hilang** memuat soal yang hanya lulus pada pembanding. **Seri** mencakup soal yang sama-sama lulus dan sama-sama gagal. Tidak kehilangan solusi pada sampel ini belum membuktikan kesetaraan secara umum. Setiap pasangan konfigurasi dan soal memiliki satu pengamatan. Delapan soal pernah digunakan pada studi sebelumnya.
+
+Identitas yang dilaporkan gateway dan angka token dari penyedia tidak membuktikan revisi bobot atau tarif. Perbedaan instruksi, beban mesin dan jumlah permintaan dapat memengaruhi waktu. Angka biaya tidak mengukur tagihan atau konsumsi listrik.
+
+## Bukti dan reproduksi
+
+Setelah dependensi, data dan log tersedia, gunakan perintah berikut untuk memeriksa SHA-256, memutar ulang keputusan V9 dengan Node dan menghitung ulang hasil dengan Python. Langkah ini tidak memanggil API atau memuat model. Berkas `hasil.json` memuat rincian penggunaan, hasil per soal dan perbandingan berpasangan.
+
+<!-- V9_EVIDENCE -->
+
+[Rubrik capstone Khan Lab](https://khanlab.bio/cbio7501-f26/assessment/capstone-rubric.html) juga menilai pengujian dari salinan bersih dan replikasi oleh rekan. Laporan ini mendokumentasikan pemeriksaan log.
