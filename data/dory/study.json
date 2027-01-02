@@ -1,0 +1,23 @@
+{
+  "schema": "TEOHE-dory-1",
+  "paper": "2612.47240v1",
+  "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF",
+  "revision": "c79ffdd62924c4dd80f1dd3bb3533280125e1920",
+  "filename": "NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4.gguf",
+  "bytes": 4640014912,
+  "weights": "aaead52ec3c5552a924b49994b89ed8b94c36cdec750f08582c03bc1a4551715",
+  "source": "98738892f86939ae07284cf42bee617f5e3fa748",
+  "sourceZip": "e0aeb4f5f4edb551dfccae6274293ba2ac96ba673a96a971d0af9a81999edd8a",
+  "model": "dory2-local",
+  "loops": [2, 1, 4, 3],
+  "cache": "per_loop",
+  "maxCallsPerModel": 252,
+  "maxTokensPerModel": 1032192,
+  "threads": 6,
+  "batch": 512,
+  "context": 4096,
+  "temperature": 0,
+  "maxOutput": 96,
+  "thinking": false,
+  "cachePrompt": false
+}
