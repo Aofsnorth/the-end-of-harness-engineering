@@ -27,3 +27,7 @@ Codex membantu memeriksa perubahan sebelumnya, merancang dan mengimplementasikan
 Codex membantu merancang dan menjalankan pilot, mengembangkan adapter CLI, pemeriksaan log, laporan dan pengujian. Agen terpisah meninjau keterbatasan perbandingan dan cara menghitung biaya. Data sintetis dipakai untuk memeriksa format pesan dan perubahan log. Hasil studi berasal dari inferensi Qwen lokal, respons API atau pencarian kandidat yang dinilai tanpa model. Keberhasilan tanpa model dicatat tersendiri.
 
 Delapan soal berasal dari V6. Pemilihan desain dilakukan dengan pengetahuan tentang eksperimen sebelumnya. Ulangan CPU disusun setelah melihat pembatasan panggilan pilot. Kedua protokol punya identitas terpisah. Lihat [panduan V8](V8.md) untuk keterbatasan identitas backend, penggunaan cache, waktu, jumlah soal dan interpretasi biaya.
+
+## Pilot Dory2.0
+
+Asisten AI membantu membaca paper, menghubungkan llama.cpp dengan matriks V8, menjalankan pengukuran, menguji validasi dan menulis laporan. Empat eksekusi CUDA memakai model lokal dan penguji TEOHE. Respons uji koneksi sintetis tidak masuk ke hasil. Audit setelah inferensi memperbaiki perhitungan waktu gabungan agar hanya memasukkan satu kalibrasi aktual per blok. Lihat [protokol dan batas studi](DORY.md).
